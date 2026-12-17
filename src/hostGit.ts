@@ -11,9 +11,11 @@
  * 1. Checks the working directory's `.git` before running anything: a linked
  *    worktree's `.git` file must lead to `<common dir>/worktrees/<name>`, its
  *    `commondir` back to that common dir, and a worktree under
- *    `.sandcastle/worktrees/` must belong to the repo it sits in. The
- *    validated paths are then pinned with `GIT_DIR`, `GIT_COMMON_DIR` and
- *    `GIT_WORK_TREE`, so git never re-reads the pointer files.
+ *    `.sandcastle/worktrees/` must belong to the repo it sits in. An absorbed
+ *    submodule's `.git` file must lead to a git dir under `.git/modules`, which
+ *    holds a `HEAD` (`gitLayout.ts`). The validated paths are then pinned
+ *    with `GIT_DIR`, `GIT_COMMON_DIR` and `GIT_WORK_TREE`, so git never
+ *    re-reads the pointer files.
  * 2. Overrides the config keys that run a program, through `GIT_CONFIG_*`
  *    environment variables, which beat every config file. The value kept is
  *    the one from system or global config (or the caller's own environment),

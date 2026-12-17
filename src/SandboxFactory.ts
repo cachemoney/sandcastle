@@ -1,12 +1,13 @@
 import { Console, Context, Effect, Exit, Layer } from "effect";
 import { FileSystem } from "@effect/platform";
-import { join, resolve } from "node:path";
+import { dirname, join } from "node:path";
 import type { PlatformError } from "@effect/platform/Error";
 import { AgentError, AgentIdleTimeoutError, WorktreeError } from "./errors.js";
 import type { SandboxError, SyncError, SyncOutPathError } from "./errors.js";
 import type { Timeouts } from "./run.js";
 import * as WorktreeManager from "./WorktreeManager.js";
 import { copyToWorktree } from "./CopyToWorktree.js";
+import { readGitLayout } from "./gitLayout.js";
 import { Display } from "./Display.js";
 import type {
   SandboxProvider,
@@ -281,9 +282,12 @@ const attachPreservedPath = <E>(
 };
 
 /**
- * Resolves the git-related mounts needed for the sandbox.
- * Handles both normal repos (where .git is a directory) and worktrees
- * (where .git is a file pointing to the parent repo's .git/worktrees/<name>).
+ * Resolves the git-related mounts needed for the sandbox around the `.git`
+ * at `gitPath`, and what it leads to (`gitLayout.ts`). A `.git` directory is
+ * mounted on its own. A pointer file is mounted with the dir its checkout's
+ * git depends on: a linked worktree's common dir, or an absorbed submodule's
+ * git dir, which is its own common dir. The superproject's `.git` is never
+ * mounted. A pointer that leads somewhere else is mounted as it is, alone.
  */
 export const resolveGitMounts = (
   gitPath: string,
@@ -291,25 +295,16 @@ export const resolveGitMounts = (
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const stat = yield* fs.stat(gitPath);
+    const pointer = { hostPath: gitPath, sandboxPath: gitPath };
     if (stat.type === "Directory") {
-      return [{ hostPath: gitPath, sandboxPath: gitPath }];
+      return [pointer];
     }
-    // Worktree: .git is a file with "gitdir: <path>"
-    const content = (yield* fs.readFileString(gitPath)).trim();
-    const gitdirPath = /^gitdir:\s*(?<gitdir>.+)$/u.exec(content)?.groups?.[
-      "gitdir"
-    ];
-    if (gitdirPath === undefined) {
-      // Unrecognized format — fall back to mounting the file as-is
-      return [{ hostPath: gitPath, sandboxPath: gitPath }];
-    }
-    // gitdirPath is like /path/to/repo/.git/worktrees/<name>
-    // Mount both the .git file and the parent .git directory
-    const parentGitDir = resolve(gitdirPath, "..", "..");
-    return [
-      { hostPath: gitPath, sandboxPath: gitPath },
-      { hostPath: parentGitDir, sandboxPath: parentGitDir },
-    ];
+    const reading = yield* readGitLayout(dirname(gitPath));
+    const commonDir =
+      "commonDirAsWritten" in reading ? reading.commonDirAsWritten : undefined;
+    return commonDir === undefined
+      ? [pointer]
+      : [pointer, { hostPath: commonDir, sandboxPath: commonDir }];
   });
 
 /**

@@ -9,17 +9,13 @@
  * place it is visible inside the sandbox, and each dir between it and the
  * writable mount that holds it is bound onto itself, so it can't be moved
  * aside by renaming a parent.
+ *
+ * An absorbed submodule's git dir is a common dir like any other
+ * (`gitLayout.ts`): its files are covered the same way, the checkout's `.git`
+ * pointer file included.
  */
 
-import {
-  dirname,
-  isAbsolute,
-  join,
-  posix,
-  relative,
-  resolve,
-  sep,
-} from "node:path";
+import { dirname, isAbsolute, join, posix, relative, sep } from "node:path";
 import { Effect, Option } from "effect";
 import {
   ensureDir,
@@ -30,6 +26,7 @@ import {
   replaceFile,
   statOf,
 } from "./gitMountFs.js";
+import { readGitLayout } from "./gitLayout.js";
 
 /** A bind mount as passed to a bind-mount provider. */
 export interface GitMount {
@@ -38,8 +35,6 @@ export interface GitMount {
   readonly readonly?: boolean;
   readonly optional?: boolean;
 }
-
-const GITDIR_LINE = /^gitdir: (?<path>.+)$/u;
 
 const toMountPath = (p: string): string =>
   process.platform === "win32" ? p.replaceAll("\\", "/") : p;
@@ -143,54 +138,41 @@ const commonDirControlPaths = (commonDir: string) =>
     ];
   });
 
-/** The control paths of a linked worktree whose `.git` file says `gitdir`. */
-const linkedWorktreeControlPaths = (dir: string, gitdir: string) =>
-  Effect.gen(function* () {
-    const dotGit = yield* realPath(join(dir, ".git"));
-    const adminDir = yield* realPath(resolve(dir, gitdir));
-    if (Option.isNone(dotGit) || Option.isNone(adminDir)) {
-      return [];
-    }
-    const commondirFile = join(adminDir.value, "commondir");
-    const commondir = yield* readText(commondirFile);
-    if (Option.isNone(commondir)) {
-      return [dotGit.value];
-    }
-    const commonDir = yield* realPath(
-      resolve(adminDir.value, commondir.value.trim()),
-    );
-    return [
-      dotGit.value,
-      commondirFile,
-      ...(Option.isSome(commonDir)
-        ? yield* commonDirControlPaths(commonDir.value)
-        : []),
-    ];
-  });
-
-/** The control paths of the repo or worktree at `dir`, as real host paths. */
+/**
+ * The control paths of the repo, linked worktree or absorbed submodule at
+ * `dir`, as real host paths (`gitLayout.ts`): a pointer file when it has one,
+ * then its common dir's. A pointer that leads somewhere git's layouts don't
+ * still has its own file covered, as it decides what git on the host reads.
+ */
 const controlPathsOf = (dir: string): Effect.Effect<string[]> =>
   Effect.gen(function* () {
-    const dotGit = join(dir, ".git");
-    const stat = yield* statOf(dotGit);
-    if (Option.isNone(stat)) {
-      return [];
+    const reading = yield* readGitLayout(dir);
+    switch (reading.kind) {
+      case "directory": {
+        return yield* commonDirControlPaths(reading.commonDir);
+      }
+      case "absorbed-submodule": {
+        return [
+          reading.pointerFile,
+          ...(yield* commonDirControlPaths(reading.commonDir)),
+        ];
+      }
+      case "linked-worktree": {
+        return [
+          reading.pointerFile,
+          join(reading.gitDir, "commondir"),
+          ...(yield* commonDirControlPaths(reading.commonDir)),
+        ];
+      }
+      case "missing": {
+        return [];
+      }
+      case "other":
+      case "invalid": {
+        const pointer = yield* realPath(join(dir, ".git"));
+        return Option.isSome(pointer) ? [pointer.value] : [];
+      }
     }
-    if (stat.value.isDirectory()) {
-      const real = yield* realPath(dotGit);
-      return Option.isSome(real)
-        ? yield* commonDirControlPaths(real.value)
-        : [];
-    }
-    const pointer = yield* readText(dotGit);
-    const gitdir = pointer.pipe(
-      Option.flatMap((text) =>
-        Option.fromNullable(GITDIR_LINE.exec(text.trim())?.groups?.["path"]),
-      ),
-    );
-    return Option.isSome(gitdir)
-      ? yield* linkedWorktreeControlPaths(dir, gitdir.value)
-      : [];
   });
 
 /** Every repo whose `.git` the sandbox sees: the workspace, and any `.git` file mounted on its own. */

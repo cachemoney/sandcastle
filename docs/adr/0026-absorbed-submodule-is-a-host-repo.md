@@ -11,7 +11,7 @@ The workaround lived in a **config directory**: a template created a temporary l
 ## Decision
 
 - One reader classifies a `.git` as a directory, a linked **worktree** or an **absorbed submodule**, and returns its git dir and common dir. The four places use it; none parses a pointer itself.
-- An **absorbed submodule** is validated by its layout, as a linked **worktree** is: the pointer's target exists as a directory, has no `commondir` file, its parent is named `modules`, that parent is inside a `.git` directory, and the target holds `HEAD`. Anything else is refused as before. Git is then pinned with `GIT_DIR` and `GIT_COMMON_DIR` both set to that directory, and `GIT_WORK_TREE` to the checkout.
+- An **absorbed submodule** is validated by its layout, as a linked **worktree** is: the pointer's target exists as a directory, has no `commondir` file of its own, lies under the `modules` directory of a `.git` directory (git names it after the submodule's path in its superproject, `repositories/sandcastle` for one at `repositories/sandcastle`), and holds a `HEAD`. Anything else is refused as before. Git is then pinned with `GIT_DIR` and `GIT_COMMON_DIR` both set to that directory, and `GIT_WORK_TREE` to the checkout.
 - Sandcastle runs in the checkout itself. Runs with the **head** strategy see it as it is, uncommitted changes included. A **worktree** Sandcastle creates is registered under the git dir's `worktrees/`, and the **sandbox**'s git mounts cover that git dir and never the superproject's `.git`.
 - Sandcastle never writes to the superproject. After a **merge-to-head** the superproject shows a changed submodule, as it does after a commit made there by hand.
 

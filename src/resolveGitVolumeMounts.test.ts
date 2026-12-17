@@ -44,6 +44,11 @@ describe("resolveGitMounts", () => {
     await mkdir(join(parentGitDir, "worktrees", "my-worktree"), {
       recursive: true,
     });
+    // A linked worktree's admin dir names its common dir.
+    await writeFile(
+      join(parentGitDir, "worktrees", "my-worktree", "commondir"),
+      "../..\n",
+    );
 
     const worktreeDir = await makeTempDir();
     const gitFile = join(worktreeDir, ".git");

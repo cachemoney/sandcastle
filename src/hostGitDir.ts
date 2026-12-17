@@ -1,14 +1,14 @@
 /**
  * Checks where a working directory's `.git` leads before git runs on the host
- * there. See `hostGit.ts`.
+ * there. See `hostGit.ts`. The layouts are read by `gitLayout.ts`; this file
+ * decides what each one means for host git.
  */
 
-import type { Stats } from "node:fs";
-import { lstat, readFile } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { Effect } from "effect";
 import { HostGitError } from "./errors.js";
-import { hostRealpath } from "./hostRealpath.js";
+import type { LayoutProblem } from "./gitLayout.js";
+import { readGitLayout } from "./gitLayout.js";
 
 const refusal = (args: readonly string[], message: string): HostGitError =>
   new HostGitError({
@@ -16,37 +16,6 @@ const refusal = (args: readonly string[], message: string): HostGitError =>
     args,
     stdout: "",
     stderr: "",
-  });
-
-/** A node fs call as an Effect, failing with a refusal that names `what`. */
-const fsCall = <A>(
-  args: readonly string[],
-  what: string,
-  call: (done: (error: Error | null, value: A) => void) => void,
-): Effect.Effect<A, HostGitError> =>
-  Effect.async((resume) => {
-    call((error, value) => {
-      resume(
-        error === null
-          ? Effect.succeed(value)
-          : Effect.fail(refusal(args, `${what}: ${error.message}`)),
-      );
-    });
-  });
-
-const realPath = (args: readonly string[], p: string) =>
-  fsCall<string>(args, `cannot resolve ${p}`, (done) => {
-    hostRealpath(p, done);
-  });
-
-const readText = (args: readonly string[], p: string) =>
-  fsCall<string>(args, `cannot read ${p}`, (done) => {
-    readFile(p, "utf8", done);
-  });
-
-const statOf = (args: readonly string[], p: string) =>
-  fsCall<Stats>(args, `cannot stat ${p}`, (done) => {
-    lstat(p, done);
   });
 
 /** A worktree Sandcastle created: `<repo>/.sandcastle/worktrees/<name>`. */
@@ -58,44 +27,31 @@ const isManagedWorktree = (dir: string): boolean => {
   );
 };
 
-const GITDIR_LINE = /^gitdir: (?<path>.+)$/u;
+/** What a pointer that leads somewhere git's layouts don't is refused with. */
+const problemMessage = (p: LayoutProblem): string => {
+  switch (p.problem) {
+    case "not-a-pointer": {
+      return `${p.file} is not a gitdir pointer`;
+    }
+    case "unreadable": {
+      return `cannot read ${p.path}`;
+    }
+    case "unresolvable": {
+      return `cannot resolve ${p.path}`;
+    }
+    case "not-a-worktree": {
+      return `${p.file} points at ${p.gitDir}, which is not a worktree of ${p.commonDir}`;
+    }
+    case "not-a-submodule": {
+      return `${p.file} points at ${p.gitDir}, which is neither a linked worktree's admin dir nor a submodule's git dir`;
+    }
+  }
+};
 
-interface LinkedWorktreeDirs {
-  readonly gitDir: string;
-  readonly commonDir: string;
-}
-
-/**
- * Follows a linked worktree's `.git` file and checks it has git's layout:
- * the gitdir is `<common dir>/worktrees/<name>` and its `commondir` file
- * leads back to that same common dir.
- */
-const readLinkedWorktree = (
+const invalidRefusal = (
   args: readonly string[],
-  dir: string,
-): Effect.Effect<LinkedWorktreeDirs, HostGitError> =>
-  Effect.gen(function* () {
-    const dotGit = join(dir, ".git");
-    const pointer = yield* readText(args, dotGit);
-    const path = GITDIR_LINE.exec(pointer.trim())?.groups?.["path"];
-    if (path === undefined) {
-      return yield* refusal(args, `${dotGit} is not a gitdir pointer`);
-    }
-    const gitDir = yield* realPath(args, resolve(dir, path));
-    const commondir = yield* readText(args, join(gitDir, "commondir"));
-    const commonDir = yield* realPath(args, resolve(gitDir, commondir.trim()));
-    const layoutParent = yield* realPath(args, dirname(dirname(gitDir)));
-    if (
-      basename(dirname(gitDir)) !== "worktrees" ||
-      layoutParent !== commonDir
-    ) {
-      return yield* refusal(
-        args,
-        `${dotGit} points at ${gitDir}, which is not a worktree of ${commonDir}`,
-      );
-    }
-    return { gitDir, commonDir };
-  });
+  problem: LayoutProblem,
+): HostGitError => refusal(args, problemMessage(problem));
 
 /** The git common dir of the repository whose top level is `repoDir`. */
 const commonDirOf = (
@@ -103,13 +59,13 @@ const commonDirOf = (
   repoDir: string,
 ): Effect.Effect<string, HostGitError> =>
   Effect.gen(function* () {
-    const dotGit = join(repoDir, ".git");
-    const stat = yield* statOf(args, dotGit);
-    if (stat.isDirectory()) {
-      return yield* realPath(args, dotGit);
+    const reading = yield* readGitLayout(repoDir);
+    if (reading.kind === "invalid") {
+      return yield* invalidRefusal(args, reading);
     }
-    const linked = yield* readLinkedWorktree(args, repoDir);
-    return linked.commonDir;
+    return reading.kind === "missing" || reading.kind === "other"
+      ? yield* refusal(args, `cannot stat ${join(repoDir, ".git")}`)
+      : reading.commonDir;
   });
 
 /** Environment pinning git to a repository's git dirs. */
@@ -117,10 +73,11 @@ export type GitDirPins = Readonly<Record<string, string>>;
 
 /**
  * Validates `cwd`'s `.git` before host git runs there, and returns the
- * environment that pins git to it. A normal repo needs no pins. A linked
- * worktree must have git's layout (see `readLinkedWorktree`), a worktree
- * under `.sandcastle/worktrees/` must also belong to the repo it sits in, and
- * both are pinned with `GIT_DIR`, `GIT_COMMON_DIR` and `GIT_WORK_TREE` so git
+ * environment that pins git to it. A normal repo, and an absorbed submodule,
+ * need no pins. A linked worktree must have git's layout (see
+ * `gitLayout.ts`), a worktree under `.sandcastle/worktrees/` must also belong
+ * to the repo it sits in, and a linked worktree and an absorbed submodule are
+ * both pinned with `GIT_DIR`, `GIT_COMMON_DIR` and `GIT_WORK_TREE` so git
  * never re-reads the pointer files.
  */
 export const resolveGitDirPins = (
@@ -130,31 +87,44 @@ export const resolveGitDirPins = (
   Effect.gen(function* () {
     const dotGit = join(cwd, ".git");
     const managed = isManagedWorktree(cwd);
-    const stat = yield* statOf(args, dotGit).pipe(Effect.option);
-    if (stat._tag === "None" || stat.value.isDirectory()) {
-      if (managed) {
-        return yield* refusal(args, `${dotGit} is not a worktree's .git file`);
-      }
-      const none: GitDirPins = {};
-      return none;
+    const reading = yield* readGitLayout(cwd);
+    if (reading.kind === "invalid") {
+      return yield* invalidRefusal(args, reading);
     }
-    if (!stat.value.isFile()) {
+    if (reading.kind === "other") {
       return yield* refusal(args, `${dotGit} is not a regular file`);
     }
-    const dirs = yield* readLinkedWorktree(args, cwd);
+    // A worktree Sandcastle created is always a linked worktree of the repo
+    // it sits in: anything else there was put by something else.
+    const notAWorktree = refusal(
+      args,
+      `${dotGit} is not a worktree's .git file`,
+    );
+    const none: GitDirPins = {};
+    if (reading.kind === "missing" || reading.kind === "directory") {
+      return managed ? yield* notAWorktree : none;
+    }
+    if (reading.kind === "absorbed-submodule") {
+      const submodule: GitDirPins = {
+        GIT_DIR: reading.gitDir,
+        GIT_COMMON_DIR: reading.gitDir,
+        GIT_WORK_TREE: cwd,
+      };
+      return managed ? yield* notAWorktree : submodule;
+    }
     if (managed) {
       const repoDir = dirname(dirname(dirname(resolve(cwd))));
       const expected = yield* commonDirOf(args, repoDir);
-      if (dirs.commonDir !== expected) {
+      if (reading.commonDir !== expected) {
         return yield* refusal(
           args,
-          `${dotGit} leads to ${dirs.commonDir}, not to ${expected}`,
+          `${dotGit} leads to ${reading.commonDir}, not to ${expected}`,
         );
       }
     }
     return {
-      GIT_DIR: dirs.gitDir,
-      GIT_COMMON_DIR: dirs.commonDir,
+      GIT_DIR: reading.gitDir,
+      GIT_COMMON_DIR: reading.commonDir,
       GIT_WORK_TREE: cwd,
     };
   });

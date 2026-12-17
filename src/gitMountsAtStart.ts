@@ -9,44 +9,36 @@
  * admin dir is not optional.
  */
 
-import { join, relative, resolve, isAbsolute } from "node:path";
+import { join, relative, isAbsolute } from "node:path";
 import { Effect, Option } from "effect";
-import { listDir, readText, realPath, statOf } from "./gitMountFs.js";
+import { listDir, realPath, statOf } from "./gitMountFs.js";
 import { protectGitControlFiles } from "./protectGitMounts.js";
 import type { GitMount } from "./protectGitMounts.js";
-
-const GITDIR_LINE = /^gitdir: (?<path>.+)$/u;
+import { readGitLayout } from "./gitLayout.js";
 
 const isWithin = (child: string, parent: string): boolean => {
   const rel = relative(parent, child);
   return !rel.startsWith("..") && !isAbsolute(rel);
 };
 
-/** The real common dir of the repo or worktree at `dir`, and its own admin dir. */
+/**
+ * The real common dir of the repo, linked worktree or absorbed submodule at
+ * `dir` (`gitLayout.ts`), and the admin dir that is its own, which only a
+ * linked worktree has.
+ */
 export const gitDirsOf = (dir: string) =>
-  Effect.gen(function* () {
-    const dotGit = join(dir, ".git");
-    const stat = yield* statOf(dotGit);
-    if (Option.isSome(stat) && stat.value.isDirectory()) {
-      return { commonDir: yield* realPath(dotGit), ownAdminDir: Option.none() };
-    }
-    const gitdir = (yield* readText(dotGit)).pipe(
-      Option.flatMap((text) =>
-        Option.fromNullable(GITDIR_LINE.exec(text.trim())?.groups?.["path"]),
-      ),
-    );
-    const ownAdminDir = Option.isSome(gitdir)
-      ? yield* realPath(resolve(dir, gitdir.value))
-      : Option.none<string>();
-    const commondir = Option.isSome(ownAdminDir)
-      ? yield* readText(join(ownAdminDir.value, "commondir"))
-      : Option.none<string>();
-    const commonDir =
-      Option.isSome(ownAdminDir) && Option.isSome(commondir)
-        ? yield* realPath(resolve(ownAdminDir.value, commondir.value.trim()))
-        : Option.none<string>();
-    return { commonDir, ownAdminDir };
-  });
+  Effect.map(readGitLayout(dir), (reading) => ({
+    commonDir:
+      reading.kind === "missing" ||
+      reading.kind === "other" ||
+      reading.kind === "invalid"
+        ? Option.none<string>()
+        : Option.some(reading.commonDir),
+    ownAdminDir:
+      reading.kind === "linked-worktree"
+        ? Option.some(reading.gitDir)
+        : Option.none<string>(),
+  }));
 
 /** The real admin dir of each linked worktree but the one at `dir`. */
 const otherAdminDirsOf = (dir: string) =>

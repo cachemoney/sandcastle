@@ -131,6 +131,19 @@ These protections cover only the git commands Sandcastle runs. Review the agent'
 
 </details>
 
+<details>
+<summary>Can the repo be a git submodule?</summary>
+
+Yes. `git submodule add` keeps a submodule's history inside the `.git` directory of the repo that contains it (the superproject). The submodule's own `.git` is then a file that points there, not a directory. Sandcastle treats the repo like any other:
+
+- it creates worktrees in the submodule's own [`.sandcastle/worktrees/`](./config-directory.md#sandcastleworktrees);
+- merge-to-head merges into the branch the submodule has checked out;
+- a [bind-mount sandbox provider](./kinds-of-sandbox.md#bind-mount-sandbox-provider) mounts the git dir the `.git` file points at, never the superproject's `.git`.
+
+Sandcastle never writes to the superproject. After a merge-to-head, the superproject shows the submodule at a new commit, as it does after a commit you make in the submodule yourself.
+
+</details>
+
 ## Source branch and target branch
 
 A merge-to-head run involves two branches: the temporary branch the agent commits to, and your branch that it merges into. Code that reads the result needs the branch the commits end up on.
