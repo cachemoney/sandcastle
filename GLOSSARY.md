@@ -18,6 +18,14 @@ _Avoid_: "container" (too specific), "Docker sandbox" (ambiguous with Claude's b
 The developer's machine where Sandcastle runs and the real git repo lives.
 _Avoid_: "local" (ambiguous -- the sandbox also has a local filesystem)
 
+**Host repo**:
+The git repository on the **host** that Sandcastle works in: the one holding the **config directory**, whose active branch is the **target branch**.
+_Avoid_: "project" (the **agent** and the **sandbox** each have their own notion of a project), "working copy", "repo" alone when the **sandbox**'s copy could be meant
+
+**Absorbed submodule**:
+A **host repo** that is a git submodule of another repository (its superproject) and keeps its history in the superproject's `.git` directory rather than its own. It is a **host repo** like any other to Sandcastle; distinct from a **host repo** that itself contains submodules.
+_Avoid_: "submodule" on its own (ambiguous between the **host repo** being one and containing some), "nested repo"
+
 **Agent**:
 The AI coding tool invoked inside the **sandbox** (e.g. Claude Code, Codex).
 _Avoid_: "RALPH", "the bot", "Claude" (too specific -- agent is swappable)
