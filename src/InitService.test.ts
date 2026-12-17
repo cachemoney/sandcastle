@@ -17,7 +17,11 @@ import {
   beadsVersionWarning,
   parseBdVersion,
 } from "./InitService.js";
-import type { PackageManager, ScaffoldOptions } from "./InitService.js";
+import type {
+  PackageManager,
+  ScaffoldOptions,
+  TemplateMetadata,
+} from "./InitService.js";
 import { SANDBOX_REPO_DIR } from "./SandboxFactory.js";
 
 const makeDir = async () => mkdtemp(join(tmpdir(), "init-service-"));
@@ -2790,24 +2794,53 @@ describe("init scaffold consistency (every agent x template x sandbox x tracker)
   const imageProviders = listSandboxProviders().filter(
     (p) => p.image !== undefined,
   );
+  // A template written for particular choices is scaffolded only with them
+  // here; init refuses the rest (see checkTemplateChoices).
+  const writtenFor = (
+    template: TemplateMetadata,
+    choice: {
+      readonly agent: { readonly name: string };
+      readonly sandboxProvider: { readonly name: string };
+      readonly issueTracker: { readonly name: string };
+    },
+  ): boolean => {
+    const { agent, sandboxProvider, issueTracker } = choice;
+    const { fixed } = template;
+    return (
+      (fixed?.agent === undefined || fixed.agent === agent.name) &&
+      (fixed?.sandboxes === undefined ||
+        fixed.sandboxes.includes(sandboxProvider.name)) &&
+      (fixed?.issueTracker === undefined ||
+        fixed.issueTracker === issueTracker.name)
+    );
+  };
   const combos = listAgents().flatMap((agent) =>
     listTemplates().flatMap((template) =>
       imageProviders.flatMap((sandboxProvider) =>
-        listIssueTrackers().map((issueTracker) => ({
-          agent,
-          template: template.name,
-          sandboxProvider,
-          issueTracker,
-          // Only a non-Claude agent's main file must not mention claudeCode.
-          mainMustNotMatch:
-            agent.factoryImport === "claudeCode" ? [] : [/\bclaudeCode\b/u],
-          otherSandbox: sandboxProvider.name === "docker" ? "podman" : "docker",
-          // A tracker's sandbox options and the image name both reach every call.
-          expectedSandboxCall: (imageName: string): string =>
-            issueTracker.sandboxOptions === undefined
-              ? `${sandboxProvider.name}({ imageName: "${imageName}" })`
-              : `${sandboxProvider.name}({ ...sandboxOptions, imageName: "${imageName}" })`,
-        })),
+        listIssueTrackers()
+          .filter((issueTracker) =>
+            writtenFor(template, {
+              agent,
+              sandboxProvider,
+              issueTracker,
+            }),
+          )
+          .map((issueTracker) => ({
+            agent,
+            template: template.name,
+            sandboxProvider,
+            issueTracker,
+            // Only a non-Claude agent's main file must not mention claudeCode.
+            mainMustNotMatch:
+              agent.factoryImport === "claudeCode" ? [] : [/\bclaudeCode\b/u],
+            otherSandbox:
+              sandboxProvider.name === "docker" ? "podman" : "docker",
+            // A tracker's sandbox options and the image name both reach every call.
+            expectedSandboxCall: (imageName: string): string =>
+              issueTracker.sandboxOptions === undefined
+                ? `${sandboxProvider.name}({ imageName: "${imageName}" })`
+                : `${sandboxProvider.name}({ ...sandboxOptions, imageName: "${imageName}" })`,
+          })),
       ),
     ),
   );

@@ -36,13 +36,15 @@ const sandcastleInit = async (
     readonly installTemplateDeps?: "false";
     readonly sandbox?: string;
     readonly issueTracker?: string;
+    readonly agent?: string;
+    readonly model?: string;
   },
 ): Promise<CliResult> => {
   const args = [
     CLI_BIN,
     "init",
     "--agent",
-    "claude-code",
+    options.agent ?? "claude-code",
     "--sandbox",
     options.sandbox ?? "docker",
     "--issue-tracker",
@@ -53,6 +55,7 @@ const sandcastleInit = async (
     "false",
     "--template",
     options.template,
+    ...(options.model === undefined ? [] : ["--model", options.model]),
     ...(options.installTemplateDeps === undefined
       ? []
       : ["--install-template-deps", options.installTemplateDeps]),
@@ -623,3 +626,57 @@ describe("sandcastle init: the prompt that fits the scaffold to the project", ()
     expect(result.output).not.toContain("- Dockerfile:");
   });
 }, 60_000);
+
+// The fork's own template: the planner run with OpenCode in a native sandbox.
+// It names its agent and its sandbox itself, so init can't rewrite it for
+// other choices, and takes the model from a {{MODEL}} template argument.
+describe("sandcastle init: the OpenCode planner template", () => {
+  const TEMPLATE = "parallel-planner-with-review-opencode";
+  const takes = {
+    agent: "opencode",
+    model: "zai/glm-5.3-flash",
+    sandbox: "bwrap",
+    issueTracker: "github-issues",
+    template: TEMPLATE,
+    installTemplateDeps: "false",
+  } as const;
+
+  it("gives every role the model, and keeps the agent and sandbox it names", async () => {
+    const repo = hostProject(PACKAGE_JSON);
+    const result = await sandcastleInit(repo, takes);
+
+    expect(result.exitCode).toBe(0);
+    const main = scaffolded(repo, "main.mts");
+    expect(main.match(new RegExp(`: "${takes.model}"`, "gu"))).toHaveLength(4);
+    expect(main).not.toContain("{{MODEL}}");
+    expect(main).not.toMatch(/\bdocker\b|claudeCode/u);
+    expect(main).toContain("seatbelt(options)");
+    expect(main).toContain("bwrap(options)");
+  });
+
+  it.each([
+    {
+      choice: { sandbox: "docker" },
+      written: "--sandbox bwrap or seatbelt",
+    },
+    {
+      choice: { agent: "claude-code", model: "claude-opus-5-5" },
+      written: "--agent opencode",
+    },
+    {
+      choice: { issueTracker: "beads" },
+      written: "--issue-tracker github-issues",
+    },
+  ])(
+    "refuses a choice of $choice, naming what the template is written for",
+    async ({ choice, written }) => {
+      const repo = hostProject(PACKAGE_JSON);
+      const result = await sandcastleInit(repo, { ...takes, ...choice });
+
+      expect(result.exitCode).not.toBe(0);
+      expect(result.output).toContain(
+        `The ${TEMPLATE} template is written for ${written}.`,
+      );
+    },
+  );
+});

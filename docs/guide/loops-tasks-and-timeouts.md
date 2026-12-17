@@ -71,15 +71,16 @@ The next heading covers the prompts and main file init writes those commands int
 
 A loop over an issue tracker needs a prompt that lists, picks and closes tasks. It also needs a main file that runs enough iterations. Writing both from scratch takes a while. A review step after each task takes longer still.
 
-An init template is the answer. It is a main file and its prompts, for one workflow, that [`sandcastle init`](./cli.md#sandcastle-init) scaffolds. Init writes your issue tracker's commands into its prompts. Five init templates are available:
+An init template is the answer. It is a main file and its prompts, for one workflow, that [`sandcastle init`](./cli.md#sandcastle-init) scaffolds. Init writes your issue tracker's commands into its prompts. Six init templates are available:
 
-| Init template                  | What it does                                                                   |
-| ------------------------------ | ------------------------------------------------------------------------------ |
-| `blank`                        | A bare main file and prompt, for your own workflow                             |
-| `simple-loop`                  | Picks tasks one by one and closes them                                         |
-| `sequential-reviewer`          | Does tasks one by one, with a code review after each                           |
-| `parallel-planner`             | Plans tasks that can run in parallel, does each on its own branch, then merges |
-| `parallel-planner-with-review` | As `parallel-planner`, with a review on each branch                            |
+| Init template                           | What it does                                                                                                                                |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `blank`                                 | A bare main file and prompt, for your own workflow                                                                                          |
+| `simple-loop`                           | Picks tasks one by one and closes them                                                                                                      |
+| `sequential-reviewer`                   | Does tasks one by one, with a code review after each                                                                                        |
+| `parallel-planner`                      | Plans tasks that can run in parallel, does each on its own branch, then merges                                                              |
+| `parallel-planner-with-review`          | As `parallel-planner`, with a review on each branch                                                                                         |
+| `parallel-planner-with-review-opencode` | As `parallel-planner-with-review`, with OpenCode in a native sandbox; takes only `--agent opencode`, a native `--sandbox` and GitHub Issues |
 
 Pick one when init asks, or pass [`--template`](./cli.md#template):
 

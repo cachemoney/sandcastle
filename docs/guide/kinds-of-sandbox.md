@@ -109,6 +109,8 @@ Every directory on your `PATH` is readable. So is the install root of each execu
 
 The install root is the executable's package when it sits under a `node_modules` directory. Otherwise it is only the executable's own directory, so an `npm link`ed checkout stays hidden.
 
+An executable that is a script rather than a symlink brings nothing else with it. An agent CLI that its installer wrapped in a script (mise's npm backend does) then needs the script's target directory in `mounts`.
+
 Two kinds of path are never mounted:
 
 - a `PATH` entry that is your home directory, or a directory above it;

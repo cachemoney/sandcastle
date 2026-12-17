@@ -34,6 +34,7 @@ import {
   beadsVersionWarning,
   sandboxProviderPreflightWarning,
   agentCliWarning,
+  checkTemplateChoices,
 } from "./InitService.js";
 import type {
   AgentEntry,
@@ -584,6 +585,11 @@ const selectInitChoices = (
       isInteractive,
     );
     const template = yield* selectTemplate(flags.template, isInteractive);
+    yield* checkTemplateChoices(template, {
+      agent,
+      sandboxProvider,
+      issueTracker,
+    });
     return { agent, model, sandboxProvider, issueTracker, template };
   });
 

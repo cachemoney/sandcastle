@@ -63,7 +63,7 @@ Where the agent finds its tasks ([Issue tracker](./loops-tasks-and-timeouts.md#i
 ### `--template`
 
 ```bash
---template blank|simple-loop|sequential-reviewer|parallel-planner|parallel-planner-with-review
+--template blank|simple-loop|sequential-reviewer|parallel-planner|parallel-planner-with-review|parallel-planner-with-review-opencode
 ```
 
 The [init template](./loops-tasks-and-timeouts.md#init-templates) to scaffold: the main file and its prompts. Init asks when it is omitted, with `blank` selected.

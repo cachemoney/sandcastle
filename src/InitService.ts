@@ -33,6 +33,18 @@ export interface TemplateMetadata {
    * `npx tsx .sandcastle/main.ts` doesn't crash with ERR_MODULE_NOT_FOUND.
    */
   dependencies?: readonly string[];
+  /**
+   * The choices a template is written for, when it is written for some.
+   * Init can't rewrite a template to suit other choices, so it refuses them
+   * and names what the template takes. An agent, a sandbox provider and an
+   * issue tracker, by the names of their `--agent`, `--sandbox` and
+   * `--issue-tracker` flags.
+   */
+  readonly fixed?: {
+    readonly agent?: string;
+    readonly sandboxes?: readonly string[];
+    readonly issueTracker?: string;
+  };
 }
 
 const TEMPLATES: TemplateMetadata[] = [
@@ -61,9 +73,62 @@ const TEMPLATES: TemplateMetadata[] = [
       "Plans parallelizable issues, executes with per-branch review, merges",
     dependencies: ["zod"],
   },
+  {
+    name: "parallel-planner-with-review-opencode",
+    description:
+      "As parallel-planner-with-review, with OpenCode in a native sandbox",
+    dependencies: ["zod"],
+    fixed: {
+      agent: "opencode",
+      sandboxes: ["bwrap", "seatbelt"],
+      issueTracker: "github-issues",
+    },
+  },
 ];
 
 export const listTemplates = (): TemplateMetadata[] => TEMPLATES;
+
+/**
+ * Fails when the template is written for other choices than the ones made
+ * (see `TemplateMetadata.fixed`): init can't rewrite such a template to suit
+ * them.
+ */
+export const checkTemplateChoices = (
+  templateName: string,
+  choices: {
+    readonly agent: { readonly name: string };
+    readonly sandboxProvider: { readonly name: string };
+    readonly issueTracker: { readonly name: string };
+  },
+): Effect.Effect<void, InitError> => {
+  const fixed = TEMPLATES.find((t) => t.name === templateName)?.fixed;
+  if (fixed === undefined) {
+    return Effect.void;
+  }
+  const takes: string[] = [];
+  if (fixed.agent !== undefined && fixed.agent !== choices.agent.name) {
+    takes.push(`--agent ${fixed.agent}`);
+  }
+  if (
+    fixed.sandboxes !== undefined &&
+    !fixed.sandboxes.includes(choices.sandboxProvider.name)
+  ) {
+    takes.push(`--sandbox ${fixed.sandboxes.join(" or ")}`);
+  }
+  if (
+    fixed.issueTracker !== undefined &&
+    fixed.issueTracker !== choices.issueTracker.name
+  ) {
+    takes.push(`--issue-tracker ${fixed.issueTracker}`);
+  }
+  return takes.length === 0
+    ? Effect.void
+    : Effect.fail(
+        new InitError({
+          message: `The ${templateName} template is written for ${takes.join(", ")}. Pass those, or choose another template.`,
+        }),
+      );
+};
 
 /**
  * Host-side npm packages the given template imports directly. Empty when the
@@ -1455,6 +1520,10 @@ const rewriteMainContent = (
     factoryCallRe,
     `${agent.factoryImport}("${model}")`,
   );
+
+  // A template that names its agent itself takes the model from a
+  // {{MODEL}} template argument.
+  content = content.replaceAll("{{MODEL}}", model);
 
   // Replace the sandbox provider. Templates always use `docker` as the
   // placeholder, where the registry name doubles as both the factory function
