@@ -9,7 +9,11 @@ import {
   withTimeout,
 } from "./errors.js";
 
-const COPY_TO_WORKTREE_TIMEOUT_MS = 60_000;
+/**
+ * Copying a `node_modules` to a worktree on a slow or networked disk takes
+ * minutes; a timeout only matters when it is hit, so this errs long.
+ */
+const COPY_TO_WORKTREE_TIMEOUT_MS = 180_000;
 
 /**
  * Returns cp flags for copy-on-write support:

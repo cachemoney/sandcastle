@@ -106,6 +106,7 @@
     "environment-variables#e2b-api-key",
     "environment-variables#gh-enterprise-token",
     "environment-variables#gh-host",
+    "environment-variables#gh-repo",
     "environment-variables#gh-token",
     "environment-variables#mistral-api-key",
     "environment-variables#modal-environment",

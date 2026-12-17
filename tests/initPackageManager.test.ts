@@ -73,6 +73,17 @@ const sandcastleInit = async (
   });
 };
 
+/** The line of a scaffolded `.env.example` that sets `key`. */
+const envExampleLine = (repo: string, key: string): string => {
+  const line = scaffolded(repo, ".env.example")
+    .split("\n")
+    .find((l) => l.startsWith(`${key}=`));
+  if (line === undefined) {
+    throw new Error(`.env.example has no ${key}= line`);
+  }
+  return line;
+};
+
 /** A package.json with no scripts, so init writes an install hook. */
 const PACKAGE_JSON = { "package.json": JSON.stringify({ name: "host" }) };
 
@@ -95,7 +106,7 @@ describe("sandcastle init: host package manager", () => {
 
     expect(result).toMatchObject({ exitCode: 0 });
     expect(result.output).toContain(
-      "the `npm install` in the onSandboxReady hook",
+      "the `npm install --no-audit --no-fund` in the onSandboxReady hook",
     );
     expect(result.output).toContain(
       "the template uses Zod (`npm install zod`)",
@@ -130,7 +141,7 @@ describe("sandcastle init: host package manager", () => {
 
     expect(result).toMatchObject({ exitCode: 0 });
     expect(result.output).toContain(
-      "the `npm install` in the onSandboxReady hook",
+      "the `npm install --no-audit --no-fund` in the onSandboxReady hook",
     );
     expect(result.output).toContain(
       "the template uses Zod (`npm install zod`)",
@@ -372,7 +383,9 @@ describe("sandcastle init: the install and check commands it writes", () => {
     });
 
     expect(result).toMatchObject({ exitCode: 0 });
-    expect(scaffolded(repo, "main.mts")).toContain("onSandboxReady: [] }");
+    expect(scaffolded(repo, "main.mts")).toMatch(
+      /onSandboxReady: \[\],?\s*\}/u,
+    );
     for (const file of PLANNER_PROMPTS) {
       expect(scaffolded(repo, file)).not.toMatch(/npm run|CHECK_COMMANDS/u);
     }
@@ -390,14 +403,72 @@ describe("sandcastle init: the install and check commands it writes", () => {
 
     expect(result).toMatchObject({ exitCode: 0 });
     expect(scaffolded(repo, "main.mts")).toContain(
-      'onSandboxReady: [{ command: "npm install" }]',
+      'onSandboxReady: [{ command: "npm install --no-audit --no-fund" }]',
     );
     const prompt = scaffolded(repo, "prompt.md");
     expect(prompt).not.toMatch(/npm run|CHECK_COMMANDS|\*\*Verify\*\*/u);
     expect(prompt).toContain("4. **Commit**");
     expect(result.output).toContain(
-      "the `npm install` in the onSandboxReady hook",
+      "the `npm install --no-audit --no-fund` in the onSandboxReady hook",
     );
+  });
+
+  it.each([
+    { lock: "package-lock.yaml", install: "npm install --no-audit --no-fund" },
+    { lock: "pnpm-lock.yaml", install: "pnpm install" },
+  ])(
+    "keeps the hook's timeout when it writes the $install install",
+    async ({ lock, install }) => {
+      const repo = hostProject({ ...PACKAGE_JSON, [lock]: "" });
+      const result = await sandcastleInit(repo, {
+        template: "parallel-planner-with-review",
+        installTemplateDeps: "false",
+      });
+
+      expect(result.exitCode).toBe(0);
+      expect(scaffolded(repo, "main.mts")).toMatch(
+        new RegExp(
+          `onSandboxReady: \\s*\\[\\s*\\{ command: "${install}", timeoutMs: 300_000 \\},?\\s*\\],?`,
+          "u",
+        ),
+      );
+    },
+  );
+
+  it.each([
+    {
+      url: "https://github.com/octo-org/widgets.git",
+      repo: "octo-org/widgets",
+    },
+    { url: "https://github.com/octo-org/widgets", repo: "octo-org/widgets" },
+    { url: "git@github.com:octo-org/widgets.git", repo: "octo-org/widgets" },
+    {
+      url: "ssh://git@github.example.com/octo-org/widgets.git",
+      repo: "octo-org/widgets",
+    },
+  ])(
+    "fills GH_REPO in .env.example from an origin of $url",
+    async ({ url, repo }) => {
+      const project = hostProject(PACKAGE_JSON);
+      execFileSync("git", ["remote", "add", "origin", url], {
+        cwd: project,
+        stdio: "ignore",
+      });
+      const result = await sandcastleInit(project, {
+        template: "simple-loop",
+      });
+
+      expect(result.exitCode).toBe(0);
+      expect(envExampleLine(project, "GH_REPO")).toBe(`GH_REPO=${repo}`);
+    },
+  );
+
+  it("leaves GH_REPO empty without an origin remote", async () => {
+    const repo = hostProject(PACKAGE_JSON);
+    const result = await sandcastleInit(repo, { template: "simple-loop" });
+
+    expect(result.exitCode).toBe(0);
+    expect(envExampleLine(repo, "GH_REPO")).toBe("GH_REPO=");
   });
 
   it("runs both scripts when package.json has typecheck and test", async () => {
@@ -410,8 +481,8 @@ describe("sandcastle init: the install and check commands it writes", () => {
     });
 
     expect(result).toMatchObject({ exitCode: 0 });
-    expect(scaffolded(repo, "main.mts")).toContain(
-      'onSandboxReady: [{ command: "npm install" }]',
+    expect(scaffolded(repo, "main.mts")).toMatch(
+      /onSandboxReady: \s*\[\s*\{ command: "npm install --no-audit --no-fund", timeoutMs: 300_000 \},?\s*\],?/u,
     );
     expect(scaffolded(repo, "implement-prompt.md")).toContain(
       "Before committing, run `npm run typecheck` and `npm run test` and make sure they pass.",

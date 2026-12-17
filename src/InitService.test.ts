@@ -1110,7 +1110,9 @@ describe("InitService scaffold", () => {
         join(dir, ".sandcastle", "main.mts"),
         "utf8",
       );
-      expect(mainTs).toContain('onSandboxReady: [{ command: "npm install" }]');
+      expect(mainTs).toContain(
+        'onSandboxReady: [{ command: "npm install --no-audit --no-fund" }]',
+      );
       expect(mainTs).toContain("sandcastle");
     });
 

@@ -15,7 +15,7 @@ Scaffolds the [config directory](./config-directory.md) in the current directory
 
 Init writes your project's own commands into the templates only where your `package.json` backs them:
 
-- The `onSandboxReady` [sandbox hook](./hooks.md#sandbox-hooks) installs dependencies with the package manager init detects: the `packageManager` field, then the lockfile, then npm. Without a `package.json`, the hook is empty.
+- The `onSandboxReady` [sandbox hook](./hooks.md#sandbox-hooks) installs dependencies with the package manager init detects: the `packageManager` field, then the lockfile, then npm. With npm it skips the audit and the funding notice. Without a `package.json`, the hook is empty.
 - The prompts' verify step runs your `typecheck` and `test` scripts, only the ones that exist. With neither, the prompts have no verify step.
 
 Init ends with its next steps and a prompt to paste into your own coding agent. The prompt names the files init wrote, and asks the agent to fit the install, the verify commands, the Dockerfile and the hooks to your project. With a `package.json`, the next steps add a `sandcastle` script and run it with your package manager. Without one, they run the main file with `npx tsx`.

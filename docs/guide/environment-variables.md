@@ -81,6 +81,14 @@ GH_HOST=github.example.com
 
 The hostname of your GitHub Enterprise Server, for the agent's `gh` ([Issue tracker](./loops-tasks-and-timeouts.md#issue-tracker)). Leave it empty for github.com.
 
+## `GH_REPO`
+
+```bash
+GH_REPO=owner/repo
+```
+
+The repository the agent's `gh` operates on, as `owner/repo` ([Issue tracker](./loops-tasks-and-timeouts.md#issue-tracker)). With it, `gh` takes the repository from here instead of from the git remote inside the sandbox. Init fills it in from the repo's `origin` remote. Leave it empty for `gh` to find the repository itself.
+
 ## `GH_ENTERPRISE_TOKEN`
 
 ```bash

@@ -1,11 +1,11 @@
 import { FileSystem } from "@effect/platform";
 import { Effect, Option, Schema } from "effect";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import { assertBwrapUsable } from "./bwrapPreflight.js";
 import { bwrapRunsHostCommand } from "./bwrapSandbox.js";
 import { InitError } from "./errors.js";
 import { assertSeatbeltUsable } from "./seatbeltPreflight.js";
+import { hostGit } from "./hostGit.js";
 import { seatbeltRunsHostCommand } from "./seatbeltSandbox.js";
 import { SANDBOX_REPO_DIR } from "./SandboxFactory.js";
 
@@ -276,9 +276,15 @@ const runScriptCommand = (
   script: string,
 ): string => `${packageManager} run ${script}`;
 
-/** Build the command that installs all dependencies for the given package manager. */
+/**
+ * Build the command that installs all dependencies for the given package
+ * manager. npm's skips the audit and the funding notice: both go to the
+ * registry, and neither is for the agent to read.
+ */
 const installCommand = (packageManager: PackageManager): string =>
-  `${packageManager} install`;
+  packageManager === "npm"
+    ? "npm install --no-audit --no-fund"
+    : `${packageManager} install`;
 
 /** package.json's `scripts` map; anything else counts as no scripts. */
 const PackageScripts = Schema.Record({
@@ -933,6 +939,9 @@ const ISSUE_TRACKER_REGISTRY: [IssueTrackerEntry, ...IssueTrackerEntry[]] = [
 GH_TOKEN=
 # GitHub Enterprise Server hostname, e.g. github.example.com. Leave blank for github.com.
 GH_HOST=
+# This repository as owner/repo. With it, gh takes the repository from here instead of
+# from the git remote inside the sandbox. Init fills it in from your origin remote.
+GH_REPO=
 # GitHub Enterprise Server only: uncomment and put the token here instead of GH_TOKEN
 # GH_ENTERPRISE_TOKEN=`,
   },
@@ -1284,10 +1293,7 @@ export const getNextStepsLines = (
 // Scaffolding helpers
 // ---------------------------------------------------------------------------
 
-const getTemplatesDir = (): string => {
-  const thisFile = fileURLToPath(import.meta.url);
-  return join(dirname(thisFile), "templates");
-};
+const getTemplatesDir = (): string => join(import.meta.dirname, "templates");
 
 const getTemplateDir = (
   templateName: string,
@@ -1703,8 +1709,13 @@ const fillCheckCommands = (
   return lines.join("\n");
 };
 
-/** The install hook as the templates write it, for a package.json project. */
-const TEMPLATE_INSTALL_HOOK = '[{ command: "npm install" }]';
+/**
+ * The install hook as the templates write it, for a package.json project: a
+ * list of one hook on `npm install`, which may set more than its command (a
+ * `timeoutMs`). Only the command is rewritten; the rest stays, however the
+ * template lays it out.
+ */
+const TEMPLATE_INSTALL_HOOK = /\[\{ command: "npm install"(?<rest>[^}]*)\}\]/gu;
 
 /**
  * Write the project's own commands into the scaffold: the main file's install
@@ -1717,12 +1728,14 @@ const applyProjectCommands = (
     const fs = yield* FileSystem.FileSystem;
     const { configDir } = choices;
     const commands = yield* detectProjectCommands(choices.repoDir);
-    const hook =
-      commands.install === undefined
-        ? "[]"
-        : `[{ command: "${commands.install}" }]`;
     yield* editMainFile(choices, (content) =>
-      Effect.succeed(content.replaceAll(TEMPLATE_INSTALL_HOOK, hook)),
+      Effect.succeed(
+        content.replaceAll(TEMPLATE_INSTALL_HOOK, (_hook, rest: string) =>
+          commands.install === undefined
+            ? "[]"
+            : `[{ command: "${commands.install}"${rest.trim()} }]`,
+        ),
+      ),
     );
     const files = yield* fs
       .readDirectory(configDir)
@@ -1951,6 +1964,37 @@ const createConfigDir = (
       .pipe(Effect.mapError((e) => new InitError({ message: e.message })));
   });
 
+/** The line of a scaffolded `.env.example` that names the repository. */
+const REPO_LINE = /^GH_REPO=$/gmu;
+
+/**
+ * `owner/repo` from a git remote URL: `https://host/owner/repo.git`,
+ * `git@host:owner/repo`, `ssh://git@host/owner/repo`. `undefined` when the
+ * URL doesn't end in two path segments.
+ */
+export const ownerRepoOf = (url: string): string | undefined => {
+  const path =
+    /^[a-z+]+:\/\/[^/]+\/(?<rest>.+)$/u.exec(url)?.groups?.rest ??
+    /^[^:/]+:(?<rest>[^/].+)$/u.exec(url)?.groups?.rest;
+  const parts = path
+    ?.replace(/\.git$/u, "")
+    .split("/")
+    .filter(Boolean);
+  return parts === undefined || parts.length < 2
+    ? undefined
+    : parts.slice(-2).join("/");
+};
+
+/**
+ * `owner/repo` of the `origin` remote of the repo at `repoDir`, when it has
+ * one. Through `hostGit`, like every git command Sandcastle runs on the host.
+ */
+const originRepoOf = (repoDir: string): Effect.Effect<string | undefined> =>
+  hostGit(["remote", "get-url", "origin"], repoDir).pipe(
+    Effect.map((url) => ownerRepoOf(url.trim())),
+    Effect.orElseSucceed(() => undefined),
+  );
+
 /**
  * Writes the Dockerfile (for a provider with an image), `.gitignore` and
  * `.env.example`, and copies the template's files with only the install and
@@ -1963,12 +2007,17 @@ const writeScaffoldFiles = (
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const { configDir, agent, issueTracker } = choices;
-    // Build .env.example from agent + issue tracker env blocks
+    // Build .env.example from agent + issue tracker env blocks, with the
+    // repository line filled in from the origin remote.
     const envExampleParts = [agent.envExample];
     if (issueTracker.envExample) {
       envExampleParts.push(issueTracker.envExample);
     }
-    const envExampleContent = `${envExampleParts.join("\n")}\n`;
+    const originRepo = yield* originRepoOf(choices.repoDir);
+    const envExampleContent = `${envExampleParts.join("\n")}\n`.replaceAll(
+      REPO_LINE,
+      `GH_REPO=${originRepo ?? ""}`,
+    );
 
     const { image } = choices.sandboxProvider;
     const nodeMajor = yield* detectNodeMajor(choices.repoDir);

@@ -67,9 +67,13 @@ const MAX_ITERATIONS = 10;
 // Install hooks only for worktree phases (execute + review). Planner and
 // merger bind-mount the real checkout (no branch), so an install
 // there would rewrite the host's node_modules — e.g. Linux native binaries
-// on macOS, or packages removed from the host tree.
+// on macOS, or packages removed from the host tree. The install can be a
+// cold one on a slow registry, and Sandcastle gives a hook a minute by
+// default, so this one asks for five.
 const installHooks = {
-  sandbox: { onSandboxReady: [{ command: "npm install" }] },
+  sandbox: {
+    onSandboxReady: [{ command: "npm install", timeoutMs: 300_000 }],
+  },
 };
 
 // Copy node_modules from the host into the worktree before each execute

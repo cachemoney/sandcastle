@@ -24,7 +24,7 @@ The [environment variables](./environment-variables.md) the agent gets inside th
 
 ## `.sandcastle/.env.example`
 
-The variables the agent and the issue tracker you chose need, each with a comment saying where to get it ([Agent logins and env](./pieces-of-a-run.md#agent-logins-and-env)). Init writes it with every value empty. Sandcastle never reads it. Copy it to [`.sandcastle/.env`](#sandcastleenv), and fill that in. It is safe to commit.
+The variables the agent and the issue tracker you chose need, each with a comment saying where to get it ([Agent logins and env](./pieces-of-a-run.md#agent-logins-and-env)). Init writes it with every value empty, but for [`GH_REPO`](./environment-variables.md#gh-repo), which it fills in from the repo's `origin` remote. Sandcastle never reads it. Copy it to [`.sandcastle/.env`](#sandcastleenv), and fill that in. It is safe to commit.
 
 ## `.sandcastle/.gitignore`
 

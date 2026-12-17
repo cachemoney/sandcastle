@@ -41,8 +41,9 @@ describe("parallel-planner templates (#1467)", () => {
 
       expect(execute).toMatch(/hooks:\s*installHooks/u);
       expect(execute).toContain("copyToWorktree");
-      expect(main).toContain(
-        'sandbox: { onSandboxReady: [{ command: "npm install" }] }',
+      // A template may give the hook a timeout; init keeps it.
+      expect(main).toMatch(
+        /onSandboxReady: \s*\[\s*\{ command: "npm install"(?:, timeoutMs: [\d_]+)? \s*\},?\s*\]/u,
       );
     },
   );

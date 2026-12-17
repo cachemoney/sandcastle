@@ -68,6 +68,17 @@ const AGENTS: readonly {
   },
 ];
 
+/**
+ * The command that runs the agent, among the commands a sandbox ran. `opencode()`
+ * first asks the sandbox for the OpenCode version, to know whether `run` takes
+ * `--standalone` (ADR 0028); that one is not it.
+ */
+const isAgentCommand = (
+  exec: { readonly command: string },
+  bin: string,
+): boolean =>
+  exec.command.includes(`${bin} `) && !exec.command.endsWith(" --version");
+
 let repo = "";
 
 beforeAll(() => {
@@ -113,13 +124,7 @@ describe("print prompt on stdin", () => {
         logging: { type: "file", path: path.join(repo, `${bin}.log`) },
       });
 
-      // `opencode()` first asks the sandbox for the OpenCode version, to know
-      // whether `run` takes `--standalone` (ADR 0028). The agent's own command
-      // is the one that is left.
-      const agentExecs = execs.filter(
-        (e) =>
-          e.command.includes(`${bin} `) && !e.command.endsWith(" --version"),
-      );
+      const agentExecs = execs.filter((e) => isAgentCommand(e, bin));
       expect(agentExecs).toHaveLength(1);
       expect(agentExecs[0]?.command).not.toContain("Line 0:");
       expect(agentExecs[0]?.stdin).toBe(LARGE_PROMPT);
