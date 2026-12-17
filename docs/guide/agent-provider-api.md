@@ -322,7 +322,7 @@ import type { AgentProvider, OpenCodeOptions } from "@ai-hero/sandcastle";
 opencode satisfies (model: string, options?: OpenCodeOptions) => AgentProvider;
 ```
 
-Returns an [`AgentProvider`](#agentprovider) for OpenCode. Each iteration runs `opencode run --format json --dangerously-skip-permissions` with `--model <model>`. The prompt goes in on stdin. [Run Sandcastle with OpenCode](./guide-opencode.md) sets it up. See [Agent provider](./pieces-of-a-run.md#agent-provider).
+Returns an [`AgentProvider`](#agentprovider) for OpenCode. Each iteration runs `opencode run --format json --dangerously-skip-permissions` with `--model <model>`. On OpenCode v2 it adds `--standalone`, so the run uses a private server: a [native sandbox provider](./kinds-of-sandbox.md#native-sandbox-provider) shares the host's network, and the background service's port can already belong to the host's OpenCode. `opencode()` reads `opencode --version` in the sandbox once per sandbox. v1 has no such flag, and its command is unchanged. The prompt goes in on stdin. [Run Sandcastle with OpenCode](./guide-opencode.md) sets it up. See [Agent provider](./pieces-of-a-run.md#agent-provider).
 
 ## `OpenCodeOptions`
 
@@ -557,6 +557,7 @@ The type of [`opencode()`](#opencode)'s `config` option: any key of OpenCode's `
 import type {
   AgentCommandOptions,
   AgentProvider as Exported,
+  BindMountSandboxHandle,
   PrintCommand,
 } from "@ai-hero/sandcastle";
 // #endregion
@@ -565,6 +566,7 @@ interface AgentProvider {
   readonly name: string;
   readonly env: Record<string, string>;
   readonly captureSessions: boolean;
+  readonly prepareSandbox?: (handle: BindMountSandboxHandle) => Promise<void>;
   buildPrintCommand(options: AgentCommandOptions): PrintCommand;
 }
 
@@ -585,6 +587,7 @@ What every agent provider factory returns. The `agent` option of [`run()`](./run
 - `name`: the agent's name, such as `"claude-code"` or `"codex"`.
 - `env`: the factory's `env` option, or `{}`.
 - `captureSessions`: the factory's `captureSessions` option, or `true`.
+- `prepareSandbox()`: asks the sandbox's own agent CLI what the print command depends on, before an iteration builds one. Sandcastle calls it before each iteration with the sandbox's handle, and a provider remembers what it found, so later calls settle at once. It never rejects. [`opencode()`](#opencode) uses it to read the OpenCode version.
 - `buildPrintCommand()`: builds the shell command for one iteration.
 
 The type has more members, which read the agent's output and move its agent sessions. Sandcastle calls them; your code does not.
@@ -593,7 +596,10 @@ The type has more members, which read the agent's output and move its agent sess
 
 ```ts
 // #region imports
-import type { AgentCommandOptions as Exported } from "@ai-hero/sandcastle";
+import type {
+  AgentCommandOptions as Exported,
+  BindMountSandboxHandle,
+} from "@ai-hero/sandcastle";
 // #endregion
 
 interface AgentCommandOptions {
@@ -601,6 +607,7 @@ interface AgentCommandOptions {
   readonly dangerouslySkipPermissions: boolean;
   readonly resumeSession?: string;
   readonly forkSession?: boolean;
+  readonly sandbox?: BindMountSandboxHandle;
 }
 
 // #region check
@@ -618,6 +625,7 @@ What Sandcastle passes to [`buildPrintCommand()`](#agentprovider) for one iterat
 - `dangerouslySkipPermissions`: whether the agent skips its permission prompts. Sandcastle always passes `true`.
 - `resumeSession`: the ID of the agent session to continue. See [Session resume](./sessions-and-structured-output.md#session-resume).
 - `forkSession`: `true` to fork `resumeSession` instead of continuing it. See [Session fork](./sessions-and-structured-output.md#session-resume).
+- `sandbox`: the sandbox the command runs in, once Sandcastle has called the provider's [`prepareSandbox()`](#agentprovider) for it. A provider uses it to apply in the command what it asked that sandbox's CLI.
 
 ## `PrintCommand`
 

@@ -452,6 +452,11 @@ export interface AgentCommandOptions {
   readonly resumeSession?: string;
   /** When true alongside `resumeSession`, the agent forks the session instead of continuing it. */
   readonly forkSession?: boolean;
+  /**
+   * The sandbox the command runs in, when Sandcastle has called the
+   * provider's `prepareSandbox` for it: what a provider learned there applies.
+   */
+  readonly sandbox?: BindMountSandboxHandle;
 }
 
 /**
@@ -526,6 +531,14 @@ export interface AgentProvider {
   readonly captureSessions: boolean;
   /** Provider-owned storage and transfer behavior for resumable agent sessions. */
   readonly sessionStorage?: AgentSessionStorage;
+  /**
+   * Asks the sandbox's own agent CLI what the print command depends on,
+   * before an iteration builds one. Sandcastle calls it with a sandbox's
+   * handle before each iteration that runs there, and passes that handle to
+   * `buildPrintCommand` as `sandbox`. A provider remembers what it found for
+   * a sandbox, so its later calls resolve at once. It never rejects.
+   */
+  readonly prepareSandbox?: (handle: BindMountSandboxHandle) => Promise<void>;
   buildPrintCommand(options: AgentCommandOptions): PrintCommand;
   buildInteractiveArgs?(options: AgentCommandOptions): string[];
   parseStreamLine(line: string): ParsedStreamEvent[];
@@ -1590,10 +1603,7 @@ const OPENCODE_V2_INTERCHANGE: SessionInterchange = {
     `opencode session import ${shellEscape(path)} --standalone`,
 };
 
-/**
- * The major version in `opencode --version` output: `1` from v1's `1.19.6`,
- * `2` from v2's `opencode v2.4.3`. Undefined when there's no version in it.
- */
+/** The major version in `opencode --version` output, when there is one. */
 const openCodeMajorVersion = (output: string): number | undefined => {
   const major = /(?:^|[\sv])(?<major>\d+)\.\d+\.\d+/u.exec(output)?.groups?.[
     "major"
@@ -1602,21 +1612,55 @@ const openCodeMajorVersion = (output: string): number | undefined => {
 };
 
 /**
- * The interchange commands for the OpenCode CLI installed in the sandbox,
- * which may be either major version: a Docker image installs whichever the
- * Dockerfile names, and a native sandbox runs the host's. Anything not
- * reporting 2 or later gets the v1 commands, as before v2 existed.
+ * The major version of the OpenCode CLI in a sandbox, from `opencode
+ * --version`: `1` from v1's `1.19.6`, `2` from v2's `opencode v2.4.3`, and
+ * `undefined` when it can't be read. A Docker image installs whichever the
+ * Dockerfile names, and a native sandbox runs the host's. It is read once
+ * per sandbox, and every command that depends on the version shares that
+ * reading; a probe that fails keeps the v1 behavior, as before v2 existed.
+ */
+const openCodeMajorVersionIn = (
+  handle: BindMountSandboxHandle,
+): Promise<number | undefined> => {
+  const found = majorVersions.get(handle);
+  if (found !== undefined) {
+    return found;
+  }
+  const major = handle.exec("opencode --version").then(
+    (result) =>
+      result.exitCode === 0 ? openCodeMajorVersion(result.stdout) : undefined,
+    () => undefined,
+  );
+  majorVersions.set(handle, major);
+  return major;
+};
+
+const majorVersions = new WeakMap<
+  BindMountSandboxHandle,
+  Promise<number | undefined>
+>();
+
+/**
+ * Each sandbox whose version `prepareSandbox` has read, so that
+ * `buildPrintCommand`, which is synchronous, knows it.
+ */
+const settledMajors = new WeakMap<BindMountSandboxHandle, number | undefined>();
+
+/** True when a major version is OpenCode v2. */
+const isV2 = (major: number | undefined): boolean =>
+  major !== undefined && major >= 2;
+
+/**
+ * The interchange commands for the OpenCode CLI installed in the sandbox.
+ * Anything not reporting 2 or later gets the v1 commands, as before v2
+ * existed.
  */
 const openCodeInterchange = (
   handle: BindMountSandboxHandle,
 ): Promise<SessionInterchange> =>
-  handle
-    .exec("opencode --version")
-    .then((result) =>
-      result.exitCode === 0 && (openCodeMajorVersion(result.stdout) ?? 1) >= 2
-        ? OPENCODE_V2_INTERCHANGE
-        : OPENCODE_V1_INTERCHANGE,
-    );
+  openCodeMajorVersionIn(handle).then((major) =>
+    isV2(major) ? OPENCODE_V2_INTERCHANGE : OPENCODE_V1_INTERCHANGE,
+  );
 
 /**
  * OpenCode's sessions live in its SQLite database, so a session moves as the
@@ -1663,6 +1707,7 @@ const buildOpenCodePrintCommand = (
     dangerouslySkipPermissions,
     resumeSession,
     forkSession,
+    sandbox,
   }: AgentCommandOptions,
 ): PrintCommand => {
   const printEnv = renderPrintEnv(openCodeConfigEnv(options?.config));
@@ -1681,10 +1726,16 @@ const buildOpenCodePrintCommand = (
     resumeSession === undefined
       ? ""
       : ` --session ${shellEscape(resumeSession)}${forkSession === true ? " --fork" : ""}`;
+  // v2 runs on a private server rather than the background service, whose
+  // port a native sandbox shares with the host's OpenCode (ADR 0028). v1 has
+  // no such flag. Known once `prepareSandbox` has read the version in
+  // `sandbox`.
+  const major = sandbox === undefined ? undefined : settledMajors.get(sandbox);
+  const standaloneFlag = isV2(major) ? " --standalone" : "";
   // `opencode run` appends a piped stdin to its message; with no message
   // argument, stdin is the whole prompt.
   return {
-    command: `${printEnv}opencode run --format json --model ${shellEscape(model)}${variantFlag}${agentFlag}${permissionsFlag}${sessionFlags}${renderExtraArgs(options?.extraArgs)}`,
+    command: `${printEnv}opencode run --format json --model ${shellEscape(model)}${variantFlag}${agentFlag}${permissionsFlag}${sessionFlags}${standaloneFlag}${renderExtraArgs(options?.extraArgs)}`,
     stdin: prompt,
   };
 };
@@ -1705,6 +1756,12 @@ export const opencode = (
     env: options?.env ?? {},
     captureSessions: options?.captureSessions ?? true,
     sessionStorage: makeOpenCodeSessionStorage(options),
+    // Records the reading for `buildPrintCommand`, and settles once it is read.
+    prepareSandbox: (handle) =>
+      openCodeMajorVersionIn(handle).then((major) => {
+        settledMajors.set(handle, major);
+        return undefined;
+      }),
 
     buildPrintCommand(commandOptions: AgentCommandOptions): PrintCommand {
       return buildOpenCodePrintCommand(model, options, commandOptions);

@@ -113,7 +113,13 @@ describe("print prompt on stdin", () => {
         logging: { type: "file", path: path.join(repo, `${bin}.log`) },
       });
 
-      const agentExecs = execs.filter((e) => e.command.includes(`${bin} `));
+      // `opencode()` first asks the sandbox for the OpenCode version, to know
+      // whether `run` takes `--standalone` (ADR 0028). The agent's own command
+      // is the one that is left.
+      const agentExecs = execs.filter(
+        (e) =>
+          e.command.includes(`${bin} `) && !e.command.endsWith(" --version"),
+      );
       expect(agentExecs).toHaveLength(1);
       expect(agentExecs[0]?.command).not.toContain("Line 0:");
       expect(agentExecs[0]?.stdin).toBe(LARGE_PROMPT);

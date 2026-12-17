@@ -20,6 +20,7 @@ import type {
   ParsedStreamEvent,
 } from "./AgentProvider.js";
 import type { Timeouts } from "./run.js";
+import type { BindMountSandboxHandle } from "./SandboxProvider.js";
 import { TextDeltaBuffer } from "./TextDeltaBuffer.js";
 import { buildContextWindowLines } from "./ContextWindow.js";
 import type { ContextWindow } from "./ContextWindow.js";
@@ -60,6 +61,7 @@ const invokeAgent = (
   resumeSession?: string,
   forkSession?: boolean,
   signal?: AbortSignal,
+  bindMountHandle?: BindMountSandboxHandle,
 ): Effect.Effect<AgentInvocation, SandboxError> =>
   Effect.gen(function* () {
     let resultText = "";
@@ -227,6 +229,7 @@ const invokeAgent = (
         dangerouslySkipPermissions: true,
         resumeSession,
         forkSession,
+        sandbox: bindMountHandle,
       });
       const execResult = yield* sandbox.exec(printCmd.command, {
         onLine: (line) => {
@@ -533,6 +536,13 @@ export const orchestrate = (
               sandbox,
               (ctx) =>
                 Effect.gen(function* () {
+                  // Let the provider ask the sandbox's own CLI what the print
+                  // command depends on, before one is built. A provider resolves
+                  // this at once after its first call for a sandbox.
+                  const prepare = provider.prepareSandbox;
+                  if (bindMountHandle && prepare !== undefined) {
+                    yield* Effect.promise(() => prepare(bindMountHandle));
+                  }
                   // Resume session: transfer JSONL from host to sandbox before iteration 1
                   const iterationResumeSession =
                     i === 1 ? options.resumeSession : undefined;
@@ -717,6 +727,7 @@ export const orchestrate = (
                     iterationResumeSession,
                     iterationForkSession,
                     options.signal,
+                    bindMountHandle,
                   ).pipe(
                     // On every exit, abort included: flush the buffered text
                     // deltas, then wait for the output forked so far.

@@ -14,6 +14,7 @@ export interface AgentCommandOptions {
     // (undocumented)
     readonly prompt: string;
     readonly resumeSession?: string;
+    readonly sandbox?: BindMountSandboxHandle;
 }
 
 // @public
@@ -49,6 +50,7 @@ export interface AgentProvider {
     //
     // (undocumented)
     parseStreamLine(line: string): ParsedStreamEvent[];
+    readonly prepareSandbox?: (handle: BindMountSandboxHandle) => Promise<void>;
     // Warning: (ae-forgotten-export) The symbol "AgentSessionStorage" needs to be exported by the entry point index.d.ts
     readonly sessionStorage?: AgentSessionStorage;
 }
