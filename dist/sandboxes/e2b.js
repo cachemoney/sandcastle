@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 import { shellEscape } from '../chunk-LREIYC3A.js';
-import { VERSION } from '../chunk-ANHJGSYM.js';
+import { VERSION } from '../chunk-OLVHPHVY.js';
 import '../chunk-ZCTHPWMG.js';
 import '../chunk-ZFRZMFKI.js';
 import { assertNoOwnedOptions } from '../chunk-3ZXPZKGQ.js';
