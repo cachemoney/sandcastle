@@ -36,11 +36,32 @@ type Mount = BindMountCreateOptions["mounts"][number];
 
 const isWindows = process.platform === "win32";
 
-/** The temp `gitdir` rewrite a container sandbox mounts for the worktree's own record. */
+/** A temp `gitdir` rewrite a non-native bind-mount sandbox mounts under `sandcastle-records-*`. */
 const isWorktreeGitdirRewrite = (m: Mount, sandboxPath: string): boolean =>
   m.readonly === true &&
   m.sandboxPath === sandboxPath &&
-  path.basename(path.dirname(m.hostPath)).startsWith("sandcastle-records-");
+  m.hostPath
+    .split(path.sep)
+    .some((seg) => seg.startsWith("sandcastle-records-"));
+
+const isAnyGitdirRewrite = (
+  m: Mount,
+  sandboxPaths: readonly string[],
+): boolean => sandboxPaths.some((p) => isWorktreeGitdirRewrite(m, p));
+
+const readMountFile = (mount: Mount | undefined): string => {
+  if (mount === undefined) {
+    throw new Error("Expected mount to be defined");
+  }
+  return readFileSync(mount.hostPath, "utf8");
+};
+
+const hostPathOfMount = (mount: Mount | undefined): string => {
+  if (mount === undefined) {
+    throw new Error("Expected mount to be defined");
+  }
+  return mount.hostPath;
+};
 
 /** A bind-mount provider that records the mounts of the sandbox it creates. */
 const recordingProvider = () => {
@@ -745,13 +766,23 @@ describe.skipIf(isWindows)("a host repo that contains submodules", () => {
           [...readOnly()].some((file) => isInside(dir, file));
         expect(coveredByReadOnly(path.join(gitDir, "objects"))).toBe(false);
         expect(coveredByReadOnly(record)).toBe(false);
-        // And nothing outside the host repo is mounted (except the
-        // container-sandbox temp rewrite of the worktree's own `gitdir`).
+        // And nothing outside the host repo is mounted (except the temp rewrites
+        // of the worktree's own `gitdir` and its submodule worktree's `gitdir`).
         const gitdirMount = path.join(repo, ".git", "worktrees", "w", "gitdir");
+        const subGitdirMountPath = path.join(record, "gitdir");
+        const subGitdirMount = mounts().find(
+          (m) => m.sandboxPath === subGitdirMountPath,
+        );
+        expect(subGitdirMount).toBeDefined();
+        expect(readMountFile(subGitdirMount)).toBe(
+          `${workspace}/repos/sub/.git\n`,
+        );
         expect(
           mounts()
             .filter((m) => !isInside(m.hostPath, repo))
-            .filter((m) => !isWorktreeGitdirRewrite(m, gitdirMount))
+            .filter(
+              (m) => !isAnyGitdirRewrite(m, [gitdirMount, subGitdirMountPath]),
+            )
             .map((m) => m.hostPath),
         ).toStrictEqual([]);
       } finally {
@@ -799,7 +830,7 @@ describe.skipIf(isWindows)("a host repo that contains submodules", () => {
             .trim()
             .replace(/^gitdir: /u, "");
         const flagsIn = (dir: string) =>
-          mounts().filter((m) => isInside(m.hostPath, dir));
+          mounts().filter((m) => isInside(m.sandboxPath, dir));
         expect(flagsIn(recordOf("v"))).not.toHaveLength(0);
         expect(flagsIn(recordOf("v")).map((m) => m.optional)).not.toContain(
           true,
@@ -808,6 +839,121 @@ describe.skipIf(isWindows)("a host repo that contains submodules", () => {
         expect(flagsIn(recordOf("w")).map((m) => m.optional)).not.toContain(
           false,
         );
+      } finally {
+        await second.close();
+        await first.close();
+      }
+    });
+
+    it("rewrites sibling submodule worktree gitdir mounts to unique stand-ins without colliding across submodules", async () => {
+      const otherSource = path.join(root, "other-source");
+      mkdirSync(otherSource);
+      git(otherSource, "init", "-q", "-b", "main");
+      writeFileSync(path.join(otherSource, "b.txt"), "b\n");
+      git(otherSource, "add", ".");
+      git(otherSource, "commit", "-q", "-m", "init other");
+      // Same submodule directory basename (`sub`) at a second path (`other/sub`)
+      // so both submodule worktree records share basename `sub`.
+      git(
+        repo,
+        "-c",
+        "protocol.file.allow=always",
+        "submodule",
+        "add",
+        "-q",
+        otherSource,
+        "other/sub",
+      );
+      git(repo, "commit", "-q", "-m", "add second sub");
+      const otherGitDir = path.join(repo, ".git", "modules", "other", "sub");
+
+      const first = await createSandbox({
+        branch: "w",
+        cwd: repo,
+        sandbox: recordingProvider().provider,
+      });
+      const secondHarness = recordingProvider();
+      const second = await createSandbox({
+        branch: "v",
+        cwd: repo,
+        sandbox: secondHarness.provider,
+      });
+      try {
+        const mounts = secondHarness.mounts();
+        const workspace = mounts.find(
+          (m) => m.hostPath === worktreeOf("v"),
+        )?.sandboxPath;
+        expect(workspace).toBeDefined();
+
+        const otherWorktreesMount = mounts.find(
+          (m) => m.sandboxPath === "/.sandcastle-other-worktrees",
+        );
+        expect(otherWorktreesMount).toBeDefined();
+        const standInRoot = hostPathOfMount(otherWorktreesMount);
+
+        // Locate each worktree's exact submodule admin dir from its `.git` pointer.
+        const adminDirOf = (branch: string, subPath: string) =>
+          readFileSync(path.join(worktreeOf(branch), subPath, ".git"), "utf8")
+            .trim()
+            .replace(/^gitdir: /u, "");
+        const wReposAdmin = adminDirOf("w", "repos/sub");
+        const wOtherAdmin = adminDirOf("w", "other/sub");
+        const vReposAdmin = adminDirOf("v", "repos/sub");
+        const vOtherAdmin = adminDirOf("v", "other/sub");
+
+        const mountFor = (adminDir: string) =>
+          mounts.find((m) => m.sandboxPath === path.join(adminDir, "gitdir"));
+
+        expect(readMountFile(mountFor(vReposAdmin))).toBe(
+          `${workspace}/repos/sub/.git\n`,
+        );
+        expect(readMountFile(mountFor(vOtherAdmin))).toBe(
+          `${workspace}/other/sub/.git\n`,
+        );
+
+        const wReposRewrite = readMountFile(mountFor(wReposAdmin)).trim();
+        const wOtherRewrite = readMountFile(mountFor(wOtherAdmin)).trim();
+        expect(wReposRewrite).toMatch(
+          /^\/\.sandcastle-other-worktrees\/\.submodules\/.*\/\.git$/u,
+        );
+        expect(wOtherRewrite).toMatch(
+          /^\/\.sandcastle-other-worktrees\/\.submodules\/.*\/\.git$/u,
+        );
+        expect(wReposRewrite).not.toBe(wOtherRewrite);
+
+        const standInFile = (sandboxGitFile: string) =>
+          path.join(
+            standInRoot,
+            path.posix.relative("/.sandcastle-other-worktrees", sandboxGitFile),
+          );
+        expect(readFileSync(standInFile(wReposRewrite), "utf8")).toBe(
+          `gitdir: ${wReposAdmin}\n`,
+        );
+        expect(readFileSync(standInFile(wOtherRewrite), "utf8")).toBe(
+          `gitdir: ${wOtherAdmin}\n`,
+        );
+        expect(existsSync(path.join(otherGitDir, "worktrees"))).toBe(true);
+
+        // Under head strategy while worktree `w` exists, `w`'s submodule
+        // `gitdir` mounts are also rewritten to stand-ins under `/.sandcastle-other-worktrees/`.
+        const headHarness = recordingProvider();
+        const headSandbox = await createSandbox({
+          branchStrategy: { type: "head" },
+          cwd: repo,
+          sandbox: headHarness.provider,
+        });
+        try {
+          const headMounts = headHarness.mounts();
+          const headReposMount = headMounts.find(
+            (m) => m.sandboxPath === path.join(wReposAdmin, "gitdir"),
+          );
+          expect(headReposMount).toBeDefined();
+          expect(readMountFile(headReposMount).trim()).toMatch(
+            /^\/\.sandcastle-other-worktrees\/\.submodules\/.*\/\.git$/u,
+          );
+        } finally {
+          await headSandbox.close();
+        }
       } finally {
         await second.close();
         await first.close();

@@ -24,38 +24,22 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, posix } from "node:path";
 import { Effect, Option } from "effect";
 import { WorktreeError } from "./errors.js";
-import { gitDirsOf, gitMountsAtStart } from "./gitMountsAtStart.js";
-import { listDir, realPath, statOf } from "./gitMountFs.js";
+import {
+  gitDirsOf,
+  gitMountsAtStart,
+  worktreeRecordDirsOf,
+} from "./gitMountsAtStart.js";
 import { isNativeSandboxProvider } from "./nativeSandboxProvider.js";
 import type { GitMount } from "./protectGitMounts.js";
 import type { SandboxProvider } from "./SandboxProvider.js";
+import type { WorktreeRecordRewrite } from "./submoduleWorktreeRecords.js";
+import { submoduleRewritesOf } from "./submoduleWorktreeRecords.js";
 
 /** Where a container sandbox finds the stand-in `.git` of each other linked worktree. */
 export const OTHER_WORKTREES_SANDBOX_DIR = "/.sandcastle-other-worktrees";
 
 const toMountPath = (p: string): string =>
   process.platform === "win32" ? p.replaceAll("\\", "/") : p;
-
-/** The real path of each linked worktree's record under `commonDir`. */
-const recordsOf = (commonDir: string) =>
-  Effect.gen(function* () {
-    const worktrees = join(commonDir, "worktrees");
-    const records: string[] = [];
-    for (const name of Option.getOrElse(yield* listDir(worktrees), () => [])) {
-      const real = yield* realPath(join(worktrees, name));
-      const stat = Option.isSome(real)
-        ? yield* statOf(real.value)
-        : Option.none();
-      if (
-        Option.isSome(real) &&
-        Option.isSome(stat) &&
-        stat.value.isDirectory()
-      ) {
-        records.push(real.value);
-      }
-    }
-    return records;
-  });
 
 /** The host dir a sandbox works in, and where the sandbox has it. */
 interface Workspace {
@@ -148,11 +132,11 @@ const rewritesOf = (mounts: readonly GitMount[], workspace: Workspace) =>
       workspace.worktreeOrRepoPath,
     );
     const records = Option.isSome(commonDir)
-      ? yield* recordsOf(commonDir.value)
+      ? yield* worktreeRecordDirsOf(commonDir.value)
       : [];
     // A record's `gitdir` host path -> the rewrite shown in its place.
-    const shownInstead = new Map<string, Rewrite>();
-    const rewrites: Rewrite[] = [];
+    const shownInstead = new Map<string, WorktreeRecordRewrite>();
+    const rewrites: WorktreeRecordRewrite[] = [];
     for (const record of records) {
       const gitdirFile = toMountPath(join(record, "gitdir"));
       const mount = mounts.find(
@@ -169,6 +153,18 @@ const rewritesOf = (mounts: readonly GitMount[], workspace: Workspace) =>
         shownInstead.set(gitdirFile, gitdir);
         rewrites.push(...all);
       }
+    }
+    if (Option.isSome(commonDir)) {
+      const sub = yield* submoduleRewritesOf({
+        commonDir: commonDir.value,
+        mounts,
+        workspace,
+        otherWorktreesSandboxDir: OTHER_WORKTREES_SANDBOX_DIR,
+      });
+      for (const [hostPath, rewrite] of sub.shownInstead) {
+        shownInstead.set(hostPath, rewrite);
+      }
+      rewrites.push(...sub.rewrites);
     }
     return { shownInstead, rewrites };
   });

@@ -41,6 +41,27 @@ export const gitDirsOf = (dir: string) =>
         : Option.none<string>(),
   }));
 
+/** The real path of each linked worktree's record under `commonDir`. */
+export const worktreeRecordDirsOf = (commonDir: string) =>
+  Effect.gen(function* () {
+    const worktrees = join(commonDir, "worktrees");
+    const records: string[] = [];
+    for (const name of Option.getOrElse(yield* listDir(worktrees), () => [])) {
+      const real = yield* realPath(join(worktrees, name));
+      const stat = Option.isSome(real)
+        ? yield* statOf(real.value)
+        : Option.none();
+      if (
+        Option.isSome(real) &&
+        Option.isSome(stat) &&
+        stat.value.isDirectory()
+      ) {
+        records.push(real.value);
+      }
+    }
+    return records;
+  });
+
 /** The real admin dir of each linked worktree but the one at `dir`, of the repo and of each of its submodules. */
 const otherAdminDirsOf = (dir: string) =>
   Effect.gen(function* () {
@@ -49,11 +70,9 @@ const otherAdminDirsOf = (dir: string) =>
       return [];
     }
     const others: string[] = [];
-    const worktrees = join(commonDir.value, "worktrees");
-    for (const name of Option.getOrElse(yield* listDir(worktrees), () => [])) {
-      const real = yield* realPath(join(worktrees, name));
-      if (Option.isSome(real) && !Option.contains(ownAdminDir, real.value)) {
-        others.push(real.value);
+    for (const real of yield* worktreeRecordDirsOf(commonDir.value)) {
+      if (!Option.contains(ownAdminDir, real)) {
+        others.push(real);
       }
     }
     // The same for the submodules: a submodule worktree of another worktree

@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import {
   existsSync,
+  mkdirSync,
   mkdtempSync,
   readFileSync,
   realpathSync,
@@ -184,6 +185,73 @@ describe.skipIf(!bwrapWorks())(
       const write = await execOut(sandbox, `printf x > '${record}'`);
       expect(write.exitCode).not.toBe(0);
       expect(readFileSync(record, "utf8")).toBe(before);
+    });
+
+    it("rewrites submodule worktree gitdir records so git worktree repair/prune inside a submodule leave host records intact", async () => {
+      const source = path.join(root, "sub-source");
+      mkdirSync(source);
+      git(source, "init", "-q", "-b", "main");
+      git(source, "config", "user.email", "test@example.com");
+      git(source, "config", "user.name", "Test");
+      writeFileSync(path.join(source, "s.txt"), "s\n");
+      git(source, "add", ".");
+      git(source, "commit", "-qm", "init sub");
+
+      git(
+        repo,
+        "-c",
+        "protocol.file.allow=always",
+        "submodule",
+        "add",
+        "-q",
+        source,
+        "repos/sub",
+      );
+      git(repo, "commit", "-qm", "add sub");
+
+      const other = await sandboxOn("other");
+      const sandbox = await sandboxOn("feature");
+
+      const subAdminOf = (worktreeDir: string) =>
+        readFileSync(path.join(worktreeDir, "repos", "sub", ".git"), "utf8")
+          .trim()
+          .replace(/^gitdir: /u, "");
+      const featureRecord = path.join(
+        subAdminOf(sandbox.worktreePath),
+        "gitdir",
+      );
+      const otherRecord = path.join(subAdminOf(other.worktreePath), "gitdir");
+      const featureBefore = readFileSync(featureRecord, "utf8");
+      const otherBefore = readFileSync(otherRecord, "utf8");
+
+      const list = await execOut(
+        sandbox,
+        "git -C repos/sub worktree list --porcelain",
+      );
+      expect(list.exitCode).toBe(0);
+      expect(list.output).toContain(
+        "worktree /home/agent/workspace/repos/sub\n",
+      );
+      expect(list.output).not.toContain("prunable");
+
+      await expect(
+        execOut(
+          sandbox,
+          "git -C repos/sub worktree repair && git -C repos/sub worktree prune -v",
+        ),
+      ).resolves.toStrictEqual({ exitCode: 0, output: "" });
+
+      expect(readFileSync(featureRecord, "utf8")).toBe(featureBefore);
+      expect(readFileSync(otherRecord, "utf8")).toBe(otherBefore);
+
+      await expect(sandbox.close()).resolves.toStrictEqual({
+        preservedWorktreePath: undefined,
+      });
+      await expect(other.close()).resolves.toStrictEqual({
+        preservedWorktreePath: undefined,
+      });
+      expect(existsSync(sandbox.worktreePath)).toBe(false);
+      expect(existsSync(other.worktreePath)).toBe(false);
     });
   },
 );
