@@ -50,6 +50,29 @@ const resolveDistParent = (
   return localRef !== undefined && localRef.length > 0 ? localRef : undefined;
 };
 
+const resolveAuthorEnv = (root: string): Record<string, string> => {
+  const name = tryRunCommand("git", ["config", "user.name"], root)?.trim();
+  const email = tryRunCommand("git", ["config", "user.email"], root)?.trim();
+  if (
+    name !== undefined &&
+    name.length > 0 &&
+    email !== undefined &&
+    email.length > 0
+  ) {
+    return {};
+  }
+  return {
+    GIT_AUTHOR_NAME: process.env["GIT_AUTHOR_NAME"] ?? "release-fork",
+    GIT_AUTHOR_EMAIL:
+      process.env["GIT_AUTHOR_EMAIL"] ??
+      "release-fork@users.noreply.github.com",
+    GIT_COMMITTER_NAME: process.env["GIT_COMMITTER_NAME"] ?? "release-fork",
+    GIT_COMMITTER_EMAIL:
+      process.env["GIT_COMMITTER_EMAIL"] ??
+      "release-fork@users.noreply.github.com",
+  };
+};
+
 export const commitStagedTree = (params: {
   readonly root: string;
   readonly staging: string;
@@ -92,7 +115,10 @@ export const commitStagedTree = (params: {
       "-m",
       message,
     ];
-    return runCommand("git", args, { cwd: params.root }).trim();
+    return runCommand("git", args, {
+      cwd: params.root,
+      env: resolveAuthorEnv(params.root),
+    }).trim();
   } finally {
     rmSync(indexDir, { recursive: true, force: true });
   }
