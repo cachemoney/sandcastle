@@ -17,7 +17,7 @@
     "api-report.ts",
     "agent-config*.ts",
     "ensure-build.ts",
-    "publish-fork.ts",
+    "release-fork*.ts",
     "entry-points.ts",
     "docs-reference-coverage*.ts",
     "docs-cross-links*.ts",
