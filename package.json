@@ -1,0 +1,105 @@
+{
+  "name": "@ai-hero/sandcastle",
+  "version": "0.20.0-cachemoney.dev.6409b14",
+  "description": "CLI for orchestrating AI agents in isolated sandbox environments",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./sandboxes/docker": {
+      "import": "./dist/sandboxes/docker.js",
+      "types": "./dist/sandboxes/docker.d.ts"
+    },
+    "./sandboxes/e2b": {
+      "import": "./dist/sandboxes/e2b.js",
+      "types": "./dist/sandboxes/e2b.d.ts"
+    },
+    "./sandboxes/vercel": {
+      "import": "./dist/sandboxes/vercel.js",
+      "types": "./dist/sandboxes/vercel.d.ts"
+    },
+    "./sandboxes/podman": {
+      "import": "./dist/sandboxes/podman.js",
+      "types": "./dist/sandboxes/podman.d.ts"
+    },
+    "./sandboxes/daytona": {
+      "import": "./dist/sandboxes/daytona.js",
+      "types": "./dist/sandboxes/daytona.d.ts"
+    },
+    "./sandboxes/modal": {
+      "import": "./dist/sandboxes/modal.js",
+      "types": "./dist/sandboxes/modal.d.ts"
+    },
+    "./sandboxes/no-sandbox": {
+      "import": "./dist/sandboxes/no-sandbox.js",
+      "types": "./dist/sandboxes/no-sandbox.d.ts"
+    },
+    "./sandboxes/bwrap": {
+      "import": "./dist/sandboxes/bwrap.js",
+      "types": "./dist/sandboxes/bwrap.d.ts"
+    },
+    "./sandboxes/seatbelt": {
+      "import": "./dist/sandboxes/seatbelt.js",
+      "types": "./dist/sandboxes/seatbelt.d.ts"
+    },
+    "./sandboxes/sprites": {
+      "import": "./dist/sandboxes/sprites.js",
+      "types": "./dist/sandboxes/sprites.d.ts"
+    },
+    "./sandboxes/cloudflare": {
+      "import": "./dist/sandboxes/cloudflare.js",
+      "types": "./dist/sandboxes/cloudflare.d.ts"
+    }
+  },
+  "bin": {
+    "sandcastle": "dist/main.js"
+  },
+  "keywords": [
+    "cli",
+    "sandbox",
+    "docker",
+    "ai",
+    "agent"
+  ],
+  "packageManager": "npm@10.9.2",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cachemoney/sandcastle"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@clack/prompts": "^1.1.0",
+    "@standard-schema/spec": "^1.1.0"
+  },
+  "peerDependencies": {
+    "@daytona/sdk": ">=0.164.0 <1.0.0",
+    "@fly/sprites": ">=0.2.4 <1.0.0",
+    "@vercel/sandbox": ">=2.0.0 <6.0.0",
+    "e2b": ">=2.62.0 <3.0.0",
+    "modal": ">=0.11.0 <1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@vercel/sandbox": {
+      "optional": true
+    },
+    "@daytona/sdk": {
+      "optional": true
+    },
+    "@fly/sprites": {
+      "optional": true
+    },
+    "e2b": {
+      "optional": true
+    },
+    "modal": {
+      "optional": true
+    }
+  },
+  "files": [
+    "dist"
+  ]
+}
