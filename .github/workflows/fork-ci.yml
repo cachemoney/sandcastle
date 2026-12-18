@@ -1,0 +1,100 @@
+name: Fork CI
+
+on:
+  push:
+    branches:
+      - cachemoney/main
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Also cut and push a v<version> tag on cachemoney/dist"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-ci-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  linux:
+    name: ${{ matrix.node == 22 && 'linux' || format('linux (node {0})', matrix.node) }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm run format:check
+        if: matrix.node == 22
+      - name: Install Bubblewrap
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          bwrap --ro-bind / / true
+      - run: npm run typecheck
+        if: matrix.node == 22
+      - run: npm run agent-config -- --check
+        if: matrix.node == 22
+      - run: npm run build
+      - run: npm run api:report -- --check
+        if: matrix.node == 22
+      - run: npm run lint
+        if: matrix.node == 22
+      - run: npx vitest run --project tooling --project legacy
+      - run: npx vitest run --project e2e
+        if: matrix.node != 22
+      - run: npm run coverage:floor
+        if: matrix.node == 22
+      - run: npx tsx scripts/release-fork.ts --skip-build --dry-run --smoke-test
+        if: matrix.node == 22
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: npx vitest run --project e2e
+      - run: npx tsx scripts/release-fork.ts --skip-build --dry-run --smoke-test
+
+  update-dist:
+    needs: [linux, macos]
+    if: github.ref == 'refs/heads/cachemoney/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cachemoney/main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Configure git author
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Update cachemoney/dist
+        run: |
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.tag == true }}" = "true" ]; then
+            npx tsx scripts/release-fork.ts --push --smoke-test --tag
+          else
+            npx tsx scripts/release-fork.ts --push --smoke-test
+          fi

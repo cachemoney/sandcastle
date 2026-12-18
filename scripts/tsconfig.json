@@ -18,6 +18,7 @@
     "agent-config*.ts",
     "ensure-build.ts",
     "release-fork*.ts",
+    "sync-upstream*.ts",
     "entry-points.ts",
     "docs-reference-coverage*.ts",
     "docs-cross-links*.ts",
