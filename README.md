@@ -29,6 +29,37 @@ npm test         # Run tests with vitest
 npm run typecheck # Type-check
 ```
 
+## Fork Workflow
+
+This fork distributes pre-built artifacts from GitHub on the `cachemoney/dist` branch and `v<upstreamVersion>-cachemoney.<n>` tags, keeping `package.json` and `CHANGELOG.md` identical to upstream `main`.
+
+### Install in a project
+
+```bash
+# Pinned release tag (recommended)
+npm install github:cachemoney/sandcastle#v0.20.0-cachemoney.1
+
+# Rolling latest green build
+npm install github:cachemoney/sandcastle#cachemoney/dist
+```
+
+### Sync upstream changes and verify customizations
+
+```bash
+npx tsx scripts/sync-upstream.ts
+git push origin main && git push --force-with-lease origin cachemoney/main
+```
+
+`sync-upstream.ts` fast-forwards `main` to `upstream/main`, rebases `cachemoney/main`, prints `git range-diff`, and runs the local verification gate (use `--check-only` to re-run verification after resolving rebase conflicts). Pushing `cachemoney/main` triggers `Fork CI` (`.github/workflows/fork-ci.yml`), which runs Linux (`bwrap`) and macOS (`seatbelt`) checks and updates `cachemoney/dist` automatically once Linux passes.
+
+### Cut a pinned release tag
+
+```bash
+npx tsx scripts/release-fork.ts --tag --push --smoke-test
+```
+
+Pass `--dry-run --smoke-test` to stage, build, and smoke-test locally without updating any branch or tag.
+
 ## License
 
 MIT
