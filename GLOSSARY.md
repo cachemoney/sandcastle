@@ -23,7 +23,7 @@ The git repository on the **host** that Sandcastle works in: the one holding the
 _Avoid_: "project" (the **agent** and the **sandbox** each have their own notion of a project), "working copy", "repo" alone when the **sandbox**'s copy could be meant
 
 **Absorbed submodule**:
-A **host repo** that is a git submodule of another repository (its superproject) and keeps its history in the superproject's `.git` directory rather than its own. It is a **host repo** like any other to Sandcastle; distinct from a **host repo** that itself contains submodules.
+A **host repo** that is a git submodule of another repository (its superproject) and keeps its history in the superproject's `.git` directory rather than its own. It is a **host repo** like any other to Sandcastle; distinct from a **submodule worktree**, which belongs to a **host repo** that contains submodules.
 _Avoid_: "submodule" on its own (ambiguous between the **host repo** being one and containing some), "nested repo"
 
 **Agent**:
@@ -73,6 +73,14 @@ _Avoid_: "named-branch"
 **Worktree**:
 A git worktree created in `.sandcastle/worktrees/` on the **host**, used by the **merge-to-head** and **branch** strategies. For **bind-mount sandbox providers**, the **worktree** is mounted into the **sandbox**. For **isolated sandbox providers**, the **worktree** is the sync source/destination -- commits from the **sandbox** are pulled back into the **worktree**. Created explicitly via `createWorktree()` or implicitly by `run()` when using a non-**head** **branch strategy**.
 _Avoid_: "workspace", "branch copy", "clone"
+
+**Pinned commit**:
+The commit the **host repo** records for a submodule it contains, at the submodule's path. A **submodule worktree** starts on it, and a clean one is moved back to it when its **worktree** is reused.
+_Avoid_: "gitlink commit", "submodule commit", "submodule SHA"
+
+**Submodule worktree**:
+A git worktree of a submodule the **host repo** contains, created inside a **worktree** at the submodule's path, on the submodule's **pinned commit**. The **agent** works in it as part of the enclosing **worktree**; it is never a **worktree** of its own, and the **host repo**'s checkout of the submodule is left as it is.
+_Avoid_: "submodule checkout" (the **host repo** has one too), "nested worktree"
 
 **Source branch**:
 The branch the **agent** works on -- determined by the **branch strategy**.
