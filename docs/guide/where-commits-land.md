@@ -144,6 +144,25 @@ Sandcastle never writes to the superproject. After a merge-to-head, the superpro
 
 </details>
 
+<details>
+<summary>Can the repo contain submodules?</summary>
+
+Yes. `git worktree add` gives a new worktree each submodule's entry and an empty directory, so Sandcastle checks the submodules out into the worktree itself. For each submodule your repo has checked out, the worktree gets a submodule worktree: a git worktree of the submodule's own git dir, at the commit your repo pins there. It shares the submodule's history with your checkout, and changes nothing in your checkout:
+
+- a reused worktree moves a clean submodule worktree back to the pinned commit, and leaves a dirty one alone;
+- a submodule your repo doesn't have checked out, or whose pinned commit its git dir lacks, is left empty for the agent;
+- `git submodule update` in the worktree skips each submodule Sandcastle checked out. To change which commit a submodule worktree is on, work in its directory;
+- when the worktree is removed, its submodule worktrees go with it. Commits that only one of them held stay on a branch of the submodule, `sandcastle/submodule/<path>/<worktree>`;
+- under head, the agent works in your repo's own checkouts, and none of this applies.
+
+For the skip, Sandcastle enables `extensions.worktreeConfig` in your repo's git config, and writes the setting in each worktree's own `config.worktree`, which it mounts read-only.
+
+A merge that moves a submodule's pinned commit leaves your checkout where it was, as any git merge does. Run `git submodule update` in your repo to move it. Don't run it inside a sandbox: git rewrites the submodule's git config each time, and that file is read-only there, so it fails. Inside a sandbox, move the checkout from within the submodule instead, with `git -C <path> checkout --detach <commit>`.
+
+An [isolated sandbox provider](./kinds-of-sandbox.md#isolated-sandbox-provider) copies the repo in from the worktree as a git bundle, which has no submodules, so a worktree it runs in gets none.
+
+</details>
+
 ## Source branch and target branch
 
 A merge-to-head run involves two branches: the temporary branch the agent commits to, and your branch that it merges into. Code that reads the result needs the branch the commits end up on.

@@ -37,6 +37,10 @@ If applicable, use RGR to complete the task.
 
 Before committing, run {{CHECK_COMMANDS}} and make sure they pass.
 
+# SUBMODULES
+
+If this repo contains git submodules, each is checked out in this worktree, and a commit you make in one lands in that submodule's own history. To land work in a submodule, commit inside it, then `git add <its path>` here and commit the new pinned commit too. Never run `git submodule update`: it can't write in the sandbox.
+
 # COMMIT
 
 Make a git commit. The commit message must:

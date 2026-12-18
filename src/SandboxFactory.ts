@@ -24,6 +24,7 @@ import {
 import { syncOut } from "./syncOut.js";
 import { patchGitMountsForWindows, removeMountTempDirs } from "./mountUtils.js";
 import { registerShutdown } from "./shutdownRegistry.js";
+import { checkOutSubmodulesFor } from "./submoduleCheckouts.js";
 import { SANDBOX_REPO_DIR } from "./sandboxService.js";
 import type { MountEntry, SandboxService } from "./sandboxService.js";
 
@@ -362,7 +363,7 @@ export const WorktreeDockerSandboxFactory = {
           : undefined;
 
       const timeoutMs = timeouts?.worktreeCreationMs;
-      /** Prune stale worktrees (best-effort), then create a fresh one. */
+      /** Prune stale worktrees (best-effort), then create a fresh one with its submodules. */
       const pruneAndCreate = () =>
         WorktreeManager.pruneStale(hostRepoDir, { timeoutMs }).pipe(
           Effect.catchAll((e) =>
@@ -383,6 +384,15 @@ export const WorktreeDockerSandboxFactory = {
                   tempBranch,
                   timeoutMs,
                 }),
+          ),
+          // An isolated provider syncs a git bundle, which has no submodules.
+          Effect.flatMap((info) =>
+            checkOutSubmodulesFor(sandboxProvider, {
+              hostRepoDir,
+              worktreePath: info.path,
+              timeoutMs:
+                timeoutMs ?? WorktreeManager.DEFAULT_WORKTREE_CREATION_MS,
+            }).pipe(Effect.as(info)),
           ),
           Effect.provideService(FileSystem.FileSystem, fileSystem),
           // A SIGINT/SIGTERM exits the process before the release below runs,

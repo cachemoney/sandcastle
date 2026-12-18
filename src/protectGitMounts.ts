@@ -12,7 +12,10 @@
  *
  * An absorbed submodule's git dir is a common dir like any other
  * (`gitLayout.ts`): its files are covered the same way, the checkout's `.git`
- * pointer file included.
+ * pointer file included. So are the submodules checked out in the workspace,
+ * each with a git dir of its own (`submoduleGitDirs.ts`): the submodule
+ * worktrees inside a worktree, and under the head strategy the submodules
+ * the repo has checked out.
  */
 
 import { dirname, isAbsolute, join, posix, relative, sep } from "node:path";
@@ -27,6 +30,7 @@ import {
   statOf,
 } from "./gitMountFs.js";
 import { readGitLayout } from "./gitLayout.js";
+import { submoduleCheckoutsIn } from "./submoduleGitDirs.js";
 
 /** A bind mount as passed to a bind-mount provider. */
 export interface GitMount {
@@ -175,18 +179,24 @@ const controlPathsOf = (dir: string): Effect.Effect<string[]> =>
     }
   });
 
-/** Every repo whose `.git` the sandbox sees: the workspace, and any `.git` file mounted on its own. */
+/**
+ * Every repo whose `.git` the sandbox sees: the workspace, any `.git` file
+ * mounted on its own, and the submodules checked out in the workspace, each
+ * of which has a git dir of its own (`submoduleGitDirs.ts`).
+ */
 const reposOf = (
   mounts: readonly GitMount[],
   worktreeOrRepoPath: string,
-): string[] => [
-  ...new Set([
-    worktreeOrRepoPath,
-    ...mounts
-      .filter((m) => posix.basename(toMountPath(m.hostPath)) === ".git")
-      .map((m) => dirname(m.hostPath)),
-  ]),
-];
+): Effect.Effect<string[]> =>
+  Effect.map(submoduleCheckoutsIn(worktreeOrRepoPath), (submodules) => [
+    ...new Set([
+      worktreeOrRepoPath,
+      ...mounts
+        .filter((m) => posix.basename(toMountPath(m.hostPath)) === ".git")
+        .map((m) => dirname(m.hostPath)),
+      ...submodules,
+    ]),
+  ]);
 
 /** Marks the mount at `sandboxPath` read-only, or adds one for `hostPath`. */
 const protectAt = (
@@ -240,11 +250,12 @@ export const protectGitControlFiles = (
   worktreeOrRepoPath: string,
 ): Effect.Effect<GitMount[]> =>
   Effect.gen(function* () {
-    const controlPaths = new Set(
-      (yield* Effect.forEach(reposOf(mounts, worktreeOrRepoPath), (repo) =>
-        controlPathsOf(repo),
-      )).flat(),
-    );
+    const controlPaths = new Set<string>();
+    for (const repo of yield* reposOf(mounts, worktreeOrRepoPath)) {
+      for (const path of yield* controlPathsOf(repo)) {
+        controlPaths.add(path);
+      }
+    }
     const withRealPaths = yield* Effect.all(
       mounts.map((mount) =>
         realPath(mount.hostPath).pipe(Effect.map((real) => ({ mount, real }))),

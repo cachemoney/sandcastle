@@ -35,7 +35,7 @@ const isNotFound = (e: PlatformError): boolean =>
  * `None` when there is no `target`. Fails, with `target` left where it is,
  * when it can't be moved.
  */
-const moveAside = (
+export const moveAside = (
   target: string,
   dir: string,
 ): Effect.Effect<Option.Option<string>, WorktreeError, FileSystem.FileSystem> =>
@@ -67,7 +67,7 @@ const moveBack = (
   });
 
 /** Deletes what {@link moveAside} moved. A failure only warns: the next prune tries again. */
-const deleteMoved = (
+export const deleteMoved = (
   moved: Option.Option<string>,
 ): Effect.Effect<void, never, FileSystem.FileSystem> =>
   Effect.gen(function* () {

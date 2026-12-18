@@ -15,6 +15,7 @@ import { listDir, realPath, statOf } from "./gitMountFs.js";
 import { protectGitControlFiles } from "./protectGitMounts.js";
 import type { GitMount } from "./protectGitMounts.js";
 import { readGitLayout } from "./gitLayout.js";
+import { modulesUnder, worktreeRecordsOf } from "./submoduleGitDirs.js";
 
 const isWithin = (child: string, parent: string): boolean => {
   const rel = relative(parent, child);
@@ -40,19 +41,33 @@ export const gitDirsOf = (dir: string) =>
         : Option.none<string>(),
   }));
 
-/** The real admin dir of each linked worktree but the one at `dir`. */
+/** The real admin dir of each linked worktree but the one at `dir`, of the repo and of each of its submodules. */
 const otherAdminDirsOf = (dir: string) =>
   Effect.gen(function* () {
     const { commonDir, ownAdminDir } = yield* gitDirsOf(dir);
     if (Option.isNone(commonDir)) {
       return [];
     }
-    const worktrees = join(commonDir.value, "worktrees");
     const others: string[] = [];
+    const worktrees = join(commonDir.value, "worktrees");
     for (const name of Option.getOrElse(yield* listDir(worktrees), () => [])) {
       const real = yield* realPath(join(worktrees, name));
       if (Option.isSome(real) && !Option.contains(ownAdminDir, real.value)) {
         others.push(real.value);
+      }
+    }
+    // The same for the submodules: a submodule worktree of another worktree
+    // goes when that worktree does.
+    const here = yield* realPath(dir);
+    for (const gitDir of yield* modulesUnder(commonDir.value)) {
+      for (const record of yield* worktreeRecordsOf(gitDir)) {
+        const inside =
+          Option.isSome(record.checkout) &&
+          Option.isSome(here) &&
+          isWithin(record.checkout.value, here.value);
+        if (!inside) {
+          others.push(record.adminDir);
+        }
       }
     }
     return others;

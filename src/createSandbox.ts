@@ -55,6 +55,7 @@ import { execOk } from "./sandboxSetup.js";
 import { startSandbox } from "./startSandbox.js";
 import { syncOut } from "./syncOut.js";
 import * as WorktreeManager from "./WorktreeManager.js";
+import { checkOutSubmodulesFor } from "./submoduleCheckouts.js";
 import { copyToWorktree } from "./CopyToWorktree.js";
 import { resolveCwd } from "./resolveCwd.js";
 import { patchGitMountsForWindows, removeMountTempDirs } from "./mountUtils.js";
@@ -1316,13 +1317,26 @@ const setUpWorktreeSandbox = (
       timeoutMs,
     });
 
-    const prepared = yield* prepareSandboxOnWorktree(options, {
+    const prepared = yield* checkOutSubmodulesFor(options.sandbox, {
       hostRepoDir,
       worktreePath,
-      mountsToClean,
+      timeoutMs: timeoutMs ?? WorktreeManager.DEFAULT_WORKTREE_CREATION_MS,
     }).pipe(
+      Effect.andThen(
+        prepareSandboxOnWorktree(options, {
+          hostRepoDir,
+          worktreePath,
+          mountsToClean,
+        }),
+      ),
       Effect.onError(() =>
-        WorktreeManager.remove(worktreePath).pipe(
+        // The worktree may be a reused one with work in it: only a clean one goes.
+        WorktreeManager.checkWorktreeChanges(worktreePath).pipe(
+          Effect.flatMap((changes) =>
+            changes === "clean"
+              ? WorktreeManager.remove(worktreePath)
+              : Effect.void,
+          ),
           Effect.catchAll(() => Effect.void),
           Effect.andThen(removeMountTempDirs(mountsToClean)),
           Effect.ensuring(WorktreeManager.release(worktreePath)),

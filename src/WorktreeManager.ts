@@ -7,10 +7,10 @@ import { WorktreeError, WorktreeTimeoutError, withTimeout } from "./errors.js";
 import { hostGit } from "./hostGit.js";
 import type { HostGitOptions } from "./hostGit.js";
 import {
-  pruneRecords,
+  pruneRecordsAndSubmodules,
   removeOrphan,
-  removeWorktree,
-} from "./worktreeRemoval.js";
+  removeWorktreeAndSubmodules,
+} from "./submoduleWorktreeRemoval.js";
 import {
   checkedAdminRoot,
   orphanDeletable,
@@ -25,7 +25,7 @@ import {
 import { lockPathFor } from "./worktreeLockFile.js";
 
 /** How long creating (or pruning) worktrees may take unless `timeouts.worktreeCreationMs` says otherwise. */
-const DEFAULT_WORKTREE_CREATION_MS = 30_000;
+export const DEFAULT_WORKTREE_CREATION_MS = 30_000;
 
 /**
  * The longest the reuse refresh's `git fetch origin <branch>` may take: 10 s.
@@ -672,7 +672,8 @@ export const release = (worktreePath: string): Effect.Effect<void> =>
   releaseWorktreeLock(worktreePath);
 
 /**
- * Removes a worktree and its git metadata.
+ * Removes a worktree and its git metadata, with the submodule worktrees
+ * inside it (`submoduleWorktreeRemoval.ts`).
  *
  * The `worktreePath` must be a path inside `.sandcastle/worktrees/` so that
  * the main repository directory can be derived from it.
@@ -680,7 +681,7 @@ export const release = (worktreePath: string): Effect.Effect<void> =>
 export const remove = (
   worktreePath: string,
 ): Effect.Effect<void, WorktreeError, FileSystem.FileSystem> =>
-  removeWorktree(normalize(worktreePath));
+  removeWorktreeAndSubmodules(normalize(worktreePath));
 
 /**
  * Deletes a merge-to-head temp branch unless it holds work found nowhere else.
@@ -780,8 +781,9 @@ export const pruneStale = (
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
 
-    // Clean up git's records of worktrees whose directories are gone
-    yield* pruneRecords(repoDir);
+    // Clean up git's records of worktrees whose directories are gone, and what
+    // a run since the last one left in the submodules' git dirs.
+    yield* pruneRecordsAndSubmodules(repoDir);
     yield* pruneStaleLocks(repoDir);
 
     const worktreesDir = join(repoDir, ".sandcastle", "worktrees");

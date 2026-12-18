@@ -12,6 +12,8 @@ For each branch:
 
 After all branches are merged, make a single commit summarizing the merge.
 
+A merge can move a submodule's pinned commit without moving its checkout. Then move the checkout from inside the submodule, with `git -C <path> checkout --detach <pinned commit>`. Don't run `git submodule update`: it rewrites the submodule's git config, which is read-only here.
+
 # CLOSE ISSUES
 
 For each branch that was merged, close its issue using the following command:

@@ -53,6 +53,7 @@ import {
 } from "./startSandbox.js";
 import { syncOut } from "./syncOut.js";
 import * as WorktreeManager from "./WorktreeManager.js";
+import { checkOutSubmodulesFor } from "./submoduleCheckouts.js";
 import { copyToWorktree } from "./CopyToWorktree.js";
 import { resolveCwd } from "./resolveCwd.js";
 import { assertResumeSessionExists } from "./resumePrecheck.js";
@@ -491,6 +492,11 @@ export const createWorktree = async (
       timeoutMs,
     });
     yield* Effect.gen(function* () {
+      yield* checkOutSubmodulesFor(undefined, {
+        hostRepoDir: repoDir,
+        worktreePath: info.path,
+        timeoutMs: timeoutMs ?? WorktreeManager.DEFAULT_WORKTREE_CREATION_MS,
+      });
       if (options.copyToWorktree && options.copyToWorktree.length > 0) {
         yield* copyToWorktree(
           options.copyToWorktree,
@@ -526,8 +532,10 @@ export const createWorktree = async (
         return { preservedWorktreePath: worktreeInfo.path };
       }
 
-      yield* WorktreeManager.remove(worktreeInfo.path).pipe(
-        Effect.catchAll(() => Effect.void),
+      // A removal that fails leaves the worktree on disk: say so, as a run does.
+      const removed = yield* WorktreeManager.remove(worktreeInfo.path).pipe(
+        Effect.as(true),
+        Effect.catchAll(() => Effect.succeed(false)),
       );
 
       // merge-to-head: the temp branch only outlives each wt.run() so the
@@ -540,7 +548,9 @@ export const createWorktree = async (
         ).pipe(Effect.catchAll(() => Effect.void));
       }
 
-      return { preservedWorktreePath: undefined };
+      return {
+        preservedWorktreePath: removed ? undefined : worktreeInfo.path,
+      };
     }).pipe(
       // Removed or kept, the worktree is free for another run now.
       Effect.ensuring(WorktreeManager.release(worktreeInfo.path)),
