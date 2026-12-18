@@ -72,8 +72,10 @@ jobs:
       - run: npx vitest run --project e2e
       - run: npx tsx scripts/release-fork.ts --skip-build --dry-run --smoke-test
 
+  # `macos` runs in parallel for seatbelt() visibility without blocking
+  # cachemoney/dist updates during GitHub macos-latest runner queue outages.
   update-dist:
-    needs: [linux, macos]
+    needs: [linux]
     if: github.ref == 'refs/heads/cachemoney/main'
     runs-on: ubuntu-latest
     permissions:
