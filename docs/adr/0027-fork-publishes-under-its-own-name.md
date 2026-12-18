@@ -8,7 +8,7 @@ A **host repo** installs `@ai-hero/sandcastle` from npm, and that package is ups
 
 - The source keeps the name `@ai-hero/sandcastle`.
 - `scripts/publish-fork.ts` builds, stages what a pack would hold, rewrites `name` in the staged `package.json` to `@cachemoney/sandcastle` and its `repository` to the fork's own repo, and publishes the staging directory. It is run by hand from `cachemoney/main`.
-- A fork version is a prerelease of the next patch above the upstream version it is based on, made with changesets' prerelease mode (`changeset pre enter cachemoney`): `0.19.1-cachemoney.0` is based on `0.19.0`, and sorts above it and below upstream's `0.19.1`.
+- A fork version is a prerelease of the next semver version changesets computes above the upstream version it is based on (patch or minor, depending on accumulated changesets), made with changesets' prerelease mode (`changeset pre enter cachemoney`): e.g. `0.21.0-cachemoney.0` above `0.20.0` when minor changesets are present (or `0.20.1-cachemoney.0` for patch-only), sorting above the upstream base and below upstream's next matching release.
 - A **host repo** installs it under upstream's name with an npm alias: `"@ai-hero/sandcastle": "npm:@cachemoney/sandcastle@<version>"`. Its imports, and every **init template**, keep `@ai-hero/sandcastle`.
 
 ## Considered Options

@@ -23,5 +23,5 @@ A rebase conflict stays inside one small commit, where its purpose is known. A m
 
 - `git log main..cachemoney/main` is exactly the fork.
 - An upstream change to a file the fork edits is reviewed again at each rebase; `git range-diff` shows what the rebase did to each commit.
-- Decisions of the fork are recorded here, on `cachemoney/main` only, so `main` carries none of them. They are numbered after upstream's latest when written, and renumbered at a rebase that brings an upstream ADR with the same number.
+- Decisions of the fork are recorded here in `docs/adr/`, on `cachemoney/main` only, so `main` carries none of them. Upstream moved its own ADRs (`0001`–`0024`) to `mattpocock/sandcastle-decisions` (`eddd831`), so fork decisions stay numbered from `0025` onward with no collision or renumbering needed, and upstream's `docs/adr/README.md` is left unedited.
 - Releases are published from `cachemoney/main` under the fork's own name ([ADR 0027](./0027-fork-publishes-under-its-own-name.md)).

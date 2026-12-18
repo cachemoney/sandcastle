@@ -11,7 +11,7 @@
 //   npx tsx scripts/publish-fork.ts --skip-build
 //
 // The version is whatever package.json says, and must carry the fork's
-// prerelease tag (`0.19.1-cachemoney.0`): changesets' prerelease mode gives it
+// prerelease tag (`0.21.0-cachemoney.0`): changesets' prerelease mode gives it
 // that shape (`npx changeset pre enter cachemoney`, then `npx changeset version`
 // as usual). A version without it is refused, as it would be a fork release
 // under a version number upstream may use.
