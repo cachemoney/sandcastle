@@ -12,17 +12,17 @@ npm run -s verify -- sandcastle <run> init --template blank --agent claude-code 
 
 The agent's shell has no TTY, so every prompt must come as a flag. A missing one fails with `<flag> is required in non-interactive mode (no TTY detected).` (`src/cli.ts:233-239`). The prompts themselves (a select, a confirm) need a terminal and are unverifiable here.
 
-| Flag                      | Values                                                                                               |
-| ------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `--template`              | blank, simple-loop, sequential-reviewer, parallel-planner, parallel-planner-with-review              |
-| `--agent`                 | claude-code, pi, codex, cursor, opencode, copilot, vibe                                              |
-| `--model`                 | any id. Without it, the agent's default, never the cheapest. Pass `doctor`'s model; options by hand. |
-| `--sandbox`               | docker, podman (`src/InitService.ts:595-608`). Vercel and Daytona exist only in the JS API           |
-| `--issue-tracker`         | github-issues, beads, custom                                                                         |
-| `--create-label`          | true/false (github-issues only)                                                                      |
-| `--build-image`           | true/false (skipped for custom)                                                                      |
-| `--install-template-deps` | true/false (planner templates, when zod is absent)                                                   |
-| `--image-name`            | overrides `sandcastle:<dir>`. Keep the run id in it, or cleanup can't find the image                 |
+| Flag                      | Values                                                                                                                                                                                                                                                                                         |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--template`              | blank, simple-loop, sequential-reviewer, parallel-planner, parallel-planner-with-review, parallel-planner-with-review-opencode (this fork's: written for `--agent opencode`, `--sandbox bwrap` or `seatbelt`, and `--issue-tracker github-issues`, and `init` refuses any other choice for it) |
+| `--agent`                 | claude-code, pi, codex, cursor, opencode, copilot, vibe                                                                                                                                                                                                                                        |
+| `--model`                 | any id. Without it, the agent's default, never the cheapest. Pass `doctor`'s model; options by hand.                                                                                                                                                                                           |
+| `--sandbox`               | docker, podman, bwrap, seatbelt (`src/InitService.ts:595-608`; the native ones write no image). Vercel and Daytona exist only in the JS API                                                                                                                                                    |
+| `--issue-tracker`         | github-issues, beads, custom                                                                                                                                                                                                                                                                   |
+| `--create-label`          | true/false (github-issues only)                                                                                                                                                                                                                                                                |
+| `--build-image`           | true/false (skipped for custom)                                                                                                                                                                                                                                                                |
+| `--install-template-deps` | true/false (planner templates, when zod is absent)                                                                                                                                                                                                                                             |
+| `--image-name`            | overrides `sandcastle:<dir>`. Keep the run id in it, or cleanup can't find the image                                                                                                                                                                                                           |
 
 There is no package-manager flag. It is detected from `packageManager`, then the lockfile, then npm (`detectPackageManager` in `src/InitService.ts`). Init writes the `onSandboxReady` install, and the prompts' `typecheck`/`test` commands, only from the host's package.json (`detectProjectCommands`): no package.json, no install hook (`onSandboxReady: []`) and no verify step.
 
