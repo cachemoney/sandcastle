@@ -696,6 +696,12 @@ export const orchestrate = (
                           hostRepoDir,
                           failedSessionId,
                         );
+                      if (failedSessionFile !== undefined) {
+                        yield* display.status(
+                          label(`Session captured: ${failedSessionFile}`),
+                          "info",
+                        );
+                      }
                       return withFailedSession(error, {
                         sessionId: failedSessionId,
                         ...(failedSessionFile === undefined
@@ -741,9 +747,14 @@ export const orchestrate = (
                       (error): Effect.Effect<never, SandboxError> =>
                         error instanceof AgentError ||
                         error instanceof AgentIdleTimeoutError
-                          ? Effect.flatMap(
-                              keepFailedSession(error),
-                              Effect.fail,
+                          ? keepFailedSession(error).pipe(
+                              Effect.tap((failed) =>
+                                display.status(
+                                  label(`Error: ${failed.message}`),
+                                  "error",
+                                ),
+                              ),
+                              Effect.flatMap(Effect.fail),
                             )
                           : Effect.fail(error),
                     ),

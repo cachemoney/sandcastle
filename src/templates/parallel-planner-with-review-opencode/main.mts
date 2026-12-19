@@ -1,7 +1,4 @@
-// Parallel Planner with Review, with OpenCode in a native sandbox: the
-// parallel-planner-with-review template, run with OpenCode in Bubblewrap
-// (Linux, WSL2) or Seatbelt (macOS). Each configured model is asked to answer
-// before any work starts. Usage: npx tsx .sandcastle/main.mts
+// Parallel Planner with Review (OpenCode in Bubblewrap/Seatbelt). Usage: npx tsx .sandcastle/main.mts
 
 import { execFile, spawn } from "node:child_process";
 import { once } from "node:events";
@@ -12,18 +9,14 @@ import * as sandcastle from "@ai-hero/sandcastle";
 import { bwrap } from "@ai-hero/sandcastle/sandboxes/bwrap";
 import { seatbelt } from "@ai-hero/sandcastle/sandboxes/seatbelt";
 import { z } from "zod";
-// The planner emits its plan as JSON inside <plan> tags; Output.object
-// extracts it and checks it against this schema (any Standard Schema works).
+
 const planSchema = z.object({
   issues: z.array(
     z.object({ id: z.string(), title: z.string(), branch: z.string() }),
   ),
 });
 
-// True when `branch` has commits the current branch doesn't. The review and
-// merge phases ask git rather than trusting this cycle's `commits`: a branch
-// an earlier cycle advanced but never merged gets no new commits when its
-// issue comes round again, and would never be reviewed.
+// Ask git so an earlier cycle's unmerged commits still get reviewed and merged.
 const isAheadOfHead = async (branch: string): Promise<boolean> => {
   const git = spawn("git", ["rev-list", "--count", `HEAD..${branch}`], {
     stdio: ["ignore", "pipe", "inherit"],
@@ -36,30 +29,32 @@ const isAheadOfHead = async (branch: string): Promise<boolean> => {
   await closed;
   return git.exitCode === 0 && Number(count.trim()) > 0;
 };
-const MAX_ITERATIONS = 10; // Model per role, declared once so a run's name and its agent can't drift
-// apart. `sandcastle init` fills each from its `--model`; give a role a
-// stronger model by changing its line.
+const idleTimeoutSessionId = (error: unknown): string | undefined =>
+  typeof error === "object" &&
+  error !== null &&
+  "_tag" in error &&
+  error._tag === "AgentIdleTimeoutError" &&
+  "sessionId" in error &&
+  typeof error.sessionId === "string" &&
+  error.sessionId.length > 0
+    ? error.sessionId
+    : undefined;
+const MAX_ITERATIONS = 10;
 const MODELS = {
   planner: "{{MODEL}}",
   implementer: "{{MODEL}}",
   reviewer: "{{MODEL}}",
   merger: "{{MODEL}}",
 } as const;
-// The run name shows in the startup banner and the log file's name, so a
-// role, its model and the start time say which model answered.
 const runName = (role: keyof typeof MODELS): string =>
   `${role}/${MODELS[role].split("/").at(-1)} ${new Date().toISOString().slice(0, 19).replaceAll("T", " ")}Z`;
 
-// A native sandbox has a private home, so its OpenCode can't see yours, nor
-// the providers in your opencode.json. That file is passed in as agent config,
-// which mounts nothing.
+// Pass host opencode.json as agent config so the private sandbox home sees providers without mounting ~/.
 const hostConfigPath = join(
   process.env["XDG_CONFIG_HOME"] ?? join(homedir(), ".config"),
   "opencode",
   "opencode.json",
 );
-// OpenCode's config, and perhaps the two keys Sandcastle sets itself, which
-// `OpenCodeConfig` leaves out.
 type HostConfig = sandcastle.OpenCodeConfig & {
   model?: string;
   default_agent?: string;
@@ -70,13 +65,10 @@ const hostOpenCodeConfig = async (): Promise<
   sandcastle.OpenCodeConfig | undefined
 > => {
   const text = await readFile(hostConfigPath, "utf8").catch(() => undefined);
-  if (text === undefined) {
-    return undefined;
-  }
+  if (text === undefined) return undefined;
   const parsed: unknown = JSON.parse(text);
-  if (!isHostConfig(parsed)) {
+  if (!isHostConfig(parsed))
     throw new Error(`${hostConfigPath} is not a JSON object.`);
-  }
   const config: HostConfig = { ...parsed };
   delete config.model;
   delete config.default_agent;
@@ -85,9 +77,36 @@ const hostOpenCodeConfig = async (): Promise<
 const hostConfig = await hostOpenCodeConfig();
 const openCode = (role: keyof typeof MODELS) =>
   sandcastle.opencode(MODELS[role], { config: hostConfig });
-// Install hooks only for worktree phases (execute + review): planner and
-// merger run in the real checkout, where an install would rewrite the host's
-// node_modules. A cold install takes longer than a hook's default minute.
+const runReview = async (
+  sandbox: Awaited<ReturnType<typeof sandcastle.createSandbox>>,
+  issue: z.infer<typeof planSchema>["issues"][number],
+): Promise<sandcastle.SandboxRunResult> => {
+  try {
+    const review = await sandbox.run({
+      name: runName("reviewer"),
+      maxIterations: 1,
+      agent: openCode("reviewer"),
+      promptFile: "./.sandcastle/review-prompt.md",
+      promptArgs: { BRANCH: issue.branch },
+    });
+    return review;
+  } catch (error) {
+    const sessionId = idleTimeoutSessionId(error);
+    if (sessionId === undefined) throw error;
+    console.warn(
+      `  ⚠ ${issue.id} (${issue.branch}) reviewer hit idle timeout; resuming session ${sessionId} once.`,
+    );
+    return sandbox.run({
+      name: runName("reviewer"),
+      maxIterations: 1,
+      agent: openCode("reviewer"),
+      resumeSession: sessionId,
+      prompt:
+        "Your previous turn hit the idle timeout with no output. Check `git status` and `git diff`, finish verifying your changes without long silent loops or background commands, commit verified refinements (or revert them if unneeded), and output <promise>COMPLETE</promise>.",
+    });
+  }
+};
+// Install hooks only for worktree phases (planner/merger run on the host checkout).
 const installHooks = {
   sandbox: {
     onSandboxReady: [
@@ -98,30 +117,16 @@ const installHooks = {
     ],
   },
 };
-
-// Copy node_modules from the host into the worktree before each execute
-// sandbox starts; the hook above is the safety net. Safe only with a worktree.
 const copyToWorktree = ["node_modules"];
-// An npm cache only sandboxes use, so installs don't start cold in each
-// sandbox's private home. Not the host's own ~/.npm, which a sandbox could
-// write to through its mount.
 const npmCacheDir = join(homedir(), ".cache", "sandcastle", "npm");
 await mkdir(npmCacheDir, { recursive: true });
-// Options of both native providers. A native sandbox inherits none of the
-// host shell's environment: secrets travel in .sandcastle/.env.
 const options = {
   env: { npm_config_cache: npmCacheDir },
   mounts: [{ hostPath: npmCacheDir, sandboxPath: npmCacheDir }],
 };
-
-// Seatbelt on macOS (14+), Bubblewrap on Linux and WSL2. Both fail loudly
-// when they can't run: neither falls back to running the agent unsandboxed.
 const nativeSandbox = () =>
   process.platform === "darwin" ? seatbelt(options) : bwrap(options);
-// A provider can retire a model without removing it from its model list, and
-// a loop finds out only when a run fails mid-pipeline, so each configured
-// model is asked to answer once first. Each runs standalone on a throwaway
-// home: standalone runs sharing the host's OpenCode database race on updates.
+// Verify each configured model responds on a throwaway OpenCode DB before starting.
 const askModel = async (
   model: string,
 ): Promise<{ ok: boolean; detail: string }> => {
@@ -230,13 +235,7 @@ for (let iteration = 1; iteration <= MAX_ITERATIONS; iteration++) {
         // when this run committed: an earlier cycle may have committed and
         // then failed before its review.
         if (await isAheadOfHead(issue.branch)) {
-          const review = await sandbox.run({
-            name: runName("reviewer"),
-            maxIterations: 1,
-            agent: openCode("reviewer"),
-            promptFile: "./.sandcastle/review-prompt.md",
-            promptArgs: { BRANCH: issue.branch },
-          });
+          const review = await runReview(sandbox, issue);
           // Each run reports only its own commits; the merge phase wants all.
           return {
             ...review,

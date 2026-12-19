@@ -52,4 +52,10 @@ If you find improvements to make:
 
 If the code is already clean and well-structured, do nothing.
 
+## Guardrails
+
+- Keep shell commands short and visible: do not launch multi-run test loops or background commands that can stay silent for several minutes (Sandcastle aborts runs after 10 minutes with no agent output).
+- If a test fails intermittently in code you did not touch, re-run only that test file to check it — do not loop the entire test suite repeatedly.
+- Do not leave uncommitted edits behind: either commit verified improvements or revert them before finishing.
+
 Once complete, output <promise>COMPLETE</promise>.

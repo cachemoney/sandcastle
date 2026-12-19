@@ -45,6 +45,7 @@ Pick the highest-priority open issue that is not blocked by another open issue.
 - Do not close an issue until you have committed the fix and verified tests pass.
 - Do not leave commented-out code or TODO comments in committed code.
 - If you are blocked (missing context, failing tests you cannot fix, external dependency), leave a comment on the issue and move on — do not close it.
+- Keep shell commands short and visible: do not launch multi-run test loops or background commands that can stay silent for several minutes (Sandcastle aborts runs after 10 minutes with no agent output).
 
 # Done
 

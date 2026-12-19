@@ -580,6 +580,35 @@ describe("InitService scaffold", () => {
       expect(section).toContain("break");
       expect(section).not.toContain("continue");
     });
+
+    it("prompts warn against long silent background commands", async () => {
+      const dir = await makeDir();
+      await runScaffold(dir, { templateName: "sequential-reviewer" });
+
+      const implement = await readFile(
+        join(dir, ".sandcastle", "implement-prompt.md"),
+        "utf8",
+      );
+      const review = await readFile(
+        join(dir, ".sandcastle", "review-prompt.md"),
+        "utf8",
+      );
+      expect(implement).toContain("10 minutes");
+      expect(review).toContain("10 minutes");
+      expect(review).toContain("background commands");
+    });
+  });
+
+  it("simple-loop prompt warns against long silent background commands", async () => {
+    const dir = await makeDir();
+    await runScaffold(dir, { templateName: "simple-loop" });
+
+    const prompt = await readFile(
+      join(dir, ".sandcastle", "prompt.md"),
+      "utf8",
+    );
+    expect(prompt).toContain("10 minutes");
+    expect(prompt).toContain("background commands");
   });
 
   it("simple-loop template does not scaffold compiled .js or .d.ts files", async () => {
@@ -1196,6 +1225,18 @@ describe("InitService scaffold", () => {
       expect(envExample).toContain("CLAUDE_CODE_OAUTH_TOKEN=");
       expect(envExample).toContain("GH_TOKEN=");
     });
+
+    it("implement-prompt.md warns against long silent background commands", async () => {
+      const dir = await makeDir();
+      await runScaffold(dir, { templateName: "parallel-planner" });
+
+      const prompt = await readFile(
+        join(dir, ".sandcastle", "implement-prompt.md"),
+        "utf8",
+      );
+      expect(prompt).toContain("10 minutes");
+      expect(prompt).toContain("background commands");
+    });
   });
 
   describe("parallel-planner-with-review template", () => {
@@ -1334,6 +1375,45 @@ describe("InitService scaffold", () => {
       expect(prompt).toContain("{{TASK_ID}}");
       expect(prompt).toContain("{{ISSUE_TITLE}}");
       expect(prompt).toContain("{{BRANCH}}");
+    });
+
+    it("prompts warn against long silent background commands", async () => {
+      const dir = await makeDir();
+      await runScaffold(dir, { templateName: "parallel-planner-with-review" });
+
+      const implement = await readFile(
+        join(dir, ".sandcastle", "implement-prompt.md"),
+        "utf8",
+      );
+      const review = await readFile(
+        join(dir, ".sandcastle", "review-prompt.md"),
+        "utf8",
+      );
+      expect(implement).toContain("10 minutes");
+      expect(review).toContain("10 minutes");
+      expect(review).toContain("background commands");
+    });
+
+    it("parallel-planner-with-review-opencode prompts warn against long silent background commands", async () => {
+      const dir = await makeDir();
+      await runScaffold(dir, {
+        templateName: "parallel-planner-with-review-opencode",
+        agent: opencodeAgent,
+        model: "zai/glm-5.3-flash",
+        sandboxProvider: requireSandboxProvider("bwrap"),
+      });
+
+      const implement = await readFile(
+        join(dir, ".sandcastle", "implement-prompt.md"),
+        "utf8",
+      );
+      const review = await readFile(
+        join(dir, ".sandcastle", "review-prompt.md"),
+        "utf8",
+      );
+      expect(implement).toContain("10 minutes");
+      expect(review).toContain("10 minutes");
+      expect(review).toContain("background commands");
     });
 
     it("review-prompt.md contains {{BRANCH}} prompt argument", async () => {
