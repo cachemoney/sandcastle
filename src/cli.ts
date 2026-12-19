@@ -1,4 +1,4 @@
-import { Command, Options } from "@effect/cli";
+import { Args, Command, Options } from "@effect/cli";
 import { FileSystem } from "@effect/platform";
 import { Effect, Option } from "effect";
 import * as clack from "@clack/prompts";
@@ -46,6 +46,9 @@ import type {
 import { defaultImageName } from "./sandboxes/docker.js";
 import { ConfigDirError, InitError } from "./errors.js";
 import type { DockerError, PodmanError } from "./errors.js";
+import { runTailLogs } from "./tailLogs.js";
+import { DEFAULT_LOGS_DIR } from "./tailLogsCore.js";
+import type { BacklogMode } from "./tailLogsCore.js";
 import { VERSION } from "./version.js";
 
 // --- Shared options ---
@@ -1172,6 +1175,109 @@ const podmanCommand = Command.make("podman", {}, () =>
   Command.withSubcommands([podmanBuildImageCommand, podmanRemoveImageCommand]),
 );
 
+// --- Logs command ---
+
+const logFileArg = Args.text({ name: "file" }).pipe(
+  Args.withDescription("Pin a specific run log file (disables auto-switching)"),
+  Args.optional,
+);
+
+const logsAllOption = Options.boolean("all").pipe(
+  Options.withDescription(
+    "Print the entire file instead of starting at the latest run",
+  ),
+);
+
+const logsLinesOption = Options.integer("lines").pipe(
+  Options.withAlias("n"),
+  Options.withDescription("Start from the last N lines"),
+  Options.optional,
+);
+
+const logsDirOption = Options.text("dir").pipe(
+  Options.withDescription(
+    `Override logs directory (default: ${DEFAULT_LOGS_DIR})`,
+  ),
+  Options.optional,
+);
+
+const logsNoFollowOption = Options.boolean("no-follow").pipe(
+  Options.withDescription("Pretty-print the selected log and exit"),
+);
+
+const logsColorOption = Options.boolean("color").pipe(
+  Options.withDescription("Force ANSI colors on"),
+);
+
+const logsNoColorOption = Options.boolean("no-color").pipe(
+  Options.withDescription("Disable ANSI colors"),
+);
+
+const failLogsOption = (message: string): Effect.Effect<void> =>
+  Effect.sync(() => {
+    process.stderr.write(`${message}\n`);
+    process.exitCode = 1;
+  });
+
+const resolveLogsBacklog = (
+  all: boolean,
+  lines: Option.Option<number>,
+): BacklogMode => {
+  if (Option.isSome(lines)) return { kind: "lines", count: lines.value };
+  if (all) return { kind: "all" };
+  return { kind: "latest-run" };
+};
+
+const resolveLogsColorFlag = (
+  color: boolean,
+  noColor: boolean,
+): "always" | "never" | undefined => {
+  if (color) return "always";
+  if (noColor) return "never";
+  return undefined;
+};
+
+const logsCommand = Command.make(
+  "logs",
+  {
+    file: logFileArg,
+    all: logsAllOption,
+    lines: logsLinesOption,
+    dir: logsDirOption,
+    noFollow: logsNoFollowOption,
+    color: logsColorOption,
+    noColor: logsNoColorOption,
+  },
+  ({ file, all, lines, dir, noFollow, color, noColor }) =>
+    Effect.gen(function* () {
+      if (Option.isSome(lines) && lines.value < 0) {
+        yield* failLogsOption(
+          `Invalid line count "${String(lines.value)}". Expected a non-negative integer.`,
+        );
+        return;
+      }
+      if (Option.isSome(dir) && dir.value === "") {
+        yield* failLogsOption("Missing value for --dir.");
+        return;
+      }
+      if (color && noColor) {
+        yield* failLogsOption("Cannot use both --color and --no-color.");
+        return;
+      }
+      yield* runTailLogs({
+        file: Option.getOrUndefined(file),
+        dir: Option.getOrElse(dir, () => DEFAULT_LOGS_DIR),
+        backlog: resolveLogsBacklog(all, lines),
+        follow: !noFollow,
+        colorFlag: resolveLogsColorFlag(color, noColor),
+      });
+    }),
+).pipe(
+  Command.withDescription(
+    `Watch and pretty-print Sandcastle logs from ${DEFAULT_LOGS_DIR}/.`,
+  ),
+);
+
 // --- Root command ---
 
 const rootCommand = Command.make("sandcastle", {}, () =>
@@ -1183,7 +1289,12 @@ const rootCommand = Command.make("sandcastle", {}, () =>
 );
 
 export const sandcastle = rootCommand.pipe(
-  Command.withSubcommands([initCommand, dockerCommand, podmanCommand]),
+  Command.withSubcommands([
+    initCommand,
+    logsCommand,
+    dockerCommand,
+    podmanCommand,
+  ]),
 );
 
 export const cli = Command.run(sandcastle, {

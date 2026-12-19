@@ -25,7 +25,6 @@
     "docs-links*.ts",
     "docs-examples*.ts",
     "docs-pairs*.ts",
-    "docs-pairs/**/*.ts",
-    "tail-logs*.ts"
+    "docs-pairs/**/*.ts"
   ]
 }

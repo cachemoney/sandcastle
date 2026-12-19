@@ -105,9 +105,10 @@ describe("sandcastle --help", () => {
     ({ output: help } = await sandcastle(["--help"]));
   }, 30_000);
 
-  it("lists init and the docker and podman image commands", () => {
+  it("lists init, logs, and the docker and podman image commands", () => {
     expect(help).toContain("sandcastle");
     expect(help).toContain("init");
+    expect(help).toContain("logs");
     expect(help).toContain("docker build-image");
     expect(help).toContain("docker remove-image");
     expect(help).toContain("podman build-image");

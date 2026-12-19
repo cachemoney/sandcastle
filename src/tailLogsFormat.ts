@@ -1,4 +1,5 @@
 import { styleText } from "node:util";
+import { DateTime, Either, Option, Schema } from "effect";
 
 export type ColorFlag = "always" | "never" | undefined;
 
@@ -67,6 +68,12 @@ const TOOL_CALL_RE =
 const DEFAULT_STATE: FormatState = { inSummary: false };
 const SUMMARY_STATE: FormatState = { inSummary: true };
 
+const decodeJsonObject = Schema.decodeUnknownEither(
+  Schema.parseJson(
+    Schema.Record({ key: Schema.String, value: Schema.Unknown }),
+  ),
+);
+
 const paint = (style: TextStyle, text: string, color: boolean): string =>
   color ? styleText(style, text, { validateStream: false }) : text;
 
@@ -75,39 +82,37 @@ const pad2 = (value: number): string => String(value).padStart(2, "0");
 export const resolveColorEnabled = (opts: {
   readonly flag: ColorFlag;
   readonly isTTY: boolean;
-  readonly env: Record<string, string | undefined>;
+  readonly noColor: boolean;
+  readonly forceColor: string | undefined;
 }): boolean => {
   if (opts.flag === "always") return true;
   if (opts.flag === "never") return false;
-  if (opts.env["NO_COLOR"] !== undefined) return false;
-  const forceColor = opts.env["FORCE_COLOR"];
-  if (forceColor !== undefined && forceColor !== "" && forceColor !== "0") {
+  if (opts.noColor) return false;
+  if (
+    opts.forceColor !== undefined &&
+    opts.forceColor !== "" &&
+    opts.forceColor !== "0"
+  ) {
     return true;
   }
   return opts.isTTY;
 };
 
-export const formatLocalTime = (iso: string): string => {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return iso;
-  const year = date.getFullYear();
-  const month = pad2(date.getMonth() + 1);
-  const day = pad2(date.getDate());
-  const hours = pad2(date.getHours());
-  const minutes = pad2(date.getMinutes());
-  const seconds = pad2(date.getSeconds());
-  return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
-};
+export const formatLocalTime = (iso: string): string =>
+  Option.match(DateTime.make(iso), {
+    onNone: () => iso,
+    onSome: (utc) => {
+      const p = DateTime.toParts(
+        DateTime.setZone(utc, DateTime.zoneMakeLocal()),
+      );
+      return `${p.year}-${pad2(p.month)}-${pad2(p.day)} ${pad2(p.hours)}:${pad2(p.minutes)}:${pad2(p.seconds)}`;
+    },
+  });
 
-const isVerboseJson = (line: string): boolean => {
-  if (!line.startsWith("{") || !line.endsWith("}")) return false;
-  try {
-    const parsed: unknown = JSON.parse(line);
-    return typeof parsed === "object" && parsed !== null;
-  } catch {
-    return false;
-  }
-};
+const isVerboseJson = (line: string): boolean =>
+  line.startsWith("{") &&
+  line.endsWith("}") &&
+  Either.isRight(decodeJsonObject(line));
 
 const SIMPLE_MATCHERS: readonly (readonly [RegExp, LineKind])[] = [
   [ITERATION_RE, "iteration"],
