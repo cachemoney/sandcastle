@@ -61,7 +61,8 @@ const LIFECYCLE_DONE_RE = /^.+ done \(\d+\.\ds\)$/u;
 const LIFECYCLE_START_RE =
   /^(?:Setting up sandbox|Collecting commits|Creating worktree|Copying files to worktree|Starting sandbox|Sync in|Sync out)$/u;
 const ELLIPSIS_STEP_RE = /^.+?\.\.\.$/u;
-const LIFECYCLE_INFO_RE = /^(?:Resuming session|Capturing session)$/u;
+const LIFECYCLE_INFO_RE =
+  /^(?:Resuming session|Capturing session|Session captured: .+)$/u;
 const TOOL_CALL_RE =
   /^(?<tool>[A-Za-z][A-Za-z0-9_.:/-]{1,63})\((?<args>.*)\)$/u;
 

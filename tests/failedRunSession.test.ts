@@ -197,6 +197,9 @@ describe("a run that fails after its agent started a session", () => {
       agent().sessionStorage.hostSessionFilePath(repo, SESSION_ID),
     );
     expect(existsSync(error.sessionFilePath)).toBe(true);
+    const log = await readFile(path.join(root, "run.log"), "utf8");
+    expect(log).toContain(`Session captured: ${error.sessionFilePath}`);
+    expect(log).toContain(`Error: ${error.message}`);
   });
 
   it("lets the next run resume the failed run's session", async () => {
@@ -236,6 +239,9 @@ describe("a run that fails after its agent started a session", () => {
     await expect(readFile(sessionFilePath, "utf8")).resolves.toContain(
       SESSION_ID,
     );
+    const log = await readFile(path.join(root, "run.log"), "utf8");
+    expect(log).toContain(`Session captured: ${sessionFilePath}`);
+    expect(log).toContain("Error: Agent idle for");
 
     const result = await runWith(scriptedSandbox(["done"], recorder), {
       resumeSession: SESSION_ID,

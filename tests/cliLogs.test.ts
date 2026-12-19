@@ -205,6 +205,7 @@ describe("sandcastle logs", () => {
       "Installing deps...",
       "Setting up sandbox done (1.4s)",
       "Resuming session",
+      "Session captured: /tmp/ses_123.json",
       "Agent started",
       `Bash(${longArg})`,
       "Context window: 47k / 200k",
@@ -240,6 +241,7 @@ describe("sandcastle logs", () => {
     expect(plain.stdout).toContain("· Installing deps...");
     expect(plain.stdout).toContain("✓ Setting up sandbox done (1.4s)");
     expect(plain.stdout).toContain("· Resuming session");
+    expect(plain.stdout).toContain("· Session captured: /tmp/ses_123.json");
     expect(plain.stdout).toContain("● Agent started");
     expect(plain.stdout).toContain(`⚙ Bash(${longArg})`);
     expect(plain.stdout).toContain("◈ Context window: 47k / 200k");

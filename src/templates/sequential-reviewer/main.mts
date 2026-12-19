@@ -24,6 +24,23 @@
 import * as sandcastle from "@ai-hero/sandcastle";
 import { docker } from "@ai-hero/sandcastle/sandboxes/docker";
 
+// If an error is an AgentIdleTimeoutError with a captured session id, return
+// that id so the reviewer can be resumed once.
+const idleTimeoutSessionId = (error: unknown): string | undefined => {
+  if (
+    typeof error === "object" &&
+    error !== null &&
+    "_tag" in error &&
+    error._tag === "AgentIdleTimeoutError" &&
+    "sessionId" in error &&
+    typeof error.sessionId === "string" &&
+    error.sessionId.length > 0
+  ) {
+    return error.sessionId;
+  }
+  return undefined;
+};
+
 // ---------------------------------------------------------------------------
 // Configuration
 // ---------------------------------------------------------------------------
@@ -100,15 +117,33 @@ for (let iteration = 1; iteration <= MAX_ITERATIONS; iteration++) {
     // Phase 1. It uses the {{BRANCH}} prompt argument to inspect the right
     // branch, and either approves or makes corrections directly on the branch.
     // -----------------------------------------------------------------------
-    await sandbox.run({
-      name: "reviewer",
-      maxIterations: 1,
-      agent: sandcastle.claudeCode("sonnet"),
-      promptFile: "./.sandcastle/review-prompt.md",
-      promptArgs: {
-        BRANCH: branch,
-      },
-    });
+    try {
+      await sandbox.run({
+        name: "reviewer",
+        maxIterations: 1,
+        agent: sandcastle.claudeCode("sonnet"),
+        promptFile: "./.sandcastle/review-prompt.md",
+        promptArgs: {
+          BRANCH: branch,
+        },
+      });
+    } catch (error) {
+      const sessionId = idleTimeoutSessionId(error);
+      if (sessionId === undefined) {
+        throw error;
+      }
+      console.warn(
+        `Reviewer hit idle timeout on ${branch}; resuming session ${sessionId} once.`,
+      );
+      await sandbox.run({
+        name: "reviewer",
+        maxIterations: 1,
+        agent: sandcastle.claudeCode("sonnet"),
+        resumeSession: sessionId,
+        prompt:
+          "Your previous turn hit the idle timeout with no output. Check `git status` and `git diff`, finish verifying your changes without long silent loops or background commands, commit verified refinements (or revert them if unneeded), and output <promise>COMPLETE</promise>.",
+      });
+    }
 
     console.log("\nReview complete.");
   } finally {

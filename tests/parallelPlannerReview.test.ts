@@ -29,6 +29,7 @@ const AgentRun = z.object({
   name: z.string(),
   branch: z.string().optional(),
   branches: z.string().optional(),
+  resumeSession: z.string().optional(),
 });
 type AgentRun = z.infer<typeof AgentRun>;
 
@@ -38,6 +39,7 @@ const FAKE_INDEX = `import { appendFileSync } from "node:fs";
 const log = (run) =>
   appendFileSync(process.env.FAKE_SANDCASTLE_LOG, JSON.stringify(run) + "\\n");
 let plans = 0;
+let reviewFailed = false;
 export const claudeCode = (model) => ({ model });
 export const Output = { object: (options) => options };
 export const run = async (options) => {
@@ -49,7 +51,12 @@ export const run = async (options) => {
 };
 export const createSandbox = async ({ branch }) => ({
   run: async (options) => {
-    log({ name: options.name, branch });
+    log({ name: options.name, branch, resumeSession: options.resumeSession });
+    if (options.name === "reviewer" && !reviewFailed && process.env.FAKE_REVIEW_FAIL) {
+      reviewFailed = true;
+      const spec = JSON.parse(process.env.FAKE_REVIEW_FAIL);
+      throw Object.assign(new Error(spec.message), spec);
+    }
     return { commits: [] };
   },
   close: async () => undefined,
@@ -80,10 +87,15 @@ const installFakeSandcastle = (dir: string): void => {
 
 /** Runs `main` in `cwd` and returns the agent runs it made, in order. */
 const runTemplate = async (
-  cwd: string,
-  main: string,
+  repo: { readonly dir: string; readonly main: string },
   plan: readonly { id: string; title: string; branch: string }[],
+  reviewFail?: {
+    readonly _tag?: string;
+    readonly message: string;
+    readonly sessionId?: string;
+  },
 ): Promise<readonly AgentRun[]> => {
+  const { dir: cwd, main } = repo;
   const logFile = path.join(cwd, "agent-runs.jsonl");
   writeFileSync(logFile, "");
   const exitCode = await new Promise<number | null>((resolve, reject) => {
@@ -93,6 +105,9 @@ const runTemplate = async (
         ...process.env,
         FAKE_SANDCASTLE_LOG: logFile,
         FAKE_PLAN: JSON.stringify(plan),
+        ...(reviewFail === undefined
+          ? {}
+          : { FAKE_REVIEW_FAIL: JSON.stringify(reviewFail) }),
       },
       stdio: "ignore",
     });
@@ -162,7 +177,7 @@ describe("parallel-planner-with-review template", () => {
     // An issue with no work on its branch yet.
     repo.git("branch", "issue-2");
 
-    const runs = await runTemplate(repo.dir, repo.main, [
+    const runs = await runTemplate(repo, [
       { id: "1", title: "Earlier work", branch: "issue-1" },
       { id: "2", title: "No work", branch: "issue-2" },
     ]);
@@ -180,7 +195,7 @@ describe("parallel-planner-with-review template", () => {
     const repo = await scaffoldedRepo();
     repo.git("branch", "issue-1");
 
-    const runs = await runTemplate(repo.dir, repo.main, [
+    const runs = await runTemplate(repo, [
       { id: "1", title: "No work", branch: "issue-1" },
     ]);
 
@@ -190,4 +205,62 @@ describe("parallel-planner-with-review template", () => {
       "planner",
     ]);
   }, 60_000);
+
+  it("resumes a reviewer once when it hits AgentIdleTimeoutError with a sessionId, then merges", async () => {
+    const repo = await scaffoldedRepo();
+    repo.git("branch", "issue-1");
+    repo.git("checkout", "-q", "issue-1");
+    repo.git("commit", "--allow-empty", "-m", "work to review");
+    repo.git("checkout", "-q", "main");
+
+    const runs = await runTemplate(
+      repo,
+      [{ id: "1", title: "Timeout once", branch: "issue-1" }],
+      {
+        _tag: "AgentIdleTimeoutError",
+        sessionId: "ses-idle-1",
+        message: "Agent idle for 600 seconds",
+      },
+    );
+
+    const reviews = runs.filter((run) => run.name === "reviewer");
+    const merges = runs.filter((run) => run.name === "merger");
+    expect(reviews).toStrictEqual([
+      { name: "reviewer", branch: "issue-1" },
+      { name: "reviewer", branch: "issue-1", resumeSession: "ses-idle-1" },
+    ]);
+    expect(merges).toStrictEqual([{ name: "merger", branches: "- issue-1" }]);
+  }, 60_000);
+
+  it.each([
+    { label: "a non-idle error", spec: { message: "boom" } },
+    {
+      label: "an idle timeout without sessionId",
+      spec: {
+        _tag: "AgentIdleTimeoutError",
+        message: "Agent idle for 600 seconds",
+      },
+    },
+  ])(
+    "does not resume or merge when the reviewer fails with $label",
+    async ({ spec }) => {
+      const repo = await scaffoldedRepo();
+      repo.git("branch", "issue-1");
+      repo.git("checkout", "-q", "issue-1");
+      repo.git("commit", "--allow-empty", "-m", "work to review");
+      repo.git("checkout", "-q", "main");
+
+      const runs = await runTemplate(
+        repo,
+        [{ id: "1", title: "Fails review", branch: "issue-1" }],
+        spec,
+      );
+
+      expect(runs.filter((run) => run.name === "reviewer")).toStrictEqual([
+        { name: "reviewer", branch: "issue-1" },
+      ]);
+      expect(runs.filter((run) => run.name === "merger")).toStrictEqual([]);
+    },
+    60_000,
+  );
 });
