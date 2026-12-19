@@ -12,9 +12,8 @@ import type { MountConfig } from "./MountConfig.js";
 import type { MountEntry } from "./sandboxService.js";
 import type { WorktreeError } from "./errors.js";
 import {
-  PARENT_GIT_SANDBOX_DIR,
   overlayGitMounts,
-  parseGitdirPath,
+  resolveWindowsGitdirTarget,
   readWorktreeGitdir,
   writeGitOverride,
 } from "./gitMountOverride.js";
@@ -24,6 +23,7 @@ import { windowsPathKey } from "./windowsPathKey.js";
 export {
   PARENT_GIT_SANDBOX_DIR,
   parseGitdirPath,
+  resolveWindowsGitdirTarget,
   removeMountTempDirs,
 } from "./gitMountOverride.js";
 export {
@@ -193,10 +193,11 @@ export const patchGitMountsForWindows = (
       return gitMounts;
     }
 
-    const { parentGitDir, worktreeName } = parseGitdirPath(gitdirPath);
-    const override = yield* writeGitOverride(
-      `${PARENT_GIT_SANDBOX_DIR}/worktrees/${worktreeName}`,
+    const { parentGitDir, correctedGitdir } = resolveWindowsGitdirTarget(
+      gitdirPath,
+      worktreeHostPath,
     );
+    const override = yield* writeGitOverride(correctedGitdir);
     return overlayGitMounts(gitMounts, {
       parentGitDir,
       gitEntryPath,

@@ -6,7 +6,7 @@
 import type { Stats } from "node:fs";
 import { lstat, readFile } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
-import { Effect } from "effect";
+import { Effect, Option } from "effect";
 import { HostGitError } from "./errors.js";
 import { hostRealpath } from "./hostRealpath.js";
 
@@ -44,6 +44,31 @@ const readText = (args: readonly string[], p: string) =>
     readFile(p, "utf8", done);
   });
 
+const isEnoent = (error: unknown): boolean =>
+  typeof error === "object" &&
+  error !== null &&
+  "code" in error &&
+  error.code === "ENOENT";
+
+/** Reads `p` as UTF-8, returning `None` only when `p` does not exist (`ENOENT`). */
+const readOptionalText = (
+  args: readonly string[],
+  p: string,
+): Effect.Effect<Option.Option<string>, HostGitError> =>
+  Effect.async((resume) => {
+    readFile(p, "utf8", (error, value) => {
+      if (error === null) {
+        resume(Effect.succeed(Option.some(value)));
+        return;
+      }
+      if (isEnoent(error)) {
+        resume(Effect.succeed(Option.none()));
+        return;
+      }
+      resume(Effect.fail(refusal(args, `cannot read ${p}: ${error.message}`)));
+    });
+  });
+
 const statOf = (args: readonly string[], p: string) =>
   fsCall<Stats>(args, `cannot stat ${p}`, (done) => {
     lstat(p, done);
@@ -65,6 +90,85 @@ interface LinkedWorktreeDirs {
   readonly commonDir: string;
 }
 
+/** Checks that `gitDir` looks like a standalone git directory (dir with a `HEAD` file). */
+const assertStandaloneGitDir = (
+  args: readonly string[],
+  dotGit: string,
+  gitDir: string,
+): Effect.Effect<void, HostGitError> =>
+  Effect.gen(function* () {
+    const dirStat = yield* statOf(args, gitDir);
+    if (!dirStat.isDirectory()) {
+      return yield* refusal(
+        args,
+        `${dotGit} points at ${gitDir}, which is not a git directory`,
+      );
+    }
+    const headPath = join(gitDir, "HEAD");
+    const headStat = yield* statOf(args, headPath);
+    if (!headStat.isFile()) {
+      return yield* refusal(
+        args,
+        `${dotGit} points at ${gitDir}, whose HEAD is not a regular file`,
+      );
+    }
+  });
+
+/** Checks that a linked worktree's `gitDir` matches `<commonDir>/worktrees/<name>`. */
+const assertLinkedWorktreeLayout = (
+  args: readonly string[],
+  dotGit: string,
+  dirs: LinkedWorktreeDirs,
+): Effect.Effect<void, HostGitError> =>
+  Effect.gen(function* () {
+    const layoutParent = yield* realPath(args, dirname(dirname(dirs.gitDir)));
+    if (
+      basename(dirname(dirs.gitDir)) !== "worktrees" ||
+      layoutParent !== dirs.commonDir
+    ) {
+      return yield* refusal(
+        args,
+        `${dotGit} points at ${dirs.gitDir}, which is not a worktree of ${dirs.commonDir}`,
+      );
+    }
+  });
+
+/**
+ * Follows a `.git` pointer file for a non-managed directory: accepts either
+ * a linked worktree (`<commonDir>/worktrees/<name>` with `commondir` leading
+ * back to `commonDir`) or a standalone git directory such as a submodule or
+ * `--separate-git-dir` checkout (no `commondir`, or `commondir` resolving to
+ * `gitDir` itself).
+ */
+const readGitPointer = (
+  args: readonly string[],
+  dir: string,
+): Effect.Effect<LinkedWorktreeDirs, HostGitError> =>
+  Effect.gen(function* () {
+    const dotGit = join(dir, ".git");
+    const pointer = yield* readText(args, dotGit);
+    const path = GITDIR_LINE.exec(pointer.trim())?.groups?.["path"];
+    if (path === undefined) {
+      return yield* refusal(args, `${dotGit} is not a gitdir pointer`);
+    }
+    const gitDir = yield* realPath(args, resolve(dir, path));
+    const commondir = yield* readOptionalText(args, join(gitDir, "commondir"));
+    if (Option.isNone(commondir)) {
+      yield* assertStandaloneGitDir(args, dotGit, gitDir);
+      return { gitDir, commonDir: gitDir };
+    }
+    const commonDir = yield* realPath(
+      args,
+      resolve(gitDir, commondir.value.trim()),
+    );
+    if (commonDir === gitDir) {
+      yield* assertStandaloneGitDir(args, dotGit, gitDir);
+      return { gitDir, commonDir: gitDir };
+    }
+    yield* assertLinkedWorktreeLayout(args, dotGit, { gitDir, commonDir });
+    return { gitDir, commonDir };
+  });
+
 /**
  * Follows a linked worktree's `.git` file and checks it has git's layout:
  * the gitdir is `<common dir>/worktrees/<name>` and its `commondir` file
@@ -84,16 +188,7 @@ const readLinkedWorktree = (
     const gitDir = yield* realPath(args, resolve(dir, path));
     const commondir = yield* readText(args, join(gitDir, "commondir"));
     const commonDir = yield* realPath(args, resolve(gitDir, commondir.trim()));
-    const layoutParent = yield* realPath(args, dirname(dirname(gitDir)));
-    if (
-      basename(dirname(gitDir)) !== "worktrees" ||
-      layoutParent !== commonDir
-    ) {
-      return yield* refusal(
-        args,
-        `${dotGit} points at ${gitDir}, which is not a worktree of ${commonDir}`,
-      );
-    }
+    yield* assertLinkedWorktreeLayout(args, dotGit, { gitDir, commonDir });
     return { gitDir, commonDir };
   });
 
@@ -108,8 +203,11 @@ const commonDirOf = (
     if (stat.isDirectory()) {
       return yield* realPath(args, dotGit);
     }
-    const linked = yield* readLinkedWorktree(args, repoDir);
-    return linked.commonDir;
+    if (!stat.isFile()) {
+      return yield* refusal(args, `${dotGit} is not a regular file`);
+    }
+    const pointer = yield* readGitPointer(args, repoDir);
+    return pointer.commonDir;
   });
 
 /** Environment pinning git to a repository's git dirs. */
@@ -141,7 +239,9 @@ export const resolveGitDirPins = (
     if (!stat.value.isFile()) {
       return yield* refusal(args, `${dotGit} is not a regular file`);
     }
-    const dirs = yield* readLinkedWorktree(args, cwd);
+    const dirs = managed
+      ? yield* readLinkedWorktree(args, cwd)
+      : yield* readGitPointer(args, cwd);
     if (managed) {
       const repoDir = dirname(dirname(dirname(resolve(cwd))));
       const expected = yield* commonDirOf(args, repoDir);

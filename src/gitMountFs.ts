@@ -15,6 +15,7 @@ import {
   unlink,
   writeFile,
 } from "node:fs";
+import { basename, dirname, join, resolve } from "node:path";
 import { Effect, Option } from "effect";
 import { hostRealpath } from "./hostRealpath.js";
 
@@ -46,6 +47,48 @@ export const readText = (p: string) =>
 export const statOf = (p: string) =>
   attempt<Stats>((done) => {
     lstat(p, done);
+  });
+
+/** Whether `dir` is a standalone git directory (submodule / `--separate-git-dir`). */
+export const isStandaloneGitDir = (dir: string) =>
+  Effect.gen(function* () {
+    const headStat = yield* statOf(join(dir, "HEAD"));
+    if (Option.isNone(headStat) || !headStat.value.isFile()) {
+      return false;
+    }
+    if (basename(dirname(dir)) !== "worktrees") {
+      return true;
+    }
+    const objectsStat = yield* statOf(join(dir, "objects"));
+    return Option.isSome(objectsStat) && objectsStat.value.isDirectory();
+  });
+
+/**
+ * Classifies the resolved git dir of a `.git` pointer file as either a
+ * standalone git dir (submodule / `--separate-git-dir`) or a linked worktree.
+ */
+export const resolveGitPointerDirs = (gitDir: string) =>
+  Effect.gen(function* () {
+    const commondirFile = join(gitDir, "commondir");
+    const commondir = yield* readText(commondirFile);
+    if (Option.isSome(commondir)) {
+      const commonDir = yield* realPath(
+        resolve(gitDir, commondir.value.trim()),
+      );
+      return {
+        commondirFile,
+        hasCommondir: true,
+        commonDir,
+        standalone: Option.contains(commonDir, gitDir),
+      };
+    }
+    const standalone = yield* isStandaloneGitDir(gitDir);
+    return {
+      commondirFile,
+      hasCommondir: false,
+      commonDir: standalone ? Option.some(gitDir) : Option.none<string>(),
+      standalone,
+    };
   });
 
 /** `mkdir -p`. */

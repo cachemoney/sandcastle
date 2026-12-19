@@ -28,6 +28,7 @@ import {
   readText,
   realPath,
   replaceFile,
+  resolveGitPointerDirs,
   statOf,
 } from "./gitMountFs.js";
 
@@ -143,29 +144,21 @@ const commonDirControlPaths = (commonDir: string) =>
     ];
   });
 
-/** The control paths of a linked worktree whose `.git` file says `gitdir`. */
-const linkedWorktreeControlPaths = (dir: string, gitdir: string) =>
+/** The control paths of a `.git` pointer file (linked worktree or standalone git dir). */
+const gitPointerControlPaths = (dir: string, gitdir: string) =>
   Effect.gen(function* () {
     const dotGit = yield* realPath(join(dir, ".git"));
     const adminDir = yield* realPath(resolve(dir, gitdir));
     if (Option.isNone(dotGit) || Option.isNone(adminDir)) {
       return [];
     }
-    const commondirFile = join(adminDir.value, "commondir");
-    const commondir = yield* readText(commondirFile);
-    if (Option.isNone(commondir)) {
-      return [dotGit.value];
-    }
-    const commonDir = yield* realPath(
-      resolve(adminDir.value, commondir.value.trim()),
-    );
-    return [
-      dotGit.value,
-      commondirFile,
-      ...(Option.isSome(commonDir)
-        ? yield* commonDirControlPaths(commonDir.value)
-        : []),
-    ];
+    const info = yield* resolveGitPointerDirs(adminDir.value);
+    const common = Option.isSome(info.commonDir)
+      ? yield* commonDirControlPaths(info.commonDir.value)
+      : [];
+    const own =
+      info.hasCommondir && !info.standalone ? [info.commondirFile] : [];
+    return [dotGit.value, ...own, ...common];
   });
 
 /** The control paths of the repo or worktree at `dir`, as real host paths. */
@@ -189,7 +182,7 @@ const controlPathsOf = (dir: string): Effect.Effect<string[]> =>
       ),
     );
     return Option.isSome(gitdir)
-      ? yield* linkedWorktreeControlPaths(dir, gitdir.value)
+      ? yield* gitPointerControlPaths(dir, gitdir.value)
       : [];
   });
 

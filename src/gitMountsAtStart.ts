@@ -9,9 +9,15 @@
  * admin dir is not optional.
  */
 
-import { join, relative, resolve, isAbsolute } from "node:path";
+import { isAbsolute, join, relative, resolve } from "node:path";
 import { Effect, Option } from "effect";
-import { listDir, readText, realPath, statOf } from "./gitMountFs.js";
+import {
+  listDir,
+  readText,
+  realPath,
+  resolveGitPointerDirs,
+  statOf,
+} from "./gitMountFs.js";
 import { protectGitControlFiles } from "./protectGitMounts.js";
 import type { GitMount } from "./protectGitMounts.js";
 
@@ -35,17 +41,20 @@ export const gitDirsOf = (dir: string) =>
         Option.fromNullable(GITDIR_LINE.exec(text.trim())?.groups?.["path"]),
       ),
     );
-    const ownAdminDir = Option.isSome(gitdir)
+    const gitDir = Option.isSome(gitdir)
       ? yield* realPath(resolve(dir, gitdir.value))
       : Option.none<string>();
-    const commondir = Option.isSome(ownAdminDir)
-      ? yield* readText(join(ownAdminDir.value, "commondir"))
-      : Option.none<string>();
-    const commonDir =
-      Option.isSome(ownAdminDir) && Option.isSome(commondir)
-        ? yield* realPath(resolve(ownAdminDir.value, commondir.value.trim()))
-        : Option.none<string>();
-    return { commonDir, ownAdminDir };
+    if (Option.isNone(gitDir)) {
+      return {
+        commonDir: Option.none<string>(),
+        ownAdminDir: Option.none<string>(),
+      };
+    }
+    const info = yield* resolveGitPointerDirs(gitDir.value);
+    return {
+      commonDir: info.commonDir,
+      ownAdminDir: info.standalone ? Option.none<string>() : gitDir,
+    };
   });
 
 /** The real admin dir of each linked worktree but the one at `dir`. */

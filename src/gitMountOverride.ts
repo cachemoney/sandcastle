@@ -7,7 +7,7 @@
 
 import { rm as rmCallback } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, posix } from "node:path";
 import { mkdtemp, writeFile } from "node:fs/promises";
 import { Effect } from "effect";
 import type { MountEntry } from "./sandboxService.js";
@@ -19,6 +19,48 @@ import { windowsPathKey } from "./windowsPathKey.js";
  * directory when the workspace is a git worktree. See ADR-0006.
  */
 export const PARENT_GIT_SANDBOX_DIR = "/.sandcastle-parent-git";
+
+/**
+ * Resolve a `gitdir:` pointer (absolute or relative to `worktreeHostPath`)
+ * into the host parent `.git` dir to remap to `PARENT_GIT_SANDBOX_DIR` and the
+ * corrected in-sandbox `gitdir:` value. Handles both linked worktrees
+ * (`.../worktrees/<name>`) and standalone git dirs (submodules in head mode).
+ */
+export const resolveWindowsGitdirTarget = (
+  gitdirPath: string,
+  worktreeHostPath: string,
+): { readonly parentGitDir: string; readonly correctedGitdir: string } => {
+  const normalizedGitdir = gitdirPath
+    .replaceAll("\\", "/")
+    .replace(/\/+$/u, "");
+  const isAbs =
+    normalizedGitdir.startsWith("/") || /^[A-Za-z]:\//u.test(normalizedGitdir);
+  let resolved = normalizedGitdir;
+  if (!isAbs) {
+    const normalizedBase = worktreeHostPath.replaceAll("\\", "/");
+    const driveMatch = /^(?<drive>[A-Za-z]:)(?<rest>\/.*)$/u.exec(
+      normalizedBase,
+    );
+    resolved =
+      driveMatch?.groups?.drive !== undefined &&
+      driveMatch.groups.rest !== undefined
+        ? `${driveMatch.groups.drive}${posix.resolve(driveMatch.groups.rest, normalizedGitdir)}`
+        : posix.resolve(normalizedBase, normalizedGitdir);
+  }
+  const segments = resolved.split("/");
+  if (segments.length >= 3 && segments.at(-2) === "worktrees") {
+    const worktreeName = segments.at(-1) ?? "";
+    const parentGitDir = segments.slice(0, -2).join("/");
+    return {
+      parentGitDir,
+      correctedGitdir: `${PARENT_GIT_SANDBOX_DIR}/worktrees/${worktreeName}`,
+    };
+  }
+  return {
+    parentGitDir: resolved,
+    correctedGitdir: PARENT_GIT_SANDBOX_DIR,
+  };
+};
 
 /**
  * Parse a `gitdir:` path into its parent .git directory and worktree name.

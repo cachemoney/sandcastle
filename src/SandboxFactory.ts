@@ -1,6 +1,6 @@
 import { Console, Context, Effect, Exit, Layer } from "effect";
 import { FileSystem } from "@effect/platform";
-import { join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import type { PlatformError } from "@effect/platform/Error";
 import { AgentError, AgentIdleTimeoutError, WorktreeError } from "./errors.js";
 import type { SandboxError, SyncError, SyncOutPathError } from "./errors.js";
@@ -303,12 +303,31 @@ export const resolveGitMounts = (
       // Unrecognized format — fall back to mounting the file as-is
       return [{ hostPath: gitPath, sandboxPath: gitPath }];
     }
-    // gitdirPath is like /path/to/repo/.git/worktrees/<name>
-    // Mount both the .git file and the parent .git directory
-    const parentGitDir = resolve(gitdirPath, "..", "..");
+    // gitdirPath may point to a linked worktree (<common>/worktrees/<name>)
+    // or to a standalone git dir (submodule / --separate-git-dir checkout).
+    const resolvedGitdir = resolve(dirname(gitPath), gitdirPath);
+    const commondirText = yield* fs
+      .readFileString(join(resolvedGitdir, "commondir"))
+      .pipe(
+        Effect.map((s) => s.trim()),
+        Effect.catchAll(() => Effect.succeed("")),
+      );
+    let commonDir: string;
+    if (commondirText !== "") {
+      commonDir = resolve(resolvedGitdir, commondirText);
+    } else if (
+      basename(dirname(resolvedGitdir)) === "worktrees" &&
+      !(yield* fs
+        .exists(join(resolvedGitdir, "objects"))
+        .pipe(Effect.orElseSucceed(() => false)))
+    ) {
+      commonDir = resolve(resolvedGitdir, "..", "..");
+    } else {
+      commonDir = resolvedGitdir;
+    }
     return [
       { hostPath: gitPath, sandboxPath: gitPath },
-      { hostPath: parentGitDir, sandboxPath: parentGitDir },
+      { hostPath: commonDir, sandboxPath: commonDir },
     ];
   });
 
