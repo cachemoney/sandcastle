@@ -613,6 +613,12 @@ var orchestrate = (options) => {
                 hostRepoDir,
                 failedSessionId
               );
+              if (failedSessionFile !== void 0) {
+                yield* display.status(
+                  label(`Session captured: ${failedSessionFile}`),
+                  "info"
+                );
+              }
               return withFailedSession(error, {
                 sessionId: failedSessionId,
                 ...failedSessionFile === void 0 ? {} : { sessionFilePath: failedSessionFile }
@@ -653,9 +659,14 @@ var orchestrate = (options) => {
                 })
               ),
               Effect_exports.catchAll(
-                (error) => error instanceof AgentError || error instanceof AgentIdleTimeoutError ? Effect_exports.flatMap(
-                  keepFailedSession(error),
-                  Effect_exports.fail
+                (error) => error instanceof AgentError || error instanceof AgentIdleTimeoutError ? keepFailedSession(error).pipe(
+                  Effect_exports.tap(
+                    (failed) => display.status(
+                      label(`Error: ${failed.message}`),
+                      "error"
+                    )
+                  ),
+                  Effect_exports.flatMap(Effect_exports.fail)
                 ) : Effect_exports.fail(error)
               )
             );

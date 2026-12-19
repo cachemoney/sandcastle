@@ -56,6 +56,57 @@ const isAheadOfHead = async (branch: string): Promise<boolean> => {
   return git.exitCode === 0 && Number(count.trim()) > 0;
 };
 
+// If an error is an AgentIdleTimeoutError with a captured session id, return
+// that id so the reviewer can be resumed once.
+const idleTimeoutSessionId = (error: unknown): string | undefined => {
+  if (
+    typeof error === "object" &&
+    error !== null &&
+    "_tag" in error &&
+    error._tag === "AgentIdleTimeoutError" &&
+    "sessionId" in error &&
+    typeof error.sessionId === "string" &&
+    error.sessionId.length > 0
+  ) {
+    return error.sessionId;
+  }
+  return undefined;
+};
+
+const runReview = async (
+  sandbox: Awaited<ReturnType<typeof sandcastle.createSandbox>>,
+  issue: z.infer<typeof planSchema>["issues"][number],
+): Promise<sandcastle.SandboxRunResult> => {
+  try {
+    const review = await sandbox.run({
+      name: "reviewer",
+      maxIterations: 1,
+      agent: sandcastle.claudeCode("sonnet"),
+      promptFile: "./.sandcastle/review-prompt.md",
+      promptArgs: {
+        BRANCH: issue.branch,
+      },
+    });
+    return review;
+  } catch (error) {
+    const sessionId = idleTimeoutSessionId(error);
+    if (sessionId === undefined) {
+      throw error;
+    }
+    console.warn(
+      `  ⚠ ${issue.id} (${issue.branch}) reviewer hit idle timeout; resuming session ${sessionId} once.`,
+    );
+    return sandbox.run({
+      name: "reviewer",
+      maxIterations: 1,
+      agent: sandcastle.claudeCode("sonnet"),
+      resumeSession: sessionId,
+      prompt:
+        "Your previous turn hit the idle timeout with no output. Check `git status` and `git diff`, finish verifying your changes without long silent loops or background commands, commit verified refinements (or revert them if unneeded), and output <promise>COMPLETE</promise>.",
+    });
+  }
+};
+
 // ---------------------------------------------------------------------------
 // Configuration
 // ---------------------------------------------------------------------------
@@ -167,15 +218,7 @@ for (let iteration = 1; iteration <= MAX_ITERATIONS; iteration++) {
         // and then failed before or during its review; the merge phase picks
         // that branch up (see isAheadOfHead), so it must be reviewed here first.
         if (await isAheadOfHead(issue.branch)) {
-          const review = await sandbox.run({
-            name: "reviewer",
-            maxIterations: 1,
-            agent: sandcastle.claudeCode("sonnet"),
-            promptFile: "./.sandcastle/review-prompt.md",
-            promptArgs: {
-              BRANCH: issue.branch,
-            },
-          });
+          const review = await runReview(sandbox, issue);
 
           // Merge commits from both runs so the merge phase sees all of them.
           // Each sandbox.run() only returns commits from its own run.

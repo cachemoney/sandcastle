@@ -64,3 +64,4 @@ Once complete, output <promise>COMPLETE</promise>.
 # FINAL RULES
 
 ONLY WORK ON A SINGLE TASK.
+- Keep shell commands short and visible: do not launch multi-run test loops or background commands that can stay silent for several minutes (Sandcastle aborts runs after 10 minutes with no agent output).
