@@ -4,9 +4,9 @@ Review the code changes on branch `{{BRANCH}}` and improve code clarity, consist
 
 # CONTEXT
 
-## Branch diff
+## Changed files
 
-!`git diff {{TARGET_BRANCH}}...{{BRANCH}}`
+!`git diff --stat {{TARGET_BRANCH}}...{{BRANCH}}`
 
 ## Commits on this branch
 
@@ -14,7 +14,7 @@ Review the code changes on branch `{{BRANCH}}` and improve code clarity, consist
 
 # REVIEW PROCESS
 
-1. **Understand the change**: Read the diff and commits above to understand the intent.
+1. **Understand the change**: Run `git diff {{TARGET_BRANCH}}...{{BRANCH}}` or read the changed files directly to understand the intent.
 
 2. **Analyze for improvements**: Look for opportunities to:
    - Reduce unnecessary complexity and nesting

@@ -542,6 +542,12 @@ describe("InitService scaffold", () => {
         join(dir, ".sandcastle", "review-prompt.md"),
         "utf8",
       );
+      expect(prompt).toContain(
+        "!`git diff --stat {{TARGET_BRANCH}}...{{BRANCH}}`",
+      );
+      expect(prompt).not.toContain(
+        "!`git diff {{TARGET_BRANCH}}...{{BRANCH}}`",
+      );
       expect(prompt).toContain("git diff {{TARGET_BRANCH}}...{{BRANCH}}");
       expect(prompt).toContain("git log {{TARGET_BRANCH}}..{{BRANCH}}");
       // SOURCE_BRANCH equals BRANCH at run time, so diffing against it is
@@ -1414,6 +1420,12 @@ describe("InitService scaffold", () => {
       expect(implement).toContain("10 minutes");
       expect(review).toContain("10 minutes");
       expect(review).toContain("background commands");
+      expect(review).toContain(
+        "!`git diff --stat {{TARGET_BRANCH}}...{{BRANCH}}`",
+      );
+      expect(review).not.toContain(
+        "!`git diff {{TARGET_BRANCH}}...{{BRANCH}}`",
+      );
     });
 
     it("review-prompt.md contains {{BRANCH}} prompt argument", async () => {
@@ -1505,6 +1517,12 @@ describe("InitService scaffold", () => {
       const prompt = await readFile(
         join(dir, ".sandcastle", "review-prompt.md"),
         "utf8",
+      );
+      expect(prompt).toContain(
+        "!`git diff --stat {{TARGET_BRANCH}}...{{BRANCH}}`",
+      );
+      expect(prompt).not.toContain(
+        "!`git diff {{TARGET_BRANCH}}...{{BRANCH}}`",
       );
       expect(prompt).toContain("git diff {{TARGET_BRANCH}}...{{BRANCH}}");
       expect(prompt).toContain("git log {{TARGET_BRANCH}}..{{BRANCH}}");
