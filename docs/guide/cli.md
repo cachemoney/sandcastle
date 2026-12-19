@@ -100,6 +100,70 @@ Whether to build the image now, as [`sandcastle docker build-image`](#sandcastle
 
 Whether to install the host packages the init template's main file imports ([Init templates](./loops-tasks-and-timeouts.md#init-templates)). Only the planner init templates import one, [Zod](https://zod.dev). Init asks only when your `package.json` lacks it. It installs with the package manager your `packageManager` field or lockfile names, or with npm.
 
+## `sandcastle logs`
+
+```bash
+sandcastle logs [--all] [-n|--lines <N>] [--dir <path>] [--no-follow]
+  [--color] [--no-color] [<file>]
+```
+
+Watches and pretty-prints [run logs](./run-logs.md#run-log) from [`.sandcastle/logs/`](./config-directory.md#sandcastlelogs). Pass `<file>` to pin a specific run log file and disable auto-switching to newer runs; `<file>` is checked as given, inside the logs directory, and with a `.log` suffix.
+
+In follow mode (the default), it waits for logs to appear, streams appended lines, notices parallel runs, and switches automatically once the current run finishes.
+
+Errors:
+
+- No run logs exist in the logs directory, or the pinned `<file>` does not exist (with `--no-follow`).
+- `--lines` is negative or not an integer, `--dir` is empty, or both `--color` and `--no-color` are passed.
+
+### `--all`
+
+```bash
+--all
+```
+
+Prints the entire [run log](./run-logs.md#run-log) instead of starting at the latest run.
+
+### `--lines`
+
+```bash
+-n, --lines <N>
+```
+
+Starts from the last `N` lines of the [run log](./run-logs.md#run-log). Must be a non-negative integer.
+
+### `--dir`
+
+```bash
+--dir <path>
+```
+
+Overrides the [run log](./run-logs.md#run-log) directory (default: `.sandcastle/logs`).
+
+### `--no-follow`
+
+```bash
+--no-follow
+```
+
+Pretty-prints the selected [run log](./run-logs.md#run-log) and exits instead of watching for new output.
+
+### `--color`
+
+```bash
+--color
+```
+
+Forces ANSI colors on when printing a [run log](./run-logs.md#run-log), overriding `NO_COLOR` and TTY detection.
+
+### `--no-color`
+
+```bash
+--no-color
+```
+
+Disables ANSI colors when printing a [run log](./run-logs.md#run-log), overriding `FORCE_COLOR` and TTY detection.
+
 ## `sandcastle docker build-image`
 
 ```bash

@@ -8,7 +8,7 @@ A run finishes with no commits. The sandbox is gone, and the agent's replies and
 
 A run log is the answer. It records one run: each [iteration](./pieces-of-a-run.md#iteration)'s progress, the agent's replies, and each tool call the agent makes. Sandcastle writes a run log in log-to-file mode. Log-to-file mode is a run's default display mode. In log-to-file mode, your terminal shows two lines: one that says the run started, and a `tail -f` command that follows the run log as it grows.
 
-By default, the run log goes in [`.sandcastle/logs/`](./config-directory.md#sandcastlelogs), named for the run's branch. To choose its path, pass [`run()`](./run.md#run) a `logging` option of type `file`. The [`RunResult`](./run.md#runresult)'s `logFilePath` holds the path:
+By default, the run log goes in [`.sandcastle/logs/`](./config-directory.md#sandcastlelogs), named for the run's branch. Run [`sandcastle logs`](./cli.md#sandcastle-logs) to watch and pretty-print logs from that directory. To choose its path, pass [`run()`](./run.md#run) a `logging` option of type `file`. The [`RunResult`](./run.md#runresult)'s `logFilePath` holds the path:
 
 ```typescript
 // #region imports
