@@ -1,8 +1,8 @@
 import { createRequire } from 'node:module';
-import { shellEscape } from '../chunk-LREIYC3A.js';
-import { VERSION } from '../chunk-S2SYTR34.js';
-import '../chunk-ZCTHPWMG.js';
-import '../chunk-ZFRZMFKI.js';
+import { shellEscape } from '../chunk-CEEPO5UG.js';
+import { VERSION } from '../chunk-KBWUNK7P.js';
+import '../chunk-GU7NJ46V.js';
+import '../chunk-ZE6M3BKM.js';
 import { assertNoOwnedOptions } from '../chunk-3ZXPZKGQ.js';
 import { abortableInSandbox } from '../chunk-OFI4RFBL.js';
 import { createIsolatedSandboxProvider } from '../chunk-3VQDYFOQ.js';

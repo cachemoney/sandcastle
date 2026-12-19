@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
-import { CopyError, ExecError, WorktreeError } from './chunk-ZCTHPWMG.js';
-import { Effect_exports } from './chunk-ZFRZMFKI.js';
+import { CopyError, ExecError, WorktreeError } from './chunk-GU7NJ46V.js';
+import { Effect_exports } from './chunk-ZE6M3BKM.js';
 import { statSync, rm, existsSync } from 'fs';
 import { join, dirname, isAbsolute, resolve } from 'path';
 import { tmpdir, homedir } from 'os';
@@ -290,5 +290,5 @@ var processFileMountParents = (mounts, sandboxHomedir, statFn = statSync) => {
 };
 
 export { SANDBOX_REPO_DIR, defaultImageName, formatVolumeMount, makeSandboxFromHandle, normalizeMounts, patchGitMountsForWindows, processFileMountParents, removeMountTempDirs, resolveUserMounts };
-//# sourceMappingURL=chunk-SDHB53HT.js.map
-//# sourceMappingURL=chunk-SDHB53HT.js.map
+//# sourceMappingURL=chunk-XGJKVL5J.js.map
+//# sourceMappingURL=chunk-XGJKVL5J.js.map

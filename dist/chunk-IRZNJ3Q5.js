@@ -1,8 +1,8 @@
 import { createRequire } from 'node:module';
-import { resolveIdentityMounts, hostPathToolchainRunsFromEnv, hostPathToolchainFromEnv } from './chunk-EMPATRXF.js';
-import { NativeSandboxUnavailableError } from './chunk-KGV5RSZN.js';
-import { FileSystem_exports } from './chunk-ZCTHPWMG.js';
-import { Effect_exports, Option_exports } from './chunk-ZFRZMFKI.js';
+import { resolveIdentityMounts, hostPathToolchainRunsFromEnv, hostPathToolchainFromEnv } from './chunk-EMDXFTNK.js';
+import { NativeSandboxUnavailableError } from './chunk-Z35LLODD.js';
+import { FileSystem_exports } from './chunk-GU7NJ46V.js';
+import { Effect_exports, Option_exports } from './chunk-ZE6M3BKM.js';
 import { execFile, spawnSync } from 'child_process';
 import { existsSync } from 'fs';
 import { homedir, release } from 'os';
@@ -469,5 +469,5 @@ var toHostPath = (path, dirs, mounts) => {
 };
 
 export { SANDBOX_EXEC, SANDBOX_HOME, assertSeatbeltUsable, providerConfig, sandboxExecArgs, sandboxSetup, seatbeltRunsHostCommand, toHostPath };
-//# sourceMappingURL=chunk-HHMLH6HY.js.map
-//# sourceMappingURL=chunk-HHMLH6HY.js.map
+//# sourceMappingURL=chunk-IRZNJ3Q5.js.map
+//# sourceMappingURL=chunk-IRZNJ3Q5.js.map

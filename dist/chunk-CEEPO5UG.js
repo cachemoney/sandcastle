@@ -1,5 +1,5 @@
 import { createRequire } from 'node:module';
-import { ForkNotSupportedError } from './chunk-ZCTHPWMG.js';
+import { ForkNotSupportedError } from './chunk-GU7NJ46V.js';
 import { assertNoOwnedConfigKeys } from './chunk-3ZXPZKGQ.js';
 import { createHash } from 'crypto';
 import { readdir, mkdir, writeFile, readFile, access, rm } from 'fs/promises';
@@ -1585,5 +1585,5 @@ var claudeCode = (model, options) => {
 };
 
 export { claudeCode, claudeHostSessionPath, claudeSandboxSessionPath, codex, copilot, cursor, encodeProjectPath, findClaudeSessionOnHost, findCodexSessionOnHost, opencode, pi, shellEscape, transferClaudeSession, transferCodexSession, vibe };
-//# sourceMappingURL=chunk-LREIYC3A.js.map
-//# sourceMappingURL=chunk-LREIYC3A.js.map
+//# sourceMappingURL=chunk-CEEPO5UG.js.map
+//# sourceMappingURL=chunk-CEEPO5UG.js.map

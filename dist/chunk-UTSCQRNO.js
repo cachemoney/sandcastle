@@ -1,10 +1,10 @@
 import { createRequire } from 'node:module';
 import { execHostShell, watchProcessTree } from './chunk-F5H5UOW2.js';
-import { isNativeSandboxProvider } from './chunk-KGV5RSZN.js';
-import { patchGitMountsForWindows, SANDBOX_REPO_DIR, removeMountTempDirs, normalizeMounts, makeSandboxFromHandle } from './chunk-SDHB53HT.js';
+import { isNativeSandboxProvider } from './chunk-Z35LLODD.js';
+import { patchGitMountsForWindows, SANDBOX_REPO_DIR, removeMountTempDirs, normalizeMounts, makeSandboxFromHandle } from './chunk-XGJKVL5J.js';
 import { registerShutdown } from './chunk-EXYXBRCX.js';
-import { FileSystem_exports, WorktreeError, withTimeout, CopyToWorktreeTimeoutError, AgentIdleTimeoutError, AgentError, ContainerStartTimeoutError, SyncInTimeoutError, ExecError, HookTimeoutError, CopyToWorktreeError, SyncError, WorktreeTimeoutError, SyncOutPathError, hostRealpath, HostGitError, CommitCollectionTimeoutError, GitSetupTimeoutError, MergeToHostTimeoutError } from './chunk-ZCTHPWMG.js';
-import { Effect_exports, Context_exports, Layer_exports, Schema_exports, Console_exports, Exit_exports, Option_exports, DateTime_exports, Duration_exports, Clock_exports, Predicate_exports, Ref_exports, Schedule_exports, Deferred_exports, Runtime_exports } from './chunk-ZFRZMFKI.js';
+import { FileSystem_exports, WorktreeError, withTimeout, CopyToWorktreeTimeoutError, AgentIdleTimeoutError, AgentError, ContainerStartTimeoutError, SyncInTimeoutError, ExecError, HookTimeoutError, CopyToWorktreeError, SyncError, WorktreeTimeoutError, SyncOutPathError, hostRealpath, HostGitError, CommitCollectionTimeoutError, GitSetupTimeoutError, MergeToHostTimeoutError } from './chunk-GU7NJ46V.js';
+import { Effect_exports, Context_exports, Layer_exports, Schema_exports, Console_exports, Exit_exports, Option_exports, DateTime_exports, Duration_exports, Clock_exports, Predicate_exports, Ref_exports, Schedule_exports, Deferred_exports, Runtime_exports } from './chunk-ZE6M3BKM.js';
 import { join, dirname, relative, posix, basename, resolve, sep, normalize, win32, isAbsolute, delimiter } from 'path';
 import * as clack from '@clack/prompts';
 import { styleText } from 'util';
@@ -4534,5 +4534,5 @@ var WorktreeDockerSandboxFactory = {
 };
 
 export { ClackDisplay, DEFAULT_WORKTREE_CREATION_MS, Display, FileDisplay, SandboxConfig, SandboxFactory, SilentDisplay, WorktreeDockerSandboxFactory, checkOutSubmodulesFor, checkWorktreeChanges, copyToWorktree, create, deleteTempBranchIfUnused, execOk, formatErrorMessage, generateTempBranchName, getCurrentBranch, hostGit, pruneStale, release, remove, resolveGitMounts, resolveNewWorktreeGitMounts, reuseSandboxFactoryLayer, runHostHooks, startBindMountSandbox, startIsolatedSandbox, startSandbox, syncOut, withCommits, withFriendlyErrors, withSandboxLifecycle };
-//# sourceMappingURL=chunk-POAXFP4I.js.map
-//# sourceMappingURL=chunk-POAXFP4I.js.map
+//# sourceMappingURL=chunk-UTSCQRNO.js.map
+//# sourceMappingURL=chunk-UTSCQRNO.js.map

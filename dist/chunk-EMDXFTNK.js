@@ -1,8 +1,8 @@
 import { createRequire } from 'node:module';
-import { resolveUserMounts } from './chunk-SDHB53HT.js';
+import { resolveUserMounts } from './chunk-XGJKVL5J.js';
 import { forEachLine } from './chunk-Z26UMIFH.js';
-import { SeatbeltError, FileSystem_exports, CopyError } from './chunk-ZCTHPWMG.js';
-import { Effect_exports, Config_exports, Option_exports } from './chunk-ZFRZMFKI.js';
+import { SeatbeltError, FileSystem_exports, CopyError } from './chunk-GU7NJ46V.js';
+import { Effect_exports, Config_exports, Option_exports } from './chunk-ZE6M3BKM.js';
 import { BoundedTail } from './chunk-6NQPCXSG.js';
 import { join, dirname, posix } from 'path';
 import { homedir } from 'os';
@@ -318,5 +318,5 @@ var resolveIdentityMounts = (provider, mounts, sandboxHomedir) => resolveUserMou
 });
 
 export { INFO_FD, collectOutput, hostPathToolchainFromEnv, hostPathToolchainRunsFromEnv, isGone, killSandboxProcess, makePrivateDirs, movedRoot, nextPollMs, parseChildPid, procChildrenFile, procStatFile, removePrivateDirs, resolveIdentityMounts, sandboxCopies, startTimeOf, watchedCommand };
-//# sourceMappingURL=chunk-EMPATRXF.js.map
-//# sourceMappingURL=chunk-EMPATRXF.js.map
+//# sourceMappingURL=chunk-EMDXFTNK.js.map
+//# sourceMappingURL=chunk-EMDXFTNK.js.map

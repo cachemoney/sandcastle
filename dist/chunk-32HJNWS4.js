@@ -1,8 +1,8 @@
 import { createRequire } from 'node:module';
-import { hostPathToolchainRunsFromEnv, resolveIdentityMounts, hostPathToolchainFromEnv } from './chunk-EMPATRXF.js';
-import { NativeSandboxUnavailableError } from './chunk-KGV5RSZN.js';
-import { FileSystem_exports, BwrapError } from './chunk-ZCTHPWMG.js';
-import { Effect_exports, Option_exports } from './chunk-ZFRZMFKI.js';
+import { hostPathToolchainRunsFromEnv, resolveIdentityMounts, hostPathToolchainFromEnv } from './chunk-EMDXFTNK.js';
+import { NativeSandboxUnavailableError } from './chunk-Z35LLODD.js';
+import { FileSystem_exports, BwrapError } from './chunk-GU7NJ46V.js';
+import { Effect_exports, Option_exports } from './chunk-ZE6M3BKM.js';
 import { spawnSync } from 'child_process';
 import { readFileSync } from 'fs';
 import { join, posix } from 'path';
@@ -248,5 +248,5 @@ var sandboxArgs = (options, dirs, userMounts) => Effect_exports.gen(function* ()
 });
 
 export { SANDBOX_HOME, assertBwrapUsable, bwrapMounts, bwrapRunsHostCommand, makePrivateDirs, removePrivateDirs, sandboxArgs };
-//# sourceMappingURL=chunk-Y6ADFO5H.js.map
-//# sourceMappingURL=chunk-Y6ADFO5H.js.map
+//# sourceMappingURL=chunk-32HJNWS4.js.map
+//# sourceMappingURL=chunk-32HJNWS4.js.map

@@ -1,27 +1,30 @@
 #!/usr/bin/env node
 import { createRequire } from 'node:module';
-import { bwrapRunsHostCommand, assertBwrapUsable } from './chunk-Y6ADFO5H.js';
-import { seatbeltRunsHostCommand, assertSeatbeltUsable } from './chunk-HHMLH6HY.js';
-import './chunk-EMPATRXF.js';
-import { Display, ClackDisplay, withFriendlyErrors, hostGit } from './chunk-POAXFP4I.js';
+import { bwrapRunsHostCommand, assertBwrapUsable } from './chunk-32HJNWS4.js';
+import { seatbeltRunsHostCommand, assertSeatbeltUsable } from './chunk-IRZNJ3Q5.js';
+import './chunk-EMDXFTNK.js';
+import { Display, ClackDisplay, withFriendlyErrors, hostGit } from './chunk-UTSCQRNO.js';
 import './chunk-F5H5UOW2.js';
-import { NodeContext_exports, NodeRuntime_exports } from './chunk-KGV5RSZN.js';
-import { buildImage, removeImage } from './chunk-566XCK3U.js';
+import { NodeContext_exports, NodeRuntime_exports } from './chunk-Z35LLODD.js';
+import { buildImage, removeImage } from './chunk-7FGLKKLD.js';
 import './chunk-MWQMFC2E.js';
 import './chunk-TLX7AORR.js';
-import { defaultImageName, SANDBOX_REPO_DIR } from './chunk-SDHB53HT.js';
+import { defaultImageName, SANDBOX_REPO_DIR } from './chunk-XGJKVL5J.js';
 import './chunk-Z26UMIFH.js';
 import './chunk-EXYXBRCX.js';
-import { VERSION } from './chunk-S2SYTR34.js';
-import { InitError, FileSystem_exports, ConfigDirError, ImageNotFoundError, FileSystem, isQuitException, PodmanError, Terminal, QuitException, Path } from './chunk-ZCTHPWMG.js';
-import { CommitPrototype, dual, GenericTag, fromIterable, failSync, map2, reduce, Schema_exports, Effect_exports, Option_exports, Layer_exports, decode, mapError, TreeFormatter, empty, none, flatMap3, catchAll, match, fail3, map4 as map4$1, merge, some, right, left, isNonEmptyReadonlyArray, headNonEmpty, tailNonEmpty, isArray, identity, fromIterable2, fromIterable3, globalValue, contextWithEffect, getOrElse, getOption, appendAll, matchEffect, unify, catchSome, zipRight, matchLeft, pipe, zipLeft, log, succeed2 as succeed2$1, isOption, make4, update, repeatN, get2, getSomes, map, zipWith, make3, as, prepend, make, isEmpty, empty2, isEmptyReadonlyArray, of, catchTag, isTagged, die, isConfigError, isMissingDataOnly, filterMap, get, every, mapBoth, zip, forEach, _void, orElse, match2, join as join$1, isConfig, isObject, toStringUnknown, isSome, getOrThrow, try_, flatMap2, unsafeGet, drop, splitAt, tap, take, reduceRight, withMinimumLogLevel, error, mapInput, boolean, sort, contains, append, fromNullable, catchTags, when, set, pipeArguments, head, make10 as make10$1, suspend, get4, allocate, gen, updateAndGet, span, some2, sync, orElse2, has2, filter2, is, decodeUnknown, String$, fromString, make7 as make7$1, orElseFail, orDie, compose, NumberFromString, Int, Date$, findFirst, allLevels, updateEffect, flatten, fnUntraced, scoped, isNone, Literal, unlessEffect, asVoid, catchIf, runSync, of3 as of3$1, match3, filterOrDieMessage, filter3, isEffect, taggedEnum, round, ensuring, cons, dieMessage, value, when2, orElse3, isNil, matchRight, symbol2, symbol, cached, findFirstIndex, flatMap, findLast, equals, combine, hash, string, string2, provide, provideServiceEffect, provideService, int } from './chunk-ZFRZMFKI.js';
+import { VERSION } from './chunk-KBWUNK7P.js';
+import { FileSystem, InitError, FileSystem_exports, ConfigDirError, ImageNotFoundError, isQuitException, PodmanError, Path, Terminal, QuitException } from './chunk-GU7NJ46V.js';
+import { CommitPrototype, isArray, none, fromNullable, mapError, dual, some, succeed2 as succeed2$1, right, left, decode, TreeFormatter, isOption, match, isObject, toStringUnknown, isSome, getSomes, match2, join, getOrElse, of, catchTag, map4 as map4$1, catchAll, isMissingDataOnly, fail3, empty, flatMap3, matchEffect, suspend, matchLeft, mapBoth, pipe, zipLeft, log, make4, update, appendAll, repeatN, zipRight, get2, tap, zipWith, as, GenericTag, fromIterable, failSync, map2, reduce, Schema_exports, Effect_exports, Deferred_exports, Option_exports, Layer_exports, try_, append, isEmptyReadonlyArray, merge, isNonEmptyReadonlyArray, headNonEmpty, tailNonEmpty, identity, fromIterable2, fromIterable3, globalValue, contextWithEffect, getOption, unify, catchSome, Exit_exports, pipeArguments, decodeUnknown, String$, fromString, make7 as make7$1, orElseFail, orDie, when, compose, NumberFromString, Int, Date$, findFirst, map, make3, prepend, make, isEmpty, empty2, isTagged, die, isConfigError, filterMap, get, every, zip, forEach, _void, orElse, isConfig, getOrThrow, flatMap2, unsafeGet, drop, splitAt, take, reduceRight, withMinimumLogLevel, error, Config_exports, Queue_exports, unlessEffect, asVoid, is, gen, mapInput, boolean, sort, contains, catchTags, set, head, make10 as make10$1, get4, allocate, updateAndGet, span, some2, sync, orElse2, has2, filter2, Literal, runSync, of3 as of3$1, filterOrDieMessage, filter3, isEffect, taggedEnum, round, match3, allLevels, updateEffect, flatten, fnUntraced, scoped, isNone, Fiber_exports, cons, dieMessage, value, when2, orElse3, catchIf, isNil, matchRight, symbol2, symbol, cached, findFirstIndex, flatMap, findLast, ensuring, equals, combine, hash, string, Either_exports, string2, provide, provideServiceEffect, provideService, int, DateTime_exports } from './chunk-ZE6M3BKM.js';
 import './chunk-OFI4RFBL.js';
 import './chunk-3VQDYFOQ.js';
-import { __commonJS, __require, __toESM, __export } from './chunk-6NQPCXSG.js';
+import { __commonJS, __require, __export, __toESM } from './chunk-6NQPCXSG.js';
 import * as clack from '@clack/prompts';
 import { execSync, execFile } from 'child_process';
-import { join, resolve } from 'path';
+import path4, { join as join$1, resolve } from 'path';
 import { styleText } from 'util';
+import { StringDecoder } from 'string_decoder';
+import { watch } from 'fs';
+import { readdir, access, readFile, stat, open } from 'fs/promises';
 
 createRequire(import.meta.url);
 
@@ -287,14 +290,14 @@ var require_parser = __commonJS({
           return "";
         }, peg$c38 = "e", peg$c39 = { type: "literal", value: "e", description: '"e"' }, peg$c40 = "E", peg$c41 = { type: "literal", value: "E", description: '"E"' }, peg$c42 = function(left2, right2) {
           return node("Float", parseFloat(left2 + "e" + right2), line4, column3);
-        }, peg$c43 = function(text10) {
-          return node("Float", parseFloat(text10), line4, column3);
+        }, peg$c43 = function(text12) {
+          return node("Float", parseFloat(text12), line4, column3);
         }, peg$c44 = "+", peg$c45 = { type: "literal", value: "+", description: '"+"' }, peg$c46 = function(digits) {
           return digits.join("");
         }, peg$c47 = "-", peg$c48 = { type: "literal", value: "-", description: '"-"' }, peg$c49 = function(digits) {
           return "-" + digits.join("");
-        }, peg$c50 = function(text10) {
-          return node("Integer", parseInt(text10, 10), line4, column3);
+        }, peg$c50 = function(text12) {
+          return node("Integer", parseInt(text12, 10), line4, column3);
         }, peg$c51 = "true", peg$c52 = { type: "literal", value: "true", description: '"true"' }, peg$c53 = function() {
           return node("Boolean", true, line4, column3);
         }, peg$c54 = "false", peg$c55 = { type: "literal", value: "false", description: '"false"' }, peg$c56 = function() {
@@ -315,14 +318,14 @@ var require_parser = __commonJS({
           return node("InlineTableValue", value2, line4, column3, key);
         }, peg$c70 = function(digits) {
           return "." + digits;
-        }, peg$c71 = function(date5) {
-          return date5.join("");
+        }, peg$c71 = function(date7) {
+          return date7.join("");
         }, peg$c72 = ":", peg$c73 = { type: "literal", value: ":", description: '":"' }, peg$c74 = function(time) {
           return time.join("");
-        }, peg$c75 = "T", peg$c76 = { type: "literal", value: "T", description: '"T"' }, peg$c77 = "Z", peg$c78 = { type: "literal", value: "Z", description: '"Z"' }, peg$c79 = function(date5, time) {
-          return node("Date", /* @__PURE__ */ new Date(date5 + "T" + time + "Z"), line4, column3);
-        }, peg$c80 = function(date5, time) {
-          return node("Date", /* @__PURE__ */ new Date(date5 + "T" + time), line4, column3);
+        }, peg$c75 = "T", peg$c76 = { type: "literal", value: "T", description: '"T"' }, peg$c77 = "Z", peg$c78 = { type: "literal", value: "Z", description: '"Z"' }, peg$c79 = function(date7, time) {
+          return node("Date", /* @__PURE__ */ new Date(date7 + "T" + time + "Z"), line4, column3);
+        }, peg$c80 = function(date7, time) {
+          return node("Date", /* @__PURE__ */ new Date(date7 + "T" + time), line4, column3);
         }, peg$c81 = /^[ \t]/, peg$c82 = { type: "class", value: "[ \\t]", description: "[ \\t]" }, peg$c83 = "\n", peg$c84 = { type: "literal", value: "\n", description: '"\\n"' }, peg$c85 = "\r", peg$c86 = { type: "literal", value: "\r", description: '"\\r"' }, peg$c87 = /^[0-9a-f]/i, peg$c88 = { type: "class", value: "[0-9a-f]i", description: "[0-9a-f]i" }, peg$c89 = /^[0-9]/, peg$c90 = { type: "class", value: "[0-9]", description: "[0-9]" }, peg$c91 = "_", peg$c92 = { type: "literal", value: "_", description: '"_"' }, peg$c93 = function() {
           return "";
         }, peg$c94 = /^[A-Za-z0-9_\-]/, peg$c95 = { type: "class", value: "[A-Za-z0-9_\\-]", description: "[A-Za-z0-9_\\-]" }, peg$c96 = function(d) {
@@ -3838,8 +3841,8 @@ var require_compiler = __commonJS({
           valueAssignments.push(fullPath);
         }
       }
-      function pathAssigned(path2) {
-        return assignedPaths.indexOf(path2) !== -1;
+      function pathAssigned(path8) {
+        return assignedPaths.indexOf(path8) !== -1;
       }
       function reduceValueNode(node) {
         if (node.type === "Array") {
@@ -3863,20 +3866,20 @@ var require_compiler = __commonJS({
         return obj;
       }
       function setPath(node) {
-        var path2 = node.value;
-        var quotedPath = path2.map(quoteDottedString).join(".");
+        var path8 = node.value;
+        var quotedPath = path8.map(quoteDottedString).join(".");
         var line4 = node.line;
         var column3 = node.column;
         if (pathAssigned(quotedPath)) {
-          genError("Cannot redefine existing key '" + path2 + "'.", line4, column3);
+          genError("Cannot redefine existing key '" + path8 + "'.", line4, column3);
         }
         assignedPaths.push(quotedPath);
-        context = deepRef(data, path2, /* @__PURE__ */ Object.create(null), line4, column3);
-        currentPath = path2;
+        context = deepRef(data, path8, /* @__PURE__ */ Object.create(null), line4, column3);
+        currentPath = path8;
       }
       function addTableArray(node) {
-        var path2 = node.value;
-        var quotedPath = path2.map(quoteDottedString).join(".");
+        var path8 = node.value;
+        var quotedPath = path8.map(quoteDottedString).join(".");
         var line4 = node.line;
         var column3 = node.column;
         if (!pathAssigned(quotedPath)) {
@@ -3886,14 +3889,14 @@ var require_compiler = __commonJS({
           return p3.indexOf(quotedPath) !== 0;
         });
         assignedPaths.push(quotedPath);
-        context = deepRef(data, path2, [], line4, column3);
+        context = deepRef(data, path8, [], line4, column3);
         currentPath = quotedPath;
         if (context instanceof Array) {
           var newObj = /* @__PURE__ */ Object.create(null);
           context.push(newObj);
           context = newObj;
         } else {
-          genError("Cannot redefine existing key '" + path2 + "'.", line4, column3);
+          genError("Cannot redefine existing key '" + path8 + "'.", line4, column3);
         }
       }
       function deepRef(start, keys, value2, line4, column3) {
@@ -4038,17 +4041,17 @@ var require_visit = __commonJS({
     visit.BREAK = BREAK;
     visit.SKIP = SKIP;
     visit.REMOVE = REMOVE;
-    function visit_(key, node, visitor, path2) {
-      const ctrl = callVisitor(key, node, visitor, path2);
+    function visit_(key, node, visitor, path8) {
+      const ctrl = callVisitor(key, node, visitor, path8);
       if (identity2.isNode(ctrl) || identity2.isPair(ctrl)) {
-        replaceNode(key, path2, ctrl);
-        return visit_(key, ctrl, visitor, path2);
+        replaceNode(key, path8, ctrl);
+        return visit_(key, ctrl, visitor, path8);
       }
       if (typeof ctrl !== "symbol") {
         if (identity2.isCollection(node)) {
-          path2 = Object.freeze(path2.concat(node));
+          path8 = Object.freeze(path8.concat(node));
           for (let i = 0; i < node.items.length; ++i) {
-            const ci = visit_(i, node.items[i], visitor, path2);
+            const ci = visit_(i, node.items[i], visitor, path8);
             if (typeof ci === "number")
               i = ci - 1;
             else if (ci === BREAK)
@@ -4059,13 +4062,13 @@ var require_visit = __commonJS({
             }
           }
         } else if (identity2.isPair(node)) {
-          path2 = Object.freeze(path2.concat(node));
-          const ck = visit_("key", node.key, visitor, path2);
+          path8 = Object.freeze(path8.concat(node));
+          const ck = visit_("key", node.key, visitor, path8);
           if (ck === BREAK)
             return BREAK;
           else if (ck === REMOVE)
             node.key = null;
-          const cv = visit_("value", node.value, visitor, path2);
+          const cv = visit_("value", node.value, visitor, path8);
           if (cv === BREAK)
             return BREAK;
           else if (cv === REMOVE)
@@ -4086,17 +4089,17 @@ var require_visit = __commonJS({
     visitAsync.BREAK = BREAK;
     visitAsync.SKIP = SKIP;
     visitAsync.REMOVE = REMOVE;
-    async function visitAsync_(key, node, visitor, path2) {
-      const ctrl = await callVisitor(key, node, visitor, path2);
+    async function visitAsync_(key, node, visitor, path8) {
+      const ctrl = await callVisitor(key, node, visitor, path8);
       if (identity2.isNode(ctrl) || identity2.isPair(ctrl)) {
-        replaceNode(key, path2, ctrl);
-        return visitAsync_(key, ctrl, visitor, path2);
+        replaceNode(key, path8, ctrl);
+        return visitAsync_(key, ctrl, visitor, path8);
       }
       if (typeof ctrl !== "symbol") {
         if (identity2.isCollection(node)) {
-          path2 = Object.freeze(path2.concat(node));
+          path8 = Object.freeze(path8.concat(node));
           for (let i = 0; i < node.items.length; ++i) {
-            const ci = await visitAsync_(i, node.items[i], visitor, path2);
+            const ci = await visitAsync_(i, node.items[i], visitor, path8);
             if (typeof ci === "number")
               i = ci - 1;
             else if (ci === BREAK)
@@ -4107,13 +4110,13 @@ var require_visit = __commonJS({
             }
           }
         } else if (identity2.isPair(node)) {
-          path2 = Object.freeze(path2.concat(node));
-          const ck = await visitAsync_("key", node.key, visitor, path2);
+          path8 = Object.freeze(path8.concat(node));
+          const ck = await visitAsync_("key", node.key, visitor, path8);
           if (ck === BREAK)
             return BREAK;
           else if (ck === REMOVE)
             node.key = null;
-          const cv = await visitAsync_("value", node.value, visitor, path2);
+          const cv = await visitAsync_("value", node.value, visitor, path8);
           if (cv === BREAK)
             return BREAK;
           else if (cv === REMOVE)
@@ -4140,23 +4143,23 @@ var require_visit = __commonJS({
       }
       return visitor;
     }
-    function callVisitor(key, node, visitor, path2) {
+    function callVisitor(key, node, visitor, path8) {
       if (typeof visitor === "function")
-        return visitor(key, node, path2);
+        return visitor(key, node, path8);
       if (identity2.isMap(node))
-        return visitor.Map?.(key, node, path2);
+        return visitor.Map?.(key, node, path8);
       if (identity2.isSeq(node))
-        return visitor.Seq?.(key, node, path2);
+        return visitor.Seq?.(key, node, path8);
       if (identity2.isPair(node))
-        return visitor.Pair?.(key, node, path2);
+        return visitor.Pair?.(key, node, path8);
       if (identity2.isScalar(node))
-        return visitor.Scalar?.(key, node, path2);
+        return visitor.Scalar?.(key, node, path8);
       if (identity2.isAlias(node))
-        return visitor.Alias?.(key, node, path2);
+        return visitor.Alias?.(key, node, path8);
       return void 0;
     }
-    function replaceNode(key, path2, node) {
-      const parent = path2[path2.length - 1];
+    function replaceNode(key, path8, node) {
+      const parent = path8[path8.length - 1];
       if (identity2.isCollection(parent)) {
         parent.items[key] = node;
       } else if (identity2.isPair(parent)) {
@@ -4702,9 +4705,9 @@ var require_createNode = __commonJS({
       if (identity2.isNode(value2))
         return value2;
       if (identity2.isPair(value2)) {
-        const map13 = ctx.schema[identity2.MAP].createNode?.(ctx.schema, null, ctx);
-        map13.items.push(value2);
-        return map13;
+        const map14 = ctx.schema[identity2.MAP].createNode?.(ctx.schema, null, ctx);
+        map14.items.push(value2);
+        return map14;
       }
       if (value2 instanceof String || value2 instanceof Number || value2 instanceof Boolean || typeof BigInt !== "undefined" && value2 instanceof BigInt) {
         value2 = value2.valueOf();
@@ -4759,10 +4762,10 @@ var require_Collection = __commonJS({
     var createNode = require_createNode();
     var identity2 = require_identity();
     var Node = require_Node();
-    function collectionFromPath(schema, path2, value2) {
+    function collectionFromPath(schema, path8, value2) {
       let v = value2;
-      for (let i = path2.length - 1; i >= 0; --i) {
-        const k = path2[i];
+      for (let i = path8.length - 1; i >= 0; --i) {
+        const k = path8[i];
         if (typeof k === "number" && Number.isInteger(k) && k >= 0) {
           const a = [];
           a[k] = v;
@@ -4781,7 +4784,7 @@ var require_Collection = __commonJS({
         sourceObjects: /* @__PURE__ */ new Map()
       });
     }
-    var isEmptyPath = (path2) => path2 == null || typeof path2 === "object" && !!path2[Symbol.iterator]().next().done;
+    var isEmptyPath = (path8) => path8 == null || typeof path8 === "object" && !!path8[Symbol.iterator]().next().done;
     var Collection = class extends Node.NodeBase {
       constructor(type, schema) {
         super(type);
@@ -4811,11 +4814,11 @@ var require_Collection = __commonJS({
        * be a Pair instance or a `{ key, value }` object, which may not have a key
        * that already exists in the map.
        */
-      addIn(path2, value2) {
-        if (isEmptyPath(path2))
+      addIn(path8, value2) {
+        if (isEmptyPath(path8))
           this.add(value2);
         else {
-          const [key, ...rest] = path2;
+          const [key, ...rest] = path8;
           const node = this.get(key, true);
           if (identity2.isCollection(node))
             node.addIn(rest, value2);
@@ -4829,8 +4832,8 @@ var require_Collection = __commonJS({
        * Removes a value from the collection.
        * @returns `true` if the item was found and removed.
        */
-      deleteIn(path2) {
-        const [key, ...rest] = path2;
+      deleteIn(path8) {
+        const [key, ...rest] = path8;
         if (rest.length === 0)
           return this.delete(key);
         const node = this.get(key, true);
@@ -4844,8 +4847,8 @@ var require_Collection = __commonJS({
        * scalar values from their surrounding node; to disable set `keepScalar` to
        * `true` (collections are always returned intact).
        */
-      getIn(path2, keepScalar) {
-        const [key, ...rest] = path2;
+      getIn(path8, keepScalar) {
+        const [key, ...rest] = path8;
         const node = this.get(key, true);
         if (rest.length === 0)
           return !keepScalar && identity2.isScalar(node) ? node.value : node;
@@ -4863,8 +4866,8 @@ var require_Collection = __commonJS({
       /**
        * Checks if the collection includes a value with the key `key`.
        */
-      hasIn(path2) {
-        const [key, ...rest] = path2;
+      hasIn(path8) {
+        const [key, ...rest] = path8;
         if (rest.length === 0)
           return this.has(key);
         const node = this.get(key, true);
@@ -4874,8 +4877,8 @@ var require_Collection = __commonJS({
        * Sets a value in this collection. For `!!set`, `value` needs to be a
        * boolean to add/remove the item from the set.
        */
-      setIn(path2, value2) {
-        const [key, ...rest] = path2;
+      setIn(path8, value2) {
+        const [key, ...rest] = path8;
         if (rest.length === 0) {
           this.set(key, value2);
         } else {
@@ -4917,14 +4920,14 @@ var require_foldFlowLines = __commonJS({
     var FOLD_FLOW = "flow";
     var FOLD_BLOCK = "block";
     var FOLD_QUOTED = "quoted";
-    function foldFlowLines(text9, indent3, mode = "flow", { indentAtStart, lineWidth = 80, minContentWidth = 20, onFold, onOverflow } = {}) {
+    function foldFlowLines(text11, indent3, mode = "flow", { indentAtStart, lineWidth = 80, minContentWidth = 20, onFold, onOverflow } = {}) {
       if (!lineWidth || lineWidth < 0)
-        return text9;
+        return text11;
       if (lineWidth < minContentWidth)
         minContentWidth = 0;
       const endStep = Math.max(1 + minContentWidth, 1 + lineWidth - indent3.length);
-      if (text9.length <= endStep)
-        return text9;
+      if (text11.length <= endStep)
+        return text11;
       const folds = [];
       const escapedFolds = {};
       let end = lineWidth - indent3.length;
@@ -4941,14 +4944,14 @@ var require_foldFlowLines = __commonJS({
       let escStart = -1;
       let escEnd = -1;
       if (mode === FOLD_BLOCK) {
-        i = consumeMoreIndentedLines(text9, i, indent3.length);
+        i = consumeMoreIndentedLines(text11, i, indent3.length);
         if (i !== -1)
           end = i + endStep;
       }
-      for (let ch; ch = text9[i += 1]; ) {
+      for (let ch; ch = text11[i += 1]; ) {
         if (mode === FOLD_QUOTED && ch === "\\") {
           escStart = i;
-          switch (text9[i + 1]) {
+          switch (text11[i + 1]) {
             case "x":
               i += 3;
               break;
@@ -4965,12 +4968,12 @@ var require_foldFlowLines = __commonJS({
         }
         if (ch === "\n") {
           if (mode === FOLD_BLOCK)
-            i = consumeMoreIndentedLines(text9, i, indent3.length);
+            i = consumeMoreIndentedLines(text11, i, indent3.length);
           end = i + indent3.length + endStep;
           split = void 0;
         } else {
           if (ch === " " && prev && prev !== " " && prev !== "\n" && prev !== "	") {
-            const next = text9[i + 1];
+            const next = text11[i + 1];
             if (next && next !== " " && next !== "\n" && next !== "	")
               split = i;
           }
@@ -4982,12 +4985,12 @@ var require_foldFlowLines = __commonJS({
             } else if (mode === FOLD_QUOTED) {
               while (prev === " " || prev === "	") {
                 prev = ch;
-                ch = text9[i += 1];
+                ch = text11[i += 1];
                 overflow = true;
               }
               const j = i > escEnd + 1 ? i - 2 : escStart - 1;
               if (escapedFolds[j])
-                return text9;
+                return text11;
               folds.push(j);
               escapedFolds[j] = true;
               end = j + endStep;
@@ -5002,39 +5005,39 @@ var require_foldFlowLines = __commonJS({
       if (overflow && onOverflow)
         onOverflow();
       if (folds.length === 0)
-        return text9;
+        return text11;
       if (onFold)
         onFold();
-      let res = text9.slice(0, folds[0]);
+      let res = text11.slice(0, folds[0]);
       for (let i2 = 0; i2 < folds.length; ++i2) {
         const fold = folds[i2];
-        const end2 = folds[i2 + 1] || text9.length;
+        const end2 = folds[i2 + 1] || text11.length;
         if (fold === 0)
           res = `
-${indent3}${text9.slice(0, end2)}`;
+${indent3}${text11.slice(0, end2)}`;
         else {
           if (mode === FOLD_QUOTED && escapedFolds[fold])
-            res += `${text9[fold]}\\`;
+            res += `${text11[fold]}\\`;
           res += `
-${indent3}${text9.slice(fold + 1, end2)}`;
+${indent3}${text11.slice(fold + 1, end2)}`;
         }
       }
       return res;
     }
-    function consumeMoreIndentedLines(text9, i, indent3) {
+    function consumeMoreIndentedLines(text11, i, indent3) {
       let end = i;
       let start = i + 1;
-      let ch = text9[start];
+      let ch = text11[start];
       while (ch === " " || ch === "	") {
         if (i < start + indent3) {
-          ch = text9[++i];
+          ch = text11[++i];
         } else {
           do {
-            ch = text9[++i];
+            ch = text11[++i];
           } while (ch && ch !== "\n");
           end = i;
           start = i + 1;
-          ch = text9[start];
+          ch = text11[start];
         }
       }
       return end;
@@ -5621,30 +5624,30 @@ var require_merge = __commonJS({
       stringify: () => MERGE_KEY
     };
     var isMergeKey = (ctx, key) => (merge3.identify(key) || identity2.isScalar(key) && (!key.type || key.type === Scalar.Scalar.PLAIN) && merge3.identify(key.value)) && ctx?.doc.schema.tags.some((tag) => tag.tag === merge3.tag && tag.default);
-    function addMergeToJSMap(ctx, map13, value2) {
+    function addMergeToJSMap(ctx, map14, value2) {
       const source = resolveAliasValue(ctx, value2);
       if (identity2.isSeq(source))
         for (const it of source.items)
-          mergeValue(ctx, map13, it);
+          mergeValue(ctx, map14, it);
       else if (Array.isArray(source))
         for (const it of source)
-          mergeValue(ctx, map13, it);
+          mergeValue(ctx, map14, it);
       else
-        mergeValue(ctx, map13, source);
+        mergeValue(ctx, map14, source);
     }
-    function mergeValue(ctx, map13, value2) {
+    function mergeValue(ctx, map14, value2) {
       const source = resolveAliasValue(ctx, value2);
       if (!identity2.isMap(source))
         throw new Error("Merge sources must be maps or map aliases");
       const srcMap = source.toJSON(null, ctx, Map);
       for (const [key, value3] of srcMap) {
-        if (map13 instanceof Map) {
-          if (!map13.has(key))
-            map13.set(key, value3);
-        } else if (map13 instanceof Set) {
-          map13.add(key);
-        } else if (!Object.prototype.hasOwnProperty.call(map13, key)) {
-          Object.defineProperty(map13, key, {
+        if (map14 instanceof Map) {
+          if (!map14.has(key))
+            map14.set(key, value3);
+        } else if (map14 instanceof Set) {
+          map14.add(key);
+        } else if (!Object.prototype.hasOwnProperty.call(map14, key)) {
+          Object.defineProperty(map14, key, {
             value: value3,
             writable: true,
             enumerable: true,
@@ -5652,7 +5655,7 @@ var require_merge = __commonJS({
           });
         }
       }
-      return map13;
+      return map14;
     }
     function resolveAliasValue(ctx, value2) {
       return ctx && identity2.isAlias(value2) ? value2.resolve(ctx.doc, ctx) : value2;
@@ -5671,32 +5674,32 @@ var require_addPairToJSMap = __commonJS({
     var stringify2 = require_stringify();
     var identity2 = require_identity();
     var toJS = require_toJS();
-    function addPairToJSMap(ctx, map13, { key, value: value2 }) {
+    function addPairToJSMap(ctx, map14, { key, value: value2 }) {
       if (identity2.isNode(key) && key.addToJSMap)
-        key.addToJSMap(ctx, map13, value2);
+        key.addToJSMap(ctx, map14, value2);
       else if (merge3.isMergeKey(ctx, key))
-        merge3.addMergeToJSMap(ctx, map13, value2);
+        merge3.addMergeToJSMap(ctx, map14, value2);
       else {
         const jsKey = toJS.toJS(key, "", ctx);
-        if (map13 instanceof Map) {
-          map13.set(jsKey, toJS.toJS(value2, jsKey, ctx));
-        } else if (map13 instanceof Set) {
-          map13.add(jsKey);
+        if (map14 instanceof Map) {
+          map14.set(jsKey, toJS.toJS(value2, jsKey, ctx));
+        } else if (map14 instanceof Set) {
+          map14.add(jsKey);
         } else {
           const stringKey = stringifyKey(key, jsKey, ctx);
           const jsValue = toJS.toJS(value2, stringKey, ctx);
-          if (stringKey in map13)
-            Object.defineProperty(map13, stringKey, {
+          if (stringKey in map14)
+            Object.defineProperty(map14, stringKey, {
               value: jsValue,
               writable: true,
               enumerable: true,
               configurable: true
             });
           else
-            map13[stringKey] = jsValue;
+            map14[stringKey] = jsValue;
         }
       }
-      return map13;
+      return map14;
     }
     function stringifyKey(key, jsKey, ctx) {
       if (jsKey === null)
@@ -5950,14 +5953,14 @@ var require_YAMLMap = __commonJS({
        */
       static from(schema, obj, ctx) {
         const { keepUndefined, replacer } = ctx;
-        const map13 = new this(schema);
+        const map14 = new this(schema);
         const add = (key, value2) => {
           if (typeof replacer === "function")
             value2 = replacer.call(obj, key, value2);
           else if (Array.isArray(replacer) && !replacer.includes(key))
             return;
           if (value2 !== void 0 || keepUndefined)
-            map13.items.push(Pair.createPair(key, value2, ctx));
+            map14.items.push(Pair.createPair(key, value2, ctx));
         };
         if (obj instanceof Map) {
           for (const [key, value2] of obj)
@@ -5967,9 +5970,9 @@ var require_YAMLMap = __commonJS({
             add(key, obj[key]);
         }
         if (typeof schema.sortMapEntries === "function") {
-          map13.items.sort(schema.sortMapEntries);
+          map14.items.sort(schema.sortMapEntries);
         }
-        return map13;
+        return map14;
       }
       /**
        * Adds a value to the collection.
@@ -6028,12 +6031,12 @@ var require_YAMLMap = __commonJS({
        * @returns Instance of Type, Map, or Object
        */
       toJSON(_, ctx, Type) {
-        const map13 = Type ? new Type() : ctx?.mapAsMap ? /* @__PURE__ */ new Map() : {};
+        const map14 = Type ? new Type() : ctx?.mapAsMap ? /* @__PURE__ */ new Map() : {};
         if (ctx?.onCreate)
-          ctx.onCreate(map13);
+          ctx.onCreate(map14);
         for (const item of this.items)
-          addPairToJSMap.addPairToJSMap(ctx, map13, item);
-        return map13;
+          addPairToJSMap.addPairToJSMap(ctx, map14, item);
+        return map14;
       }
       toString(ctx, onComment, onChompKeep) {
         if (!ctx)
@@ -6063,19 +6066,19 @@ var require_map = __commonJS({
   "node_modules/yaml/dist/schema/common/map.js"(exports$1) {
     var identity2 = require_identity();
     var YAMLMap = require_YAMLMap();
-    var map13 = {
+    var map14 = {
       collection: "map",
       default: true,
       nodeClass: YAMLMap.YAMLMap,
       tag: "tag:yaml.org,2002:map",
-      resolve(map14, onError) {
-        if (!identity2.isMap(map14))
+      resolve(map15, onError) {
+        if (!identity2.isMap(map15))
           onError("Expected a mapping for this tag");
-        return map14;
+        return map15;
       },
       createNode: (schema, obj, ctx) => YAMLMap.YAMLMap.from(schema, obj, ctx)
     };
-    exports$1.map = map13;
+    exports$1.map = map14;
   }
 });
 
@@ -6324,7 +6327,7 @@ var require_float = __commonJS({
         return isFinite(num) ? num.toExponential() : stringifyNumber.stringifyNumber(node);
       }
     };
-    var float5 = {
+    var float7 = {
       identify: (value2) => typeof value2 === "number",
       default: true,
       tag: "tag:yaml.org,2002:float",
@@ -6338,7 +6341,7 @@ var require_float = __commonJS({
       },
       stringify: stringifyNumber.stringifyNumber
     };
-    exports$1.float = float5;
+    exports$1.float = float7;
     exports$1.floatExp = floatExp;
     exports$1.floatNaN = floatNaN;
   }
@@ -6391,15 +6394,15 @@ var require_int = __commonJS({
 // node_modules/yaml/dist/schema/core/schema.js
 var require_schema = __commonJS({
   "node_modules/yaml/dist/schema/core/schema.js"(exports$1) {
-    var map13 = require_map();
+    var map14 = require_map();
     var _null = require_null();
     var seq = require_seq();
     var string5 = require_string();
     var bool = require_bool();
-    var float5 = require_float();
+    var float7 = require_float();
     var int2 = require_int();
     var schema = [
-      map13.map,
+      map14.map,
       seq.seq,
       string5.string,
       _null.nullTag,
@@ -6407,9 +6410,9 @@ var require_schema = __commonJS({
       int2.intOct,
       int2.int,
       int2.intHex,
-      float5.floatNaN,
-      float5.floatExp,
-      float5.float
+      float7.floatNaN,
+      float7.floatExp,
+      float7.float
     ];
     exports$1.schema = schema;
   }
@@ -6419,7 +6422,7 @@ var require_schema = __commonJS({
 var require_schema2 = __commonJS({
   "node_modules/yaml/dist/schema/json/schema.js"(exports$1) {
     var Scalar = require_Scalar();
-    var map13 = require_map();
+    var map14 = require_map();
     var seq = require_seq();
     function intIdentify(value2) {
       return typeof value2 === "bigint" || Number.isInteger(value2);
@@ -6476,7 +6479,7 @@ var require_schema2 = __commonJS({
         return str;
       }
     };
-    var schema = [map13.map, seq.seq].concat(jsonScalars, jsonError);
+    var schema = [map14.map, seq.seq].concat(jsonScalars, jsonError);
     exports$1.schema = schema;
   }
 });
@@ -6648,9 +6651,9 @@ var require_omap = __commonJS({
       toJSON(_, ctx) {
         if (!ctx)
           return super.toJSON(_);
-        const map13 = /* @__PURE__ */ new Map();
+        const map14 = /* @__PURE__ */ new Map();
         if (ctx?.onCreate)
-          ctx.onCreate(map13);
+          ctx.onCreate(map14);
         for (const pair of this.items) {
           let key, value2;
           if (identity2.isPair(pair)) {
@@ -6659,11 +6662,11 @@ var require_omap = __commonJS({
           } else {
             key = toJS.toJS(pair, "", ctx);
           }
-          if (map13.has(key))
+          if (map14.has(key))
             throw new Error("Ordered maps must not include duplicate keys");
-          map13.set(key, value2);
+          map14.set(key, value2);
         }
-        return map13;
+        return map14;
       }
       static from(schema, iterable, ctx) {
         const pairs$1 = pairs.createPairs(schema, iterable, ctx);
@@ -6756,7 +6759,7 @@ var require_float2 = __commonJS({
         return isFinite(num) ? num.toExponential() : stringifyNumber.stringifyNumber(node);
       }
     };
-    var float5 = {
+    var float7 = {
       identify: (value2) => typeof value2 === "number",
       default: true,
       tag: "tag:yaml.org,2002:float",
@@ -6773,7 +6776,7 @@ var require_float2 = __commonJS({
       },
       stringify: stringifyNumber.stringifyNumber
     };
-    exports$1.float = float5;
+    exports$1.float = float7;
     exports$1.floatExp = floatExp;
     exports$1.floatNaN = floatNaN;
   }
@@ -6929,15 +6932,15 @@ var require_set = __commonJS({
       default: false,
       tag: "tag:yaml.org,2002:set",
       createNode: (schema, iterable, ctx) => YAMLSet.from(schema, iterable, ctx),
-      resolve(map13, onError) {
-        if (identity2.isMap(map13)) {
-          if (map13.hasAllNullValues(true))
-            return Object.assign(new YAMLSet(), map13);
+      resolve(map14, onError) {
+        if (identity2.isMap(map14)) {
+          if (map14.hasAllNullValues(true))
+            return Object.assign(new YAMLSet(), map14);
           else
             onError("Set items must all have null values");
         } else
           onError("Expected a mapping for this tag");
-        return map13;
+        return map14;
       }
     };
     exports$1.YAMLSet = YAMLSet;
@@ -7014,15 +7017,15 @@ var require_timestamp = __commonJS({
           throw new Error("!!timestamp expects a date, starting with yyyy-mm-dd");
         const [, year, month, day, hour, minute, second] = match6.map(Number);
         const millisec = match6[7] ? Number((match6[7] + "00").substr(1, 3)) : 0;
-        let date5 = Date.UTC(year, month - 1, day, hour || 0, minute || 0, second || 0, millisec);
+        let date7 = Date.UTC(year, month - 1, day, hour || 0, minute || 0, second || 0, millisec);
         const tz = match6[8];
         if (tz && tz !== "Z") {
           let d = parseSexagesimal(tz, false);
           if (Math.abs(d) < 30)
             d *= 60;
-          date5 -= 6e4 * d;
+          date7 -= 6e4 * d;
         }
-        return new Date(date5);
+        return new Date(date7);
       },
       stringify: ({ value: value2 }) => value2?.toISOString().replace(/(T00:00:00)?\.000Z$/, "") ?? ""
     };
@@ -7035,13 +7038,13 @@ var require_timestamp = __commonJS({
 // node_modules/yaml/dist/schema/yaml-1.1/schema.js
 var require_schema3 = __commonJS({
   "node_modules/yaml/dist/schema/yaml-1.1/schema.js"(exports$1) {
-    var map13 = require_map();
+    var map14 = require_map();
     var _null = require_null();
     var seq = require_seq();
     var string5 = require_string();
     var binary = require_binary();
     var bool = require_bool2();
-    var float5 = require_float2();
+    var float7 = require_float2();
     var int2 = require_int2();
     var merge3 = require_merge();
     var omap = require_omap();
@@ -7049,7 +7052,7 @@ var require_schema3 = __commonJS({
     var set2 = require_set();
     var timestamp = require_timestamp();
     var schema = [
-      map13.map,
+      map14.map,
       seq.seq,
       string5.string,
       _null.nullTag,
@@ -7059,9 +7062,9 @@ var require_schema3 = __commonJS({
       int2.intOct,
       int2.int,
       int2.intHex,
-      float5.floatNaN,
-      float5.floatExp,
-      float5.float,
+      float7.floatNaN,
+      float7.floatExp,
+      float7.float,
       binary.binary,
       merge3.merge,
       omap.omap,
@@ -7078,12 +7081,12 @@ var require_schema3 = __commonJS({
 // node_modules/yaml/dist/schema/tags.js
 var require_tags = __commonJS({
   "node_modules/yaml/dist/schema/tags.js"(exports$1) {
-    var map13 = require_map();
+    var map14 = require_map();
     var _null = require_null();
     var seq = require_seq();
     var string5 = require_string();
     var bool = require_bool();
-    var float5 = require_float();
+    var float7 = require_float();
     var int2 = require_int();
     var schema = require_schema();
     var schema$1 = require_schema2();
@@ -7096,7 +7099,7 @@ var require_tags = __commonJS({
     var timestamp = require_timestamp();
     var schemas = /* @__PURE__ */ new Map([
       ["core", schema.schema],
-      ["failsafe", [map13.map, seq.seq, string5.string]],
+      ["failsafe", [map14.map, seq.seq, string5.string]],
       ["json", schema$1.schema],
       ["yaml11", schema$2.schema],
       ["yaml-1.1", schema$2.schema]
@@ -7104,15 +7107,15 @@ var require_tags = __commonJS({
     var tagsByName = {
       binary: binary.binary,
       bool: bool.boolTag,
-      float: float5.float,
-      floatExp: float5.floatExp,
-      floatNaN: float5.floatNaN,
+      float: float7.float,
+      floatExp: float7.floatExp,
+      floatNaN: float7.floatNaN,
       floatTime: timestamp.floatTime,
       int: int2.int,
       intHex: int2.intHex,
       intOct: int2.intOct,
       intTime: timestamp.intTime,
-      map: map13.map,
+      map: map14.map,
       merge: merge3.merge,
       null: _null.nullTag,
       omap: omap.omap,
@@ -7172,7 +7175,7 @@ var require_tags = __commonJS({
 var require_Schema = __commonJS({
   "node_modules/yaml/dist/schema/Schema.js"(exports$1) {
     var identity2 = require_identity();
-    var map13 = require_map();
+    var map14 = require_map();
     var seq = require_seq();
     var string5 = require_string();
     var tags = require_tags();
@@ -7184,7 +7187,7 @@ var require_Schema = __commonJS({
         this.knownTags = resolveKnownTags ? tags.coreKnownTags : {};
         this.tags = tags.getTags(customTags, this.name, merge3);
         this.toStringOptions = toStringDefaults ?? null;
-        Object.defineProperty(this, identity2.MAP, { value: map13.map });
+        Object.defineProperty(this, identity2.MAP, { value: map14.map });
         Object.defineProperty(this, identity2.SCALAR, { value: string5.string });
         Object.defineProperty(this, identity2.SEQ, { value: seq.seq });
         this.sortMapEntries = typeof sortMapEntries === "function" ? sortMapEntries : sortMapEntries === true ? sortMapEntriesByKey : null;
@@ -7355,9 +7358,9 @@ var require_Document = __commonJS({
           this.contents.add(value2);
       }
       /** Adds a value to the document. */
-      addIn(path2, value2) {
+      addIn(path8, value2) {
         if (assertCollection(this.contents))
-          this.contents.addIn(path2, value2);
+          this.contents.addIn(path8, value2);
       }
       /**
        * Create a new `Alias` node, ensuring that the target `node` has the required anchor.
@@ -7432,14 +7435,14 @@ var require_Document = __commonJS({
        * Removes a value from the document.
        * @returns `true` if the item was found and removed.
        */
-      deleteIn(path2) {
-        if (Collection.isEmptyPath(path2)) {
+      deleteIn(path8) {
+        if (Collection.isEmptyPath(path8)) {
           if (this.contents == null)
             return false;
           this.contents = null;
           return true;
         }
-        return assertCollection(this.contents) ? this.contents.deleteIn(path2) : false;
+        return assertCollection(this.contents) ? this.contents.deleteIn(path8) : false;
       }
       /**
        * Returns item at `key`, or `undefined` if not found. By default unwraps
@@ -7454,10 +7457,10 @@ var require_Document = __commonJS({
        * scalar values from their surrounding node; to disable set `keepScalar` to
        * `true` (collections are always returned intact).
        */
-      getIn(path2, keepScalar) {
-        if (Collection.isEmptyPath(path2))
+      getIn(path8, keepScalar) {
+        if (Collection.isEmptyPath(path8))
           return !keepScalar && identity2.isScalar(this.contents) ? this.contents.value : this.contents;
-        return identity2.isCollection(this.contents) ? this.contents.getIn(path2, keepScalar) : void 0;
+        return identity2.isCollection(this.contents) ? this.contents.getIn(path8, keepScalar) : void 0;
       }
       /**
        * Checks if the document includes a value with the key `key`.
@@ -7468,10 +7471,10 @@ var require_Document = __commonJS({
       /**
        * Checks if the document includes a value at `path`.
        */
-      hasIn(path2) {
-        if (Collection.isEmptyPath(path2))
+      hasIn(path8) {
+        if (Collection.isEmptyPath(path8))
           return this.contents !== void 0;
-        return identity2.isCollection(this.contents) ? this.contents.hasIn(path2) : false;
+        return identity2.isCollection(this.contents) ? this.contents.hasIn(path8) : false;
       }
       /**
        * Sets a value in this document. For `!!set`, `value` needs to be a
@@ -7488,13 +7491,13 @@ var require_Document = __commonJS({
        * Sets a value in this document. For `!!set`, `value` needs to be a
        * boolean to add/remove the item from the set.
        */
-      setIn(path2, value2) {
-        if (Collection.isEmptyPath(path2)) {
+      setIn(path8, value2) {
+        if (Collection.isEmptyPath(path8)) {
           this.contents = value2;
         } else if (this.contents == null) {
-          this.contents = Collection.collectionFromPath(this.schema, Array.from(path2), value2);
+          this.contents = Collection.collectionFromPath(this.schema, Array.from(path8), value2);
         } else if (assertCollection(this.contents)) {
-          this.contents.setIn(path2, value2);
+          this.contents.setIn(path8, value2);
         }
       }
       /**
@@ -7868,7 +7871,7 @@ var require_resolve_block_map = __commonJS({
     var startColMsg = "All mapping items must start at the same column";
     function resolveBlockMap({ composeNode, composeEmptyNode }, ctx, bm, onError, tag) {
       const NodeClass = tag?.nodeClass ?? YAMLMap.YAMLMap;
-      const map13 = new NodeClass(ctx.schema);
+      const map14 = new NodeClass(ctx.schema);
       if (ctx.atRoot)
         ctx.atRoot = false;
       let offset = bm.offset;
@@ -7894,10 +7897,10 @@ var require_resolve_block_map = __commonJS({
           if (!keyProps.anchor && !keyProps.tag && !sep) {
             commentEnd = keyProps.end;
             if (keyProps.comment) {
-              if (map13.comment)
-                map13.comment += "\n" + keyProps.comment;
+              if (map14.comment)
+                map14.comment += "\n" + keyProps.comment;
               else
-                map13.comment = keyProps.comment;
+                map14.comment = keyProps.comment;
             }
             continue;
           }
@@ -7913,7 +7916,7 @@ var require_resolve_block_map = __commonJS({
         if (ctx.schema.compat)
           utilFlowIndentCheck.flowIndentCheck(bm.indent, key, onError);
         ctx.atKey = false;
-        if (utilMapIncludes.mapIncludes(ctx, map13.items, keyNode))
+        if (utilMapIncludes.mapIncludes(ctx, map14.items, keyNode))
           onError(keyStart, "DUPLICATE_KEY", "Map keys must be unique");
         const valueProps = resolveProps.resolveProps(sep ?? [], {
           indicator: "map-value-ind",
@@ -7938,7 +7941,7 @@ var require_resolve_block_map = __commonJS({
           const pair = new Pair.Pair(keyNode, valueNode);
           if (ctx.options.keepSourceTokens)
             pair.srcToken = collItem;
-          map13.items.push(pair);
+          map14.items.push(pair);
         } else {
           if (implicitKey)
             onError(keyNode.range, "MISSING_CHAR", "Implicit map keys need to be followed by map values");
@@ -7951,13 +7954,13 @@ var require_resolve_block_map = __commonJS({
           const pair = new Pair.Pair(keyNode);
           if (ctx.options.keepSourceTokens)
             pair.srcToken = collItem;
-          map13.items.push(pair);
+          map14.items.push(pair);
         }
       }
       if (commentEnd && commentEnd < offset)
         onError(commentEnd, "IMPOSSIBLE", "Map comment with trailing content");
-      map13.range = [bm.offset, offset, commentEnd ?? offset];
-      return map13;
+      map14.range = [bm.offset, offset, commentEnd ?? offset];
+      return map14;
     }
     exports$1.resolveBlockMap = resolveBlockMap;
   }
@@ -8203,17 +8206,17 @@ var require_resolve_flow_collection = __commonJS({
           if (ctx.options.keepSourceTokens)
             pair.srcToken = collItem;
           if (isMap) {
-            const map13 = coll;
-            if (utilMapIncludes.mapIncludes(ctx, map13.items, keyNode))
+            const map14 = coll;
+            if (utilMapIncludes.mapIncludes(ctx, map14.items, keyNode))
               onError(keyStart, "DUPLICATE_KEY", "Map keys must be unique");
-            map13.items.push(pair);
+            map14.items.push(pair);
           } else {
-            const map13 = new YAMLMap.YAMLMap(ctx.schema);
-            map13.flow = true;
-            map13.items.push(pair);
+            const map14 = new YAMLMap.YAMLMap(ctx.schema);
+            map14.flow = true;
+            map14.items.push(pair);
             const endRange = (valueNode ?? keyNode).range;
-            map13.range = [keyNode.range[0], endRange[1], endRange[2]];
-            coll.items.push(map13);
+            map14.range = [keyNode.range[0], endRange[1], endRange[2]];
+            coll.items.push(map14);
           }
           offset = valueNode ? valueNode.range[2] : valueProps.end;
         }
@@ -9435,9 +9438,9 @@ var require_cst_visit = __commonJS({
     visit.BREAK = BREAK;
     visit.SKIP = SKIP;
     visit.REMOVE = REMOVE;
-    visit.itemAtPath = (cst, path2) => {
+    visit.itemAtPath = (cst, path8) => {
       let item = cst;
-      for (const [field, index] of path2) {
+      for (const [field, index] of path8) {
         const tok = item?.[field];
         if (tok && "items" in tok) {
           item = tok.items[index];
@@ -9446,23 +9449,23 @@ var require_cst_visit = __commonJS({
       }
       return item;
     };
-    visit.parentCollection = (cst, path2) => {
-      const parent = visit.itemAtPath(cst, path2.slice(0, -1));
-      const field = path2[path2.length - 1][0];
+    visit.parentCollection = (cst, path8) => {
+      const parent = visit.itemAtPath(cst, path8.slice(0, -1));
+      const field = path8[path8.length - 1][0];
       const coll = parent?.[field];
       if (coll && "items" in coll)
         return coll;
       throw new Error("Parent collection not found");
     };
-    function _visit(path2, item, visitor) {
-      let ctrl = visitor(item, path2);
+    function _visit(path8, item, visitor) {
+      let ctrl = visitor(item, path8);
       if (typeof ctrl === "symbol")
         return ctrl;
       for (const field of ["key", "value"]) {
         const token = item[field];
         if (token && "items" in token) {
           for (let i = 0; i < token.items.length; ++i) {
-            const ci = _visit(Object.freeze(path2.concat([[field, i]])), token.items[i], visitor);
+            const ci = _visit(Object.freeze(path8.concat([[field, i]])), token.items[i], visitor);
             if (typeof ci === "number")
               i = ci - 1;
             else if (ci === BREAK)
@@ -9473,10 +9476,10 @@ var require_cst_visit = __commonJS({
             }
           }
           if (typeof ctrl === "function" && field === "key")
-            ctrl = ctrl(item, path2);
+            ctrl = ctrl(item, path8);
         }
       }
-      return typeof ctrl === "function" ? ctrl(item, path2) : ctrl;
+      return typeof ctrl === "function" ? ctrl(item, path8) : ctrl;
     }
     exports$1.visit = visit;
   }
@@ -10580,14 +10583,14 @@ var require_parser2 = __commonJS({
             delete scalar.end;
           } else
             sep = [this.sourceToken];
-          const map13 = {
+          const map14 = {
             type: "block-map",
             offset: scalar.offset,
             indent: scalar.indent,
             items: [{ start, key: scalar, sep }]
           };
           this.onKeyLine = true;
-          this.stack[this.stack.length - 1] = map13;
+          this.stack[this.stack.length - 1] = map14;
         } else
           yield* this.lineEnd(scalar);
       }
@@ -10617,8 +10620,8 @@ var require_parser2 = __commonJS({
             yield* this.step();
         }
       }
-      *blockMap(map13) {
-        const it = map13.items[map13.items.length - 1];
+      *blockMap(map14) {
+        const it = map14.items[map14.items.length - 1];
         switch (this.type) {
           case "newline":
             this.onKeyLine = false;
@@ -10628,7 +10631,7 @@ var require_parser2 = __commonJS({
               if (last?.type === "comment")
                 end?.push(this.sourceToken);
               else
-                map13.items.push({ start: [this.sourceToken] });
+                map14.items.push({ start: [this.sourceToken] });
             } else if (it.sep) {
               it.sep.push(this.sourceToken);
             } else {
@@ -10638,17 +10641,17 @@ var require_parser2 = __commonJS({
           case "space":
           case "comment":
             if (it.value) {
-              map13.items.push({ start: [this.sourceToken] });
+              map14.items.push({ start: [this.sourceToken] });
             } else if (it.sep) {
               it.sep.push(this.sourceToken);
             } else {
-              if (this.atIndentedComment(it.start, map13.indent)) {
-                const prev = map13.items[map13.items.length - 2];
+              if (this.atIndentedComment(it.start, map14.indent)) {
+                const prev = map14.items[map14.items.length - 2];
                 const end = prev?.value?.end;
                 if (Array.isArray(end)) {
                   arrayPushArray(end, it.start);
                   end.push(this.sourceToken);
-                  map13.items.pop();
+                  map14.items.pop();
                   return;
                 }
               }
@@ -10656,8 +10659,8 @@ var require_parser2 = __commonJS({
             }
             return;
         }
-        if (this.indent >= map13.indent) {
-          const atMapIndent = !this.onKeyLine && this.indent === map13.indent;
+        if (this.indent >= map14.indent) {
+          const atMapIndent = !this.onKeyLine && this.indent === map14.indent;
           const atNextItem = atMapIndent && (it.sep || it.explicitKey) && this.type !== "seq-item-ind";
           let start = [];
           if (atNextItem && it.sep && !it.value) {
@@ -10671,7 +10674,7 @@ var require_parser2 = __commonJS({
                 case "space":
                   break;
                 case "comment":
-                  if (st.indent > map13.indent)
+                  if (st.indent > map14.indent)
                     nl.length = 0;
                   break;
                 default:
@@ -10686,7 +10689,7 @@ var require_parser2 = __commonJS({
             case "tag":
               if (atNextItem || it.value) {
                 start.push(this.sourceToken);
-                map13.items.push({ start });
+                map14.items.push({ start });
                 this.onKeyLine = true;
               } else if (it.sep) {
                 it.sep.push(this.sourceToken);
@@ -10700,7 +10703,7 @@ var require_parser2 = __commonJS({
                 it.explicitKey = true;
               } else if (atNextItem || it.value) {
                 start.push(this.sourceToken);
-                map13.items.push({ start, explicitKey: true });
+                map14.items.push({ start, explicitKey: true });
               } else {
                 this.stack.push({
                   type: "block-map",
@@ -10726,7 +10729,7 @@ var require_parser2 = __commonJS({
                     });
                   }
                 } else if (it.value) {
-                  map13.items.push({ start: [], key: null, sep: [this.sourceToken] });
+                  map14.items.push({ start: [], key: null, sep: [this.sourceToken] });
                 } else if (includesToken(it.sep, "map-value-ind")) {
                   this.stack.push({
                     type: "block-map",
@@ -10756,7 +10759,7 @@ var require_parser2 = __commonJS({
                 if (!it.sep) {
                   Object.assign(it, { key: null, sep: [this.sourceToken] });
                 } else if (it.value || atNextItem) {
-                  map13.items.push({ start, key: null, sep: [this.sourceToken] });
+                  map14.items.push({ start, key: null, sep: [this.sourceToken] });
                 } else if (includesToken(it.sep, "map-value-ind")) {
                   this.stack.push({
                     type: "block-map",
@@ -10776,7 +10779,7 @@ var require_parser2 = __commonJS({
             case "double-quoted-scalar": {
               const fs = this.flowScalar(this.type);
               if (atNextItem || it.value) {
-                map13.items.push({ start, key: fs, sep: [] });
+                map14.items.push({ start, key: fs, sep: [] });
                 this.onKeyLine = true;
               } else if (it.sep) {
                 this.stack.push(fs);
@@ -10787,7 +10790,7 @@ var require_parser2 = __commonJS({
               return;
             }
             default: {
-              const bv = this.startBlockValue(map13);
+              const bv = this.startBlockValue(map14);
               if (bv) {
                 if (bv.type === "block-seq") {
                   if (!it.explicitKey && it.sep && !includesToken(it.sep, "newline")) {
@@ -10800,7 +10803,7 @@ var require_parser2 = __commonJS({
                     return;
                   }
                 } else if (atMapIndent) {
-                  map13.items.push({ start });
+                  map14.items.push({ start });
                 }
                 this.stack.push(bv);
                 return;
@@ -10941,14 +10944,14 @@ var require_parser2 = __commonJS({
             fixFlowSeqItems(fc);
             const sep = fc.end.splice(1, fc.end.length);
             sep.push(this.sourceToken);
-            const map13 = {
+            const map14 = {
               type: "block-map",
               offset: fc.offset,
               indent: fc.indent,
               items: [{ start, key: fc, sep }]
             };
             this.onKeyLine = true;
-            this.stack[this.stack.length - 1] = map13;
+            this.stack[this.stack.length - 1] = map14;
           } else {
             yield* this.lineEnd(fc);
           }
@@ -11221,6 +11224,49 @@ var require_dist = __commonJS({
   }
 });
 
+// node_modules/@effect/cli/dist/esm/Args.js
+var Args_exports = {};
+__export(Args_exports, {
+  ArgsTypeId: () => ArgsTypeId2,
+  all: () => all2,
+  atLeast: () => atLeast2,
+  atMost: () => atMost2,
+  between: () => between2,
+  boolean: () => boolean4,
+  choice: () => choice3,
+  date: () => date4,
+  directory: () => directory2,
+  file: () => file3,
+  fileContent: () => fileContent2,
+  fileParse: () => fileParse2,
+  fileSchema: () => fileSchema2,
+  fileText: () => fileText2,
+  float: () => float4,
+  getHelp: () => getHelp4,
+  getIdentifier: () => getIdentifier2,
+  getMaxSize: () => getMaxSize2,
+  getMinSize: () => getMinSize2,
+  getUsage: () => getUsage2,
+  integer: () => integer4,
+  isArgs: () => isArgs2,
+  map: () => map10,
+  mapEffect: () => mapEffect2,
+  mapTryCatch: () => mapTryCatch2,
+  none: () => none4,
+  optional: () => optional3,
+  path: () => path3,
+  redacted: () => redacted3,
+  repeated: () => repeated3,
+  secret: () => secret3,
+  text: () => text8,
+  validate: () => validate3,
+  withDefault: () => withDefault2,
+  withDescription: () => withDescription2,
+  withFallbackConfig: () => withFallbackConfig2,
+  withSchema: () => withSchema2,
+  wizard: () => wizard3
+});
+
 // node_modules/@effect/cli/dist/esm/internal/files.js
 var Ini = __toESM(require_ini(), 1);
 var Toml = __toESM(require_toml(), 1);
@@ -11233,22 +11279,22 @@ var fileParsers = {
   toml: (content) => Toml.parse(content),
   tml: (content) => Toml.parse(content)
 };
-var read = (path2) => flatMap3(FileSystem, (fs) => matchEffect(fs.readFile(path2), {
-  onFailure: (error3) => fail3(`Could not read file (${path2}): ${error3}`),
-  onSuccess: (content) => succeed2$1([path2, content])
+var read = (path8) => flatMap3(FileSystem, (fs) => matchEffect(fs.readFile(path8), {
+  onFailure: (error3) => fail3(`Could not read file (${path8}): ${error3}`),
+  onSuccess: (content) => succeed2$1([path8, content])
 }));
-var readString = (path2) => flatMap3(FileSystem, (fs) => matchEffect(fs.readFileString(path2), {
-  onFailure: (error3) => fail3(`Could not read file (${path2}): ${error3}`),
-  onSuccess: (content) => succeed2$1([path2, content])
+var readString = (path8) => flatMap3(FileSystem, (fs) => matchEffect(fs.readFileString(path8), {
+  onFailure: (error3) => fail3(`Could not read file (${path8}): ${error3}`),
+  onSuccess: (content) => succeed2$1([path8, content])
 }));
-var parse4 = (path2, content, format) => {
-  const parser = fileParsers[format ?? path2.split(".").pop()];
+var parse4 = (path8, content, format) => {
+  const parser = fileParsers[format ?? path8.split(".").pop()];
   if (parser === void 0) {
     return fail3(`Unsupported file format: ${format}`);
   }
   return try_({
     try: () => parser(content),
-    catch: (e) => `Could not parse ${format} file (${path2}): ${e}`
+    catch: (e) => `Could not parse ${format} file (${path8}): ${e}`
   });
 };
 
@@ -11589,7 +11635,7 @@ var combine2 = /* @__PURE__ */ dual(2, (self, that) => combineInternal(self, tha
 var combineInternal = (self, that) => AnsiSemigroup.combine(self, that);
 var stringifyInternal = (self) => {
   const displaySequence = toEscapeSequence(getSomes([some(reset), self.foreground, self.background, self.bold, self.italicized, self.strikethrough, self.underlined]));
-  const commandSequence = join$1(self.commands, "");
+  const commandSequence = join(self.commands, "");
   return `${displaySequence}${commandSequence}`;
 };
 
@@ -11724,10 +11770,10 @@ var char = (char4) => {
   op.char = char4;
   return op;
 };
-var text = (text9) => {
+var text = (text11) => {
   const op = Object.create(proto2);
   op._tag = "Text";
-  op.text = text9;
+  op.text = text11;
   return op;
 };
 var flatAlt = /* @__PURE__ */ dual(2, (self, that) => {
@@ -12016,10 +12062,10 @@ var char2 = /* @__PURE__ */ dual(2, (self, char4) => {
   op.stream = self;
   return op;
 });
-var text2 = /* @__PURE__ */ dual(2, (self, text9) => {
+var text2 = /* @__PURE__ */ dual(2, (self, text11) => {
   const op = Object.create(proto3);
   op._tag = "TextStream";
-  op.text = text9;
+  op.text = text11;
   op.stream = self;
   return op;
 });
@@ -12787,7 +12833,7 @@ var defaultConfig = {
   showBuiltIns: true,
   showTypes: true
 };
-var normalizeCase = /* @__PURE__ */ dual(2, (self, text9) => self.isCaseSensitive ? text9 : text9.toLowerCase());
+var normalizeCase = /* @__PURE__ */ dual(2, (self, text11) => self.isCaseSensitive ? text11 : text11.toLowerCase());
 
 // node_modules/@effect/cli/dist/esm/internal/prompt/action.js
 var Action = /* @__PURE__ */ taggedEnum();
@@ -12914,12 +12960,12 @@ var windowsFigures = {
   pointer: /* @__PURE__ */ text3(">")
 };
 var figures = /* @__PURE__ */ map4$1(/* @__PURE__ */ sync(() => process.platform === "win32"), (isWindows) => isWindows ? windowsFigures : defaultFigures);
-function eraseText(text9, columns) {
+function eraseText(text11, columns) {
   if (columns === 0) {
     return cat2(eraseLine3, cursorTo3(0));
   }
   let rows = 0;
-  const lines2 = text9.split(/\r?\n/);
+  const lines2 = text11.split(/\r?\n/);
   for (const line4 of lines2) {
     rows += 1 + Math.floor(Math.max(line4.length - 1, 0) / columns);
   }
@@ -13199,7 +13245,7 @@ var regexGroups = {
   8: (opts) => new Seconds(opts),
   9: (opts) => new Milliseconds(opts)
 };
-var makeDateParts = (dateMask, date5, locales) => {
+var makeDateParts = (dateMask, date7, locales) => {
   const parts = [];
   let result = null;
   while (result = DATE_PART_REGEX.exec(dateMask)) {
@@ -13209,14 +13255,14 @@ var makeDateParts = (dateMask, date5, locales) => {
       const token = result[index] || match6;
       parts.push(regexGroups[index]({
         token,
-        date: date5,
+        date: date7,
         parts,
         locales
       }));
     } else {
       parts.push(new Token({
         token: result[index] || match6,
-        date: date5,
+        date: date7,
         parts,
         locales
       }));
@@ -13353,9 +13399,9 @@ var Day = class extends DatePart {
     this.date.setDate(Number.parseInt(value2.slice(-2)));
   }
   toString() {
-    const date5 = this.date.getDate();
+    const date7 = this.date.getDate();
     const day = this.date.getDay();
-    return value(this.token).pipe(when2("DD", () => `${date5}`.padStart(2, "0")), when2("Do", () => `${date5}${this.ordinalIndicator(date5)}`), when2("d", () => `${day + 1}`), when2("ddd", () => this.locales.weekdaysShort[day]), when2("dddd", () => this.locales.weekdays[day]), orElse3(() => `${date5}`));
+    return value(this.token).pipe(when2("DD", () => `${date7}`.padStart(2, "0")), when2("Do", () => `${date7}${this.ordinalIndicator(date7)}`), when2("d", () => `${day + 1}`), when2("ddd", () => this.locales.weekdaysShort[day]), when2("dddd", () => this.locales.weekdays[day]), orElse3(() => `${date7}`));
   }
   ordinalIndicator(day) {
     return value(day % 10).pipe(when2(1, () => "st"), when2(2, () => "nd"), when2(3, () => "rd"), orElse3(() => "th"));
@@ -13428,31 +13474,31 @@ var showConfirmation = /* @__PURE__ */ Confirm.$is("Show");
 var renderBeep2 = /* @__PURE__ */ render2(beep3, {
   style: "pretty"
 });
-function resolveCurrentPath(path2, options3) {
-  return match(path2, {
+function resolveCurrentPath(path8, options3) {
+  return match(path8, {
     onNone: () => match(options3.startingPath, {
       onNone: () => sync(() => process.cwd()),
-      onSome: (path3) => flatMap3(FileSystem, (fs) => (
+      onSome: (path9) => flatMap3(FileSystem, (fs) => (
         // Ensure the user provided starting path exists
-        orDie(fs.exists(path3)).pipe(filterOrDieMessage(identity, `The provided starting path '${path3}' does not exist`), as(path3))
+        orDie(fs.exists(path9)).pipe(filterOrDieMessage(identity, `The provided starting path '${path9}' does not exist`), as(path9))
       ))
     }),
-    onSome: (path3) => succeed2$1(path3)
+    onSome: (path9) => succeed2$1(path9)
   });
 }
-function getFileList(directory3, options3) {
+function getFileList(directory5, options3) {
   return gen(function* () {
     const fs = yield* FileSystem;
-    const path2 = yield* Path;
-    const files = yield* orDie(fs.readDirectory(directory3)).pipe(
+    const path8 = yield* Path;
+    const files = yield* orDie(fs.readDirectory(directory5)).pipe(
       // Always prepend the `".."` option to the file list but allow it
       // to be filtered out if the user so desires
       map4$1((files2) => ["..", ...files2])
     );
-    return yield* filter3(files, (file4) => {
-      const result = options3.filter(file4);
+    return yield* filter3(files, (file6) => {
+      const result = options3.filter(file6);
       const userDefinedFilter = isEffect(result) ? result : succeed2$1(result);
-      const directoryFilter = options3.type === "directory" ? map4$1(orDie(fs.stat(path2.join(directory3, file4))), (info) => info.type === "Directory") : succeed2$1(true);
+      const directoryFilter = options3.type === "directory" ? map4$1(orDie(fs.stat(path8.join(directory5, file6))), (info) => info.type === "Directory") : succeed2$1(true);
       return zipWith(userDefinedFilter, directoryFilter, (a, b) => a && b);
     }, {
       concurrency: files.length
@@ -13465,12 +13511,12 @@ function handleClear2(options3) {
       const terminal = yield* Terminal;
       const columns = yield* terminal.columns;
       const currentPath = yield* resolveCurrentPath(state.path, options3);
-      const text9 = "\n".repeat(Math.min(state.files.length, options3.maxPerPage));
+      const text11 = "\n".repeat(Math.min(state.files.length, options3.maxPerPage));
       const clearPath = eraseText(currentPath, columns);
       const message = showConfirmation(state.confirm) ? CONFIRM_MESSAGE : options3.message;
       const clearPrompt = eraseText(`
 ${message}`, columns);
-      const clearOptions = eraseText(text9, columns);
+      const clearOptions = eraseText(text11, columns);
       return clearOptions.pipe(cat2(clearPath), cat2(clearPrompt), optimize2(Deep), render2({
         style: "pretty",
         options: {
@@ -13501,8 +13547,8 @@ function renderPrefix(state, toDisplay, currentIndex, length, figures2) {
   }
   return state.cursor === currentIndex ? figures2.pointer.pipe(annotate2(cyanBright2), cat2(prefix)) : prefix.pipe(cat2(space2));
 }
-function renderFileName(file4, isSelected) {
-  return isSelected ? annotate2(text3(file4), combine3(underlined2, cyanBright2)) : text3(file4);
+function renderFileName(file6, isSelected) {
+  return isSelected ? annotate2(text3(file6), combine3(underlined2, cyanBright2)) : text3(file6);
 }
 function renderFiles(state, files, figures2, options3) {
   const length = files.length;
@@ -13518,13 +13564,13 @@ function renderFiles(state, files, figures2, options3) {
 }
 function renderNextFrame2(state, options3) {
   return gen(function* () {
-    const path2 = yield* Path;
+    const path8 = yield* Path;
     const terminal = yield* Terminal;
     const columns = yield* terminal.columns;
     const figures2 = yield* figures;
     const currentPath = yield* resolveCurrentPath(state.path, options3);
     const selectedPath = state.files[state.cursor];
-    const resolvedPath = path2.resolve(currentPath, selectedPath);
+    const resolvedPath = path8.resolve(currentPath, selectedPath);
     const resolvedPathMsg = figures2.pointerSmall.pipe(cat2(space2), cat2(text3(resolvedPath)), annotate2(blackBright2));
     if (showConfirmation(state.confirm)) {
       const leadingSymbol2 = annotate2(text3("?"), cyanBright2);
@@ -13599,14 +13645,14 @@ function processCursorDown(state) {
 function processSelection(state, options3) {
   return gen(function* () {
     const fs = yield* FileSystem;
-    const path2 = yield* Path;
+    const path8 = yield* Path;
     const currentPath = yield* resolveCurrentPath(state.path, options3);
     const selectedPath = state.files[state.cursor];
-    const resolvedPath = path2.resolve(currentPath, selectedPath);
+    const resolvedPath = path8.resolve(currentPath, selectedPath);
     const info = yield* orDie(fs.stat(resolvedPath));
     if (info.type === "Directory") {
       const files = yield* getFileList(resolvedPath, options3);
-      const filesWithoutParent = files.filter((file4) => file4 !== "..");
+      const filesWithoutParent = files.filter((file6) => file6 !== "..");
       if (options3.type === "directory" || options3.type === "either") {
         return filesWithoutParent.length === 0 ? Action.Submit({
           value: resolvedPath
@@ -13650,10 +13696,10 @@ function handleProcess2(options3) {
       case "y":
       case "t": {
         if (showConfirmation(state.confirm)) {
-          const path2 = yield* Path;
+          const path8 = yield* Path;
           const currentPath = yield* resolveCurrentPath(state.path, options3);
           const selectedPath = state.files[state.cursor];
-          const resolvedPath = path2.resolve(currentPath, selectedPath);
+          const resolvedPath = path8.resolve(currentPath, selectedPath);
           const files = yield* getFileList(resolvedPath, options3);
           return Action.NextFrame({
             state: {
@@ -13669,10 +13715,10 @@ function handleProcess2(options3) {
       case "n":
       case "f": {
         if (showConfirmation(state.confirm)) {
-          const path2 = yield* Path;
+          const path8 = yield* Path;
           const currentPath = yield* resolveCurrentPath(state.path, options3);
           const selectedPath = state.files[state.cursor];
-          const resolvedPath = path2.resolve(currentPath, selectedPath);
+          const resolvedPath = path8.resolve(currentPath, selectedPath);
           return Action.Submit({
             value: resolvedPath
           });
@@ -13694,14 +13740,14 @@ var file = (options3 = {}) => {
     filter: options3.filter ?? (() => succeed2$1(true))
   };
   const initialState3 = gen(function* () {
-    const path2 = none();
-    const currentPath = yield* resolveCurrentPath(path2, opts);
+    const path8 = none();
+    const currentPath = yield* resolveCurrentPath(path8, opts);
     const files = yield* getFileList(currentPath, opts);
     const confirm2 = Confirm.Hide();
     return {
       cursor: 0,
       files,
-      path: path2,
+      path: path8,
       confirm: confirm2
     };
   });
@@ -14078,16 +14124,16 @@ function renderChoicePrefix(state, choices, toDisplay, currentIndex, figures2) {
   }
   return state === currentIndex ? figures2.pointer.pipe(annotate2(cyanBright2), cat2(prefix)) : prefix.pipe(cat2(space2));
 }
-function renderChoiceTitle(choice4, isSelected) {
-  const title = text3(choice4.title);
+function renderChoiceTitle(choice6, isSelected) {
+  const title = text3(choice6.title);
   if (isSelected) {
-    return choice4.disabled ? annotate2(title, combine3(underlined2, blackBright2)) : annotate2(title, combine3(underlined2, cyanBright2));
+    return choice6.disabled ? annotate2(title, combine3(underlined2, blackBright2)) : annotate2(title, combine3(underlined2, cyanBright2));
   }
-  return choice4.disabled ? annotate2(title, combine3(strikethrough2, blackBright2)) : title;
+  return choice6.disabled ? annotate2(title, combine3(strikethrough2, blackBright2)) : title;
 }
-function renderChoiceDescription(choice4, isSelected) {
-  if (!choice4.disabled && choice4.description && isSelected) {
-    return char3("-").pipe(cat2(space2), cat2(text3(choice4.description)), annotate2(blackBright2));
+function renderChoiceDescription(choice6, isSelected) {
+  if (!choice6.disabled && choice6.description && isSelected) {
+    return char3("-").pipe(cat2(space2), cat2(text3(choice6.description)), annotate2(blackBright2));
   }
   return empty5;
 }
@@ -14096,11 +14142,11 @@ function renderChoices(state, options3, figures2) {
   const toDisplay = entriesToDisplay(state, choices.length, options3.maxPerPage);
   const documents = [];
   for (let index = toDisplay.startIndex; index < toDisplay.endIndex; index++) {
-    const choice4 = choices[index];
+    const choice6 = choices[index];
     const isSelected = state === index;
     const prefix = renderChoicePrefix(state, choices, toDisplay, index, figures2);
-    const title = renderChoiceTitle(choice4, isSelected);
-    const description = renderChoiceDescription(choice4, isSelected);
+    const title = renderChoiceTitle(choice6, isSelected);
+    const description = renderChoiceDescription(choice6, isSelected);
     documents.push(prefix.pipe(cat2(title), cat2(space2), cat2(description)));
   }
   return vsep2(documents);
@@ -14180,8 +14226,8 @@ function handleClear4(options3) {
     const terminal = yield* Terminal;
     const columns = yield* terminal.columns;
     const clearPrompt = cat2(eraseLine3, cursorLeft3);
-    const text9 = "\n".repeat(Math.min(options3.choices.length, options3.maxPerPage)) + options3.message;
-    const clearOutput = eraseText(text9, columns);
+    const text11 = "\n".repeat(Math.min(options3.choices.length, options3.maxPerPage)) + options3.message;
+    const clearOutput = eraseText(text11, columns);
     return clearOutput.pipe(cat2(clearPrompt), optimize2(Deep), render2({
       style: "pretty",
       options: {
@@ -14228,8 +14274,8 @@ var select = (options3) => {
   let initialIndex = 0;
   let seenSelected = -1;
   for (let i = 0; i < opts.choices.length; i++) {
-    const choice4 = opts.choices[i];
-    if (choice4.selected === true) {
+    const choice6 = opts.choices[i];
+    if (choice6.selected === true) {
       if (seenSelected !== -1) {
         throw new Error("InvalidArgumentException: only a single choice can be selected by default for Prompt.select");
       }
@@ -14283,7 +14329,7 @@ ${error3}`, columns))
   });
 }
 function renderInput2(nextState, options3, submitted) {
-  const text9 = getValue(nextState, options3);
+  const text11 = getValue(nextState, options3);
   const annotation = match(nextState.error, {
     onNone: () => {
       if (submitted) {
@@ -14301,10 +14347,10 @@ function renderInput2(nextState, options3, submitted) {
       return empty5;
     }
     case "password": {
-      return annotate2(text3("*".repeat(text9.length)), annotation);
+      return annotate2(text3("*".repeat(text11.length)), annotation);
     }
     case "text": {
-      return annotate2(text3(text9), annotation);
+      return annotate2(text3(text11), annotation);
     }
   }
 }
@@ -14725,7 +14771,7 @@ var getChoicesInternal = (self) => {
       return some("true | false");
     }
     case "Choice": {
-      const choices = pipe(map2(self.alternatives, ([choice4]) => choice4), join$1(" | "));
+      const choices = pipe(map2(self.alternatives, ([choice6]) => choice6), join(" | "));
       return some(choices);
     }
     case "DateTime": {
@@ -14747,7 +14793,7 @@ var getHelpInternal = (self) => {
       return text4("A true or false value.");
     }
     case "Choice": {
-      const choices = pipe(map2(self.alternatives, ([choice4]) => choice4), join$1(", "));
+      const choices = pipe(map2(self.alternatives, ([choice6]) => choice6), join(", "));
       return text4(`One of the following: ${choices}`);
     }
     case "DateTime": {
@@ -14841,9 +14887,9 @@ var validateInternal = (self, value2, config) => {
       }));
     }
     case "Choice": {
-      return orElseFail(value2, () => `Choice options to not have a default value`).pipe(flatMap3((value3) => findFirst(self.alternatives, ([choice4]) => choice4 === value3)), mapBoth({
+      return orElseFail(value2, () => `Choice options to not have a default value`).pipe(flatMap3((value3) => findFirst(self.alternatives, ([choice6]) => choice6 === value3)), mapBoth({
         onFailure: () => {
-          const choices = pipe(map2(self.alternatives, ([choice4]) => choice4), join$1(", "));
+          const choices = pipe(map2(self.alternatives, ([choice6]) => choice6), join(", "));
           return `Expected one of the following cases: ${choices}`;
         },
         onSuccess: ([, value3]) => value3
@@ -14862,7 +14908,7 @@ var validateInternal = (self, value2, config) => {
     case "Path": {
       return flatMap3(FileSystem, (fileSystem) => {
         const errorMsg = "Path options do not have a default value";
-        return orElseFail(value2, () => errorMsg).pipe(tap((path2) => orDie(fileSystem.exists(path2)).pipe(tap((pathExists) => validatePathExistence(path2, self.pathExists, pathExists).pipe(zipRight(validatePathType(path2, self.pathType, fileSystem).pipe(when(() => self.pathExists !== "no" && pathExists))))))));
+        return orElseFail(value2, () => errorMsg).pipe(tap((path8) => orDie(fileSystem.exists(path8)).pipe(tap((pathExists) => validatePathExistence(path8, self.pathExists, pathExists).pipe(zipRight(validatePathType(path8, self.pathType, fileSystem).pipe(when(() => self.pathExists !== "no" && pathExists))))))));
       });
     }
     case "Redacted": {
@@ -14877,24 +14923,24 @@ var validateInternal = (self, value2, config) => {
   }
 };
 var attempt = (option, typeName, parse8) => orElseFail(option, () => `${typeName} options do not have a default value`).pipe(flatMap3((value2) => orElseFail(parse8(value2), () => `'${value2}' is not a ${typeName}`)));
-var validatePathExistence = (path2, shouldPathExist, pathExists) => {
+var validatePathExistence = (path8, shouldPathExist, pathExists) => {
   if (shouldPathExist === "no" && pathExists) {
-    return fail3(`Path '${path2}' must not exist`);
+    return fail3(`Path '${path8}' must not exist`);
   }
   if (shouldPathExist === "yes" && !pathExists) {
-    return fail3(`Path '${path2}' must exist`);
+    return fail3(`Path '${path8}' must exist`);
   }
   return _void;
 };
-var validatePathType = (path2, pathType, fileSystem) => {
+var validatePathType = (path8, pathType, fileSystem) => {
   switch (pathType) {
     case "file": {
-      const checkIsFile = fileSystem.stat(path2).pipe(map4$1((info) => info.type === "File"), orDie);
-      return fail3(`Expected path '${path2}' to be a regular file`).pipe(unlessEffect(checkIsFile), asVoid);
+      const checkIsFile = fileSystem.stat(path8).pipe(map4$1((info) => info.type === "File"), orDie);
+      return fail3(`Expected path '${path8}' to be a regular file`).pipe(unlessEffect(checkIsFile), asVoid);
     }
     case "directory": {
-      const checkIsDirectory = fileSystem.stat(path2).pipe(map4$1((info) => info.type === "Directory"), orDie);
-      return fail3(`Expected path '${path2}' to be a directory`).pipe(unlessEffect(checkIsDirectory), asVoid);
+      const checkIsDirectory = fileSystem.stat(path8).pipe(map4$1((info) => info.type === "Directory"), orDie);
+      return fail3(`Expected path '${path8}' to be a directory`).pipe(unlessEffect(checkIsDirectory), asVoid);
     }
     case "either": {
       return _void;
@@ -14930,7 +14976,7 @@ var wizardInternal = (self, help) => {
       const message = sequence(help, primitiveHelp);
       return date({
         message: toAnsiText(message).trimEnd()
-      }).pipe(map8((date5) => date5.toISOString()));
+      }).pipe(map8((date7) => date7.toISOString()));
     }
     case "Float": {
       const primitiveHelp = p("Enter a floating point value");
@@ -15004,7 +15050,7 @@ var getBashCompletions = (self) => {
       }
     }
     case "Choice": {
-      const choices = pipe(map2(self.alternatives, ([choice4]) => choice4), join$1(","));
+      const choices = pipe(map2(self.alternatives, ([choice6]) => choice6), join(","));
       return `$(compgen -W "${choices}" -- "\${cur}")`;
     }
   }
@@ -15036,7 +15082,7 @@ var getFishCompletions = (self) => {
       }
     }
     case "Choice": {
-      const choices = pipe(map2(self.alternatives, ([choice4]) => `${choice4}''`), join$1(","));
+      const choices = pipe(map2(self.alternatives, ([choice6]) => `${choice6}''`), join(","));
       return make("-r", "-f", "-a", `"{${choices}}"`);
     }
   }
@@ -15047,7 +15093,7 @@ var getZshCompletions = (self) => {
       return "";
     }
     case "Choice": {
-      const choices = pipe(map2(self.alternatives, ([name]) => name), join$1(" "));
+      const choices = pipe(map2(self.alternatives, ([name]) => name), join(" "));
       return `:CHOICE:(${choices})`;
     }
     case "DateTime": {
@@ -15174,7 +15220,7 @@ var render3 = (self, config) => {
         onSome: (s) => concat(space3, text4(s))
       }) : empty6;
       const namesToShow = config.showAllNames ? self.names : self.names.length > 1 ? pipe(filter2(self.names, (name) => name.startsWith("--")), head, map(of), getOrElse(() => self.names)) : self.names;
-      const nameInfo = text4(join$1(namesToShow, ", "));
+      const nameInfo = text4(join(namesToShow, ", "));
       return config.showAllNames && self.names.length > 1 ? of(spans([text4("("), nameInfo, typeInfo, text4(")")])) : of(concat(nameInfo, typeInfo));
     }
     case "Optional": {
@@ -15279,7 +15325,9 @@ var proto8 = {
   }
 };
 var isArgs = (u) => typeof u === "object" && u != null && ArgsTypeId in u;
+var isInstruction = (self) => self;
 var isEmpty6 = (self) => self._tag === "Empty";
+var isWithDefault = (self) => self._tag === "WithDefault";
 var all = function() {
   if (arguments.length === 1) {
     if (isArgs(arguments[0])) {
@@ -15306,16 +15354,64 @@ var all = function() {
   }
   return allTupled(arguments[0]);
 };
+var boolean3 = (config) => makeSingle(fromNullable(config?.name), boolean2(none()));
+var choice2 = (choices, config) => makeSingle(fromNullable(config?.name), choice(choices));
+var date3 = (config) => makeSingle(fromNullable(config?.name), date2);
+var directory = (config) => makeSingle(fromNullable(config?.name), path("directory", config?.exists || "either"));
+var file2 = (config) => makeSingle(fromNullable(config?.name), path("file", config?.exists || "either"));
+var fileContent = (config) => mapEffect(file2({
+  ...config,
+  exists: "yes"
+}), (path8) => mapError(read(path8), (e) => p(e)));
+var fileParse = (config) => mapEffect(fileText(config), ([path8, content]) => mapError(parse4(path8, content, config?.format), (e) => p(e)));
+var fileSchema = (schema, config) => withSchema(fileParse(config), schema);
+var fileText = (config) => mapEffect(file2({
+  ...config,
+  exists: "yes"
+}), (path8) => mapError(readString(path8), (e) => p(e)));
+var float3 = (config) => makeSingle(fromNullable(config?.name), float2);
+var integer3 = (config) => makeSingle(fromNullable(config?.name), integer2);
 var none3 = /* @__PURE__ */ (() => {
   const op = /* @__PURE__ */ Object.create(proto8);
   op._tag = "Empty";
   return op;
 })();
+var path2 = (config) => makeSingle(fromNullable(config?.name), path("either", config?.exists || "either"));
+var redacted2 = (config) => makeSingle(fromNullable(config?.name), redacted);
+var secret2 = (config) => makeSingle(fromNullable(config?.name), secret);
+var text7 = (config) => makeSingle(fromNullable(config?.name), text6);
+var atLeast = /* @__PURE__ */ dual(2, (self, times) => makeVariadic(self, some(times), none()));
+var atMost = /* @__PURE__ */ dual(2, (self, times) => makeVariadic(self, none(), some(times)));
+var between = /* @__PURE__ */ dual(3, (self, min2, max2) => makeVariadic(self, some(min2), some(max2)));
 var getHelp3 = (self) => getHelpInternal2(self);
+var getIdentifier = (self) => getIdentifierInternal(self);
+var getMinSize = (self) => getMinSizeInternal(self);
+var getMaxSize = (self) => getMaxSizeInternal(self);
 var getUsage = (self) => getUsageInternal(self);
 var map9 = /* @__PURE__ */ dual(2, (self, f) => mapEffect(self, (a) => succeed2$1(f(a))));
 var mapEffect = /* @__PURE__ */ dual(2, (self, f) => makeMap(self, f));
+var mapTryCatch = /* @__PURE__ */ dual(3, (self, f, onError) => mapEffect(self, (a) => {
+  try {
+    return right(f(a));
+  } catch (e) {
+    return left(onError(e));
+  }
+}));
+var optional2 = (self) => makeWithDefault(map9(self, some), none());
+var repeated2 = (self) => makeVariadic(self, none(), none());
 var validate2 = /* @__PURE__ */ dual(3, (self, args, config) => validateInternal2(self, args, config));
+var withDefault = /* @__PURE__ */ dual(2, (self, fallback) => makeWithDefault(self, fallback));
+var withFallbackConfig = /* @__PURE__ */ dual(2, (self, config) => {
+  if (isInstruction(self) && isWithDefault(self)) {
+    return makeWithDefault(withFallbackConfig(self.args, config), self.fallback);
+  }
+  return makeWithFallbackConfig(self, config);
+});
+var withSchema = /* @__PURE__ */ dual(2, (self, schema) => {
+  const decode2 = decode(schema);
+  return mapEffect(self, (_) => mapError(decode2(_), (issue) => p(TreeFormatter.formatIssueSync(issue))));
+});
+var withDescription = /* @__PURE__ */ dual(2, (self, description) => withDescriptionInternal(self, description));
 var wizard2 = /* @__PURE__ */ dual(2, (self, config) => wizardInternal2(self, config));
 var allTupled = (arg) => {
   if (arg.length === 0) {
@@ -15370,6 +15466,29 @@ var getHelpInternal2 = (self) => {
     }
     case "WithFallbackConfig": {
       return mapDescriptionList(getHelpInternal2(self.args), (span2, block) => [span2, sequence(block, p("This argument can be set from environment variables."))]);
+    }
+  }
+};
+var getIdentifierInternal = (self) => {
+  switch (self._tag) {
+    case "Empty": {
+      return none();
+    }
+    case "Single": {
+      return some(self.name);
+    }
+    case "Map":
+    case "Variadic":
+    case "WithDefault":
+    case "WithFallbackConfig": {
+      return getIdentifierInternal(self.args);
+    }
+    case "Both": {
+      const ids = getSomes([getIdentifierInternal(self.left), getIdentifierInternal(self.right)]);
+      return match2(ids, {
+        onEmpty: () => none(),
+        onNonEmpty: (ids2) => some(join(ids2, ", "))
+      });
     }
   }
 };
@@ -15444,6 +15563,15 @@ var getUsageInternal = (self) => {
     }
   }
 };
+var makeSingle = (pseudoName, primitiveType, description = empty7) => {
+  const op = Object.create(proto8);
+  op._tag = "Single";
+  op.name = `<${getOrElse(pseudoName, () => getTypeName(primitiveType))}>`;
+  op.pseudoName = pseudoName;
+  op.primitiveType = primitiveType;
+  op.description = description;
+  return op;
+};
 var makeMap = (self, f) => {
   const op = Object.create(proto8);
   op._tag = "Map";
@@ -15456,6 +15584,28 @@ var makeBoth = (left2, right2) => {
   op._tag = "Both";
   op.left = left2;
   op.right = right2;
+  return op;
+};
+var makeWithDefault = (self, fallback) => {
+  const op = Object.create(proto8);
+  op._tag = "WithDefault";
+  op.args = self;
+  op.fallback = fallback;
+  return op;
+};
+var makeWithFallbackConfig = (args, config) => {
+  const op = Object.create(proto8);
+  op._tag = "WithFallbackConfig";
+  op.args = args;
+  op.config = config;
+  return op;
+};
+var makeVariadic = (args, min2, max2) => {
+  const op = Object.create(proto8);
+  op._tag = "Variadic";
+  op.args = args;
+  op.min = min2;
+  op.max = max2;
   return op;
 };
 var validateInternal2 = (self, args, config) => {
@@ -15480,7 +15630,7 @@ var validateInternal2 = (self, args, config) => {
             return fail3(missingValue(p(`Missing argument ${getTypeName(self.primitiveType)}`)));
           },
           onNonEmpty: (head2, tail) => validate(self.primitiveType, some(head2), config).pipe(mapBoth({
-            onFailure: (text9) => invalidArgument(p(text9)),
+            onFailure: (text11) => invalidArgument(p(text11)),
             onSuccess: (a) => [tail, a]
           }))
         });
@@ -15521,6 +15671,32 @@ var validateInternal2 = (self, args, config) => {
         }
         return fail3(e);
       }), (value2) => [args, value2])));
+    }
+  }
+};
+var withDescriptionInternal = (self, description) => {
+  switch (self._tag) {
+    case "Empty": {
+      return none3;
+    }
+    case "Single": {
+      const desc = sequence(self.description, p(description));
+      return makeSingle(self.pseudoName, self.primitiveType, desc);
+    }
+    case "Map": {
+      return makeMap(withDescriptionInternal(self.args, description), self.f);
+    }
+    case "Both": {
+      return makeBoth(withDescriptionInternal(self.left, description), withDescriptionInternal(self.right, description));
+    }
+    case "Variadic": {
+      return makeVariadic(withDescriptionInternal(self.args, description), self.min, self.max);
+    }
+    case "WithDefault": {
+      return makeWithDefault(withDescriptionInternal(self.args, description), self.fallback);
+    }
+    case "WithFallbackConfig": {
+      return makeWithFallbackConfig(withDescriptionInternal(self.args, description), self.config);
     }
   }
 };
@@ -15605,7 +15781,7 @@ var getFishCompletions2 = (self) => {
     }
     case "Single": {
       const description = getShortDescription(self);
-      return pipe(getFishCompletions(self.primitiveType), appendAll(description.length === 0 ? empty() : of(`-d '${description}'`)), join$1(" "), of);
+      return pipe(getFishCompletions(self.primitiveType), appendAll(description.length === 0 ? empty() : of(`-d '${description}'`)), join(" "), of);
     }
     case "Both": {
       return pipe(getFishCompletions2(self.left), appendAll(getFishCompletions2(self.right)));
@@ -15628,11 +15804,11 @@ var getZshCompletions2 = (self, state = {
     }
     case "Single": {
       const multiple = state.multiple ? "*" : "";
-      const optional4 = state.optional ? "::" : ":";
+      const optional6 = state.optional ? "::" : ":";
       const shortDescription = getShortDescription(self);
       const description = shortDescription.length > 0 ? ` -- ${shortDescription}` : "";
       const possibleValues = getZshCompletions(self.primitiveType);
-      return possibleValues.length === 0 ? empty() : of(`${multiple}${optional4}${self.name}${description}${possibleValues}`);
+      return possibleValues.length === 0 ? empty() : of(`${multiple}${optional6}${self.name}${description}${possibleValues}`);
     }
     case "Map": {
       return getZshCompletions2(self.args, state);
@@ -15657,6 +15833,46 @@ var getZshCompletions2 = (self, state = {
     }
   }
 };
+
+// node_modules/@effect/cli/dist/esm/Args.js
+var ArgsTypeId2 = ArgsTypeId;
+var isArgs2 = isArgs;
+var all2 = all;
+var atLeast2 = atLeast;
+var atMost2 = atMost;
+var between2 = between;
+var boolean4 = boolean3;
+var choice3 = choice2;
+var date4 = date3;
+var directory2 = directory;
+var file3 = file2;
+var fileContent2 = fileContent;
+var fileParse2 = fileParse;
+var fileSchema2 = fileSchema;
+var fileText2 = fileText;
+var float4 = float3;
+var getHelp4 = getHelp3;
+var getIdentifier2 = getIdentifier;
+var getMinSize2 = getMinSize;
+var getMaxSize2 = getMaxSize;
+var getUsage2 = getUsage;
+var integer4 = integer3;
+var map10 = map9;
+var mapEffect2 = mapEffect;
+var mapTryCatch2 = mapTryCatch;
+var optional3 = optional2;
+var none4 = none3;
+var path3 = path2;
+var repeated3 = repeated2;
+var redacted3 = redacted2;
+var secret3 = secret2;
+var text8 = text7;
+var validate3 = validate2;
+var withDefault2 = withDefault;
+var withFallbackConfig2 = withFallbackConfig;
+var withDescription2 = withDescription;
+var withSchema2 = withSchema;
+var wizard3 = wizard2;
 
 // node_modules/@effect/cli/dist/esm/internal/autoCorrect.js
 var levensteinDistance = (first2, second, config) => {
@@ -15705,19 +15921,19 @@ var proto9 = {
   }
 };
 var isOptions = (u) => typeof u === "object" && u != null && OptionsTypeId in u;
-var isInstruction = (self) => self;
+var isInstruction2 = (self) => self;
 var isEmpty7 = (self) => self._tag === "Empty";
 var isSingle = (self) => self._tag === "Single";
-var isWithDefault = (self) => self._tag === "WithDefault";
-var all2 = function() {
+var isWithDefault2 = (self) => self._tag === "WithDefault";
+var all3 = function() {
   if (arguments.length === 1) {
     if (isOptions(arguments[0])) {
-      return map10(arguments[0], (x) => [x]);
+      return map11(arguments[0], (x) => [x]);
     } else if (isArray(arguments[0])) {
       return allTupled2(arguments[0]);
     } else {
       const entries = Object.entries(arguments[0]);
-      let result = map10(entries[0][1], (value2) => ({
+      let result = map11(entries[0][1], (value2) => ({
         [entries[0][0]]: value2
       }));
       if (entries.length === 1) {
@@ -15725,7 +15941,7 @@ var all2 = function() {
       }
       const rest = entries.slice(1);
       for (const [key, options3] of rest) {
-        result = map10(makeBoth2(result, options3), ([record, value2]) => ({
+        result = map11(makeBoth2(result, options3), ([record, value2]) => ({
           ...record,
           [key]: value2
         }));
@@ -15740,7 +15956,7 @@ var defaultBooleanOptions = {
   negationNames: [],
   aliases: []
 };
-var boolean3 = (name, options3) => {
+var boolean5 = (name, options3) => {
   const {
     aliases,
     ifPresent,
@@ -15749,40 +15965,40 @@ var boolean3 = (name, options3) => {
     ...defaultBooleanOptions,
     ...options3
   };
-  const option = makeSingle(name, aliases, boolean2(some(ifPresent)));
+  const option = makeSingle2(name, aliases, boolean2(some(ifPresent)));
   if (isNonEmptyReadonlyArray(negationNames)) {
     const head2 = headNonEmpty(negationNames);
     const tail = tailNonEmpty(negationNames);
-    const negationOption = makeSingle(head2, tail, boolean2(some(!ifPresent)));
-    return withDefault(orElse4(option, negationOption), !ifPresent);
+    const negationOption = makeSingle2(head2, tail, boolean2(some(!ifPresent)));
+    return withDefault3(orElse4(option, negationOption), !ifPresent);
   }
-  return withDefault(option, !ifPresent);
+  return withDefault3(option, !ifPresent);
 };
-var choice2 = (name, choices) => {
-  const primitive = choice(map2(choices, (choice4) => [choice4, choice4]));
-  return makeSingle(name, empty(), primitive);
+var choice4 = (name, choices) => {
+  const primitive = choice(map2(choices, (choice6) => [choice6, choice6]));
+  return makeSingle2(name, empty(), primitive);
 };
-var choiceWithValue = (name, choices) => makeSingle(name, empty(), choice(choices));
-var date3 = (name) => makeSingle(name, empty(), date2);
-var directory = (name, config) => makeSingle(name, empty(), path("directory", config?.exists ?? "either"));
-var file2 = (name, config) => makeSingle(name, empty(), path("file", config?.exists ?? "either"));
-var fileContent = (name) => mapEffect2(file2(name, {
+var choiceWithValue = (name, choices) => makeSingle2(name, empty(), choice(choices));
+var date5 = (name) => makeSingle2(name, empty(), date2);
+var directory3 = (name, config) => makeSingle2(name, empty(), path("directory", config?.exists ?? "either"));
+var file4 = (name, config) => makeSingle2(name, empty(), path("file", config?.exists ?? "either"));
+var fileContent3 = (name) => mapEffect3(file4(name, {
   exists: "yes"
-}), (path2) => mapError(read(path2), (msg) => invalidValue(p(msg))));
-var fileParse = (name, format) => mapEffect2(fileText(name), ([path2, content]) => mapError(parse4(path2, content, format), (error3) => invalidValue(p(error3))));
-var fileSchema = (name, schema, format) => withSchema(fileParse(name, format), schema);
-var fileText = (name) => mapEffect2(file2(name, {
+}), (path8) => mapError(read(path8), (msg) => invalidValue(p(msg))));
+var fileParse3 = (name, format) => mapEffect3(fileText3(name), ([path8, content]) => mapError(parse4(path8, content, format), (error3) => invalidValue(p(error3))));
+var fileSchema3 = (name, schema, format) => withSchema3(fileParse3(name, format), schema);
+var fileText3 = (name) => mapEffect3(file4(name, {
   exists: "yes"
-}), (path2) => mapError(readString(path2), (error3) => invalidValue(p(error3))));
-var filterMap2 = /* @__PURE__ */ dual(3, (self, f, message) => mapEffect2(self, (a) => match(f(a), {
+}), (path8) => mapError(readString(path8), (error3) => invalidValue(p(error3))));
+var filterMap2 = /* @__PURE__ */ dual(3, (self, f, message) => mapEffect3(self, (a) => match(f(a), {
   onNone: () => left(invalidValue(p(message))),
   onSome: right
 })));
-var float3 = (name) => makeSingle(name, empty(), float2);
-var integer3 = (name) => makeSingle(name, empty(), integer2);
+var float5 = (name) => makeSingle2(name, empty(), float2);
+var integer5 = (name) => makeSingle2(name, empty(), integer2);
 var keyValueMap = (option) => {
   if (typeof option === "string") {
-    const single = makeSingle(option, empty(), text6);
+    const single = makeSingle2(option, empty(), text6);
     return makeKeyValueMap(single);
   }
   if (!isSingle(option)) {
@@ -15791,77 +16007,77 @@ var keyValueMap = (option) => {
     return makeKeyValueMap(option);
   }
 };
-var none4 = /* @__PURE__ */ (() => {
+var none5 = /* @__PURE__ */ (() => {
   const op = /* @__PURE__ */ Object.create(proto9);
   op._tag = "Empty";
   return op;
 })();
-var redacted2 = (name) => makeSingle(name, empty(), redacted);
-var secret2 = (name) => makeSingle(name, empty(), secret);
-var text7 = (name) => makeSingle(name, empty(), text6);
-var atLeast = /* @__PURE__ */ dual(2, (self, times) => makeVariadic(self, some(times), none()));
-var atMost = /* @__PURE__ */ dual(2, (self, times) => makeVariadic(self, none(), some(times)));
-var between = /* @__PURE__ */ dual(3, (self, min2, max2) => makeVariadic(self, some(min2), some(max2)));
+var redacted4 = (name) => makeSingle2(name, empty(), redacted);
+var secret4 = (name) => makeSingle2(name, empty(), secret);
+var text9 = (name) => makeSingle2(name, empty(), text6);
+var atLeast3 = /* @__PURE__ */ dual(2, (self, times) => makeVariadic2(self, some(times), none()));
+var atMost3 = /* @__PURE__ */ dual(2, (self, times) => makeVariadic2(self, none(), some(times)));
+var between3 = /* @__PURE__ */ dual(3, (self, min2, max2) => makeVariadic2(self, some(min2), some(max2)));
 var isBool2 = (self) => isBoolInternal(self);
-var getHelp4 = (self) => getHelpInternal3(self);
-var getIdentifier = (self) => getIdentifierInternal(self);
-var getUsage2 = (self) => getUsageInternal2(self);
-var map10 = /* @__PURE__ */ dual(2, (self, f) => makeMap2(self, (a) => right(f(a))));
-var mapEffect2 = /* @__PURE__ */ dual(2, (self, f) => makeMap2(self, f));
-var mapTryCatch = /* @__PURE__ */ dual(3, (self, f, onError) => mapEffect2(self, (a) => {
+var getHelp5 = (self) => getHelpInternal3(self);
+var getIdentifier3 = (self) => getIdentifierInternal2(self);
+var getUsage3 = (self) => getUsageInternal2(self);
+var map11 = /* @__PURE__ */ dual(2, (self, f) => makeMap2(self, (a) => right(f(a))));
+var mapEffect3 = /* @__PURE__ */ dual(2, (self, f) => makeMap2(self, f));
+var mapTryCatch3 = /* @__PURE__ */ dual(3, (self, f, onError) => mapEffect3(self, (a) => {
   try {
     return right(f(a));
   } catch (e) {
     return left(invalidValue(onError(e)));
   }
 }));
-var optional2 = (self) => withDefault(map10(self, some), none());
-var orElse4 = /* @__PURE__ */ dual(2, (self, that) => orElseEither(self, that).pipe(map10(merge)));
+var optional4 = (self) => withDefault3(map11(self, some), none());
+var orElse4 = /* @__PURE__ */ dual(2, (self, that) => orElseEither(self, that).pipe(map11(merge)));
 var orElseEither = /* @__PURE__ */ dual(2, (self, that) => makeOrElse(self, that));
 var parse5 = /* @__PURE__ */ dual(3, (self, args, config) => parseInternal(self, args, config));
 var processCommandLine = /* @__PURE__ */ dual(3, (self, args, config) => matchOptions(args, toParseableInstruction(self), config).pipe(flatMap3(([error3, commandArgs, matchedOptions]) => parseInternal(self, matchedOptions, config).pipe(catchAll((e) => match(error3, {
   onNone: () => fail3(e),
   onSome: (err) => fail3(err)
 })), map4$1((a) => [error3, commandArgs, a])))));
-var repeated2 = (self) => makeVariadic(self, none(), none());
+var repeated4 = (self) => makeVariadic2(self, none(), none());
 var withAlias = /* @__PURE__ */ dual(2, (self, alias) => modifySingle(self, (single) => {
   const aliases = append(single.aliases, alias);
-  return makeSingle(single.name, aliases, single.primitiveType, single.description, single.pseudoName);
+  return makeSingle2(single.name, aliases, single.primitiveType, single.description, single.pseudoName);
 }));
-var withDefault = /* @__PURE__ */ dual(2, (self, fallback) => makeWithDefault(self, fallback));
-var withFallbackConfig = /* @__PURE__ */ dual(2, (self, config) => {
-  if (isInstruction(self) && isWithDefault(self)) {
-    return makeWithDefault(withFallbackConfig(self.options, config), self.fallback);
+var withDefault3 = /* @__PURE__ */ dual(2, (self, fallback) => makeWithDefault2(self, fallback));
+var withFallbackConfig3 = /* @__PURE__ */ dual(2, (self, config) => {
+  if (isInstruction2(self) && isWithDefault2(self)) {
+    return makeWithDefault2(withFallbackConfig3(self.options, config), self.fallback);
   }
   return makeWithFallback(self, config);
 });
 var withFallbackPrompt = /* @__PURE__ */ dual(2, (self, prompt4) => {
-  if (isInstruction(self) && isWithDefault(self)) {
-    return makeWithDefault(withFallbackPrompt(self.options, prompt4), self.fallback);
+  if (isInstruction2(self) && isWithDefault2(self)) {
+    return makeWithDefault2(withFallbackPrompt(self.options, prompt4), self.fallback);
   }
   return makeWithFallback(self, prompt4);
 });
-var withDescription = /* @__PURE__ */ dual(2, (self, desc) => modifySingle(self, (single) => {
+var withDescription3 = /* @__PURE__ */ dual(2, (self, desc) => modifySingle(self, (single) => {
   const description = sequence(single.description, p(desc));
-  return makeSingle(single.name, single.aliases, single.primitiveType, description, single.pseudoName);
+  return makeSingle2(single.name, single.aliases, single.primitiveType, description, single.pseudoName);
 }));
-var withPseudoName = /* @__PURE__ */ dual(2, (self, pseudoName) => modifySingle(self, (single) => makeSingle(single.name, single.aliases, single.primitiveType, single.description, some(pseudoName))));
-var withSchema = /* @__PURE__ */ dual(2, (self, schema) => {
+var withPseudoName = /* @__PURE__ */ dual(2, (self, pseudoName) => modifySingle(self, (single) => makeSingle2(single.name, single.aliases, single.primitiveType, single.description, some(pseudoName))));
+var withSchema3 = /* @__PURE__ */ dual(2, (self, schema) => {
   const decode2 = decode(schema);
-  return mapEffect2(self, (_) => mapError(decode2(_), (issue) => invalidValue(p(TreeFormatter.formatIssueSync(issue)))));
+  return mapEffect3(self, (_) => mapError(decode2(_), (issue) => invalidValue(p(TreeFormatter.formatIssueSync(issue)))));
 });
-var wizard3 = /* @__PURE__ */ dual(2, (self, config) => wizardInternal3(self, config));
+var wizard4 = /* @__PURE__ */ dual(2, (self, config) => wizardInternal3(self, config));
 var allTupled2 = (arg) => {
   if (arg.length === 0) {
-    return none4;
+    return none5;
   }
   if (arg.length === 1) {
-    return map10(arg[0], (x) => [x]);
+    return map11(arg[0], (x) => [x]);
   }
-  let result = map10(arg[0], (x) => [x]);
+  let result = map11(arg[0], (x) => [x]);
   for (let i = 1; i < arg.length; i++) {
     const curr = arg[i];
-    result = map10(makeBoth2(result, curr), ([a, b]) => [...a, b]);
+    result = map11(makeBoth2(result, curr), ([a, b]) => [...a, b]);
   }
   return result;
 };
@@ -15874,7 +16090,7 @@ var getHelpInternal3 = (self) => {
       return descriptionList(of([getSpan(getHelp2(getUsageInternal2(self))), sequence(p(getHelp(self.primitiveType)), self.description)]));
     }
     case "KeyValueMap": {
-      const identifier = getOrThrow(getIdentifierInternal(self.argumentOption));
+      const identifier = getOrThrow(getIdentifierInternal2(self.argumentOption));
       return mapDescriptionList(getHelpInternal3(self.argumentOption), (span2, oldBlock) => {
         const header = p("This setting is a property argument which:");
         const single = `${identifier} key1=value key2=value2`;
@@ -15920,7 +16136,7 @@ var getHelpInternal3 = (self) => {
     }
   }
 };
-var getIdentifierInternal = (self) => {
+var getIdentifierInternal2 = (self) => {
   switch (self._tag) {
     case "Empty": {
       return none();
@@ -15930,20 +16146,20 @@ var getIdentifierInternal = (self) => {
     }
     case "Both":
     case "OrElse": {
-      const ids = getSomes([getIdentifierInternal(self.left), getIdentifierInternal(self.right)]);
+      const ids = getSomes([getIdentifierInternal2(self.left), getIdentifierInternal2(self.right)]);
       return match2(ids, {
         onEmpty: () => none(),
-        onNonEmpty: (ids2) => some(join$1(ids2, ", "))
+        onNonEmpty: (ids2) => some(join(ids2, ", "))
       });
     }
     case "KeyValueMap":
     case "Variadic": {
-      return getIdentifierInternal(self.argumentOption);
+      return getIdentifierInternal2(self.argumentOption);
     }
     case "Map":
     case "WithFallback":
     case "WithDefault": {
-      return getIdentifierInternal(self.options);
+      return getIdentifierInternal2(self.options);
     }
   }
 };
@@ -16085,7 +16301,7 @@ var makeOrElse = (left2, right2) => {
   op.right = right2;
   return op;
 };
-var makeSingle = (name, aliases, primitiveType, description = empty7, pseudoName = none()) => {
+var makeSingle2 = (name, aliases, primitiveType, description = empty7, pseudoName = none()) => {
   const op = Object.create(proto9);
   op._tag = "Single";
   op.name = name;
@@ -16097,7 +16313,7 @@ var makeSingle = (name, aliases, primitiveType, description = empty7, pseudoName
   op.pseudoName = pseudoName;
   return op;
 };
-var makeVariadic = (argumentOption, min2, max2) => {
+var makeVariadic2 = (argumentOption, min2, max2) => {
   if (!isSingle(argumentOption)) {
     throw new Error("InvalidArgumentException: only single options can be variadic");
   }
@@ -16108,7 +16324,7 @@ var makeVariadic = (argumentOption, min2, max2) => {
   op.max = max2;
   return op;
 };
-var makeWithDefault = (options3, fallback) => {
+var makeWithDefault2 = (options3, fallback) => {
   const op = Object.create(proto9);
   op._tag = "WithDefault";
   op.options = options3;
@@ -16125,7 +16341,7 @@ var makeWithFallback = (options3, effect) => {
 var modifySingle = (self, f) => {
   switch (self._tag) {
     case "Empty": {
-      return none4;
+      return none5;
     }
     case "Single": {
       return f(self);
@@ -16143,10 +16359,10 @@ var modifySingle = (self, f) => {
       return makeOrElse(modifySingle(self.left, f), modifySingle(self.right, f));
     }
     case "Variadic": {
-      return makeVariadic(f(self.argumentOption), self.min, self.max);
+      return makeVariadic2(f(self.argumentOption), self.min, self.max);
     }
     case "WithDefault": {
-      return makeWithDefault(modifySingle(self.options, f), self.fallback);
+      return makeWithDefault2(modifySingle(self.options, f), self.fallback);
     }
     case "WithFallback": {
       return makeWithFallback(modifySingle(self.options, f), self.effect);
@@ -16268,8 +16484,8 @@ var parseInternal = (self, args, config) => {
         onSuccess: (a) => parseInternal(self.right, args, config).pipe(matchEffect({
           onFailure: () => succeed2$1(left(a)),
           onSuccess: () => {
-            const leftUid = getOrElse(getIdentifierInternal(self.left), () => "???");
-            const rightUid = getOrElse(getIdentifierInternal(self.right), () => "???");
+            const leftUid = getOrElse(getIdentifierInternal2(self.left), () => "???");
+            const rightUid = getOrElse(getIdentifierInternal2(self.right), () => "???");
             const error3 = p(`Collision between two options detected - you can only specify one of either: ['${leftUid}', '${rightUid}']`);
             return fail3(invalidValue(error3));
           }
@@ -16339,7 +16555,7 @@ var wizardInternal3 = (self, config) => {
         message: toAnsiText(message).trim(),
         delimiter: " "
       }).pipe(flatMap3((args) => {
-        const identifier = getOrElse(getIdentifierInternal(self), () => "");
+        const identifier = getOrElse(getIdentifierInternal2(self), () => "");
         return parseInternal(self, make3([identifier, args]), config).pipe(as(prepend(args, identifier)));
       }), zipLeft(log()));
     }
@@ -16356,7 +16572,7 @@ var wizardInternal3 = (self, config) => {
         title,
         value: value2
       });
-      const choices = getSomes([map(getIdentifierInternal(self.left), (title) => makeChoice(title, self.left)), map(getIdentifierInternal(self.right), (title) => makeChoice(title, self.right))]);
+      const choices = getSomes([map(getIdentifierInternal2(self.left), (title) => makeChoice(title, self.left)), map(getIdentifierInternal2(self.right), (title) => makeChoice(title, self.right))]);
       return select({
         message: toAnsiText(message).trimEnd(),
         choices
@@ -16432,14 +16648,14 @@ var findOptions = (input, options3, config) => matchLeft(options3, {
     leftover,
     parsed
   }) => match(parsed, {
-    onNone: () => findOptions(leftover, tail, config).pipe(map4$1(([nextArgs, nextOptions, map13]) => [nextArgs, prepend(nextOptions, head2), map13])),
+    onNone: () => findOptions(leftover, tail, config).pipe(map4$1(([nextArgs, nextOptions, map14]) => [nextArgs, prepend(nextOptions, head2), map14])),
     onSome: ({
       name,
       values
     }) => succeed2$1([leftover, tail, make3([name, values])])
   })), catchTags({
-    CorrectedFlag: (e) => findOptions(input, tail, config).pipe(catchSome(() => some(fail3(e))), flatMap3(([otherArgs, otherOptions, map13]) => fail3(e).pipe(when(() => isEmpty(map13)), as([otherArgs, prepend(otherOptions, head2), map13])))),
-    MissingFlag: () => findOptions(input, tail, config).pipe(map4$1(([otherArgs, otherOptions, map13]) => [otherArgs, prepend(otherOptions, head2), map13])),
+    CorrectedFlag: (e) => findOptions(input, tail, config).pipe(catchSome(() => some(fail3(e))), flatMap3(([otherArgs, otherOptions, map14]) => fail3(e).pipe(when(() => isEmpty(map14)), as([otherArgs, prepend(otherOptions, head2), map14])))),
+    MissingFlag: () => findOptions(input, tail, config).pipe(map4$1(([otherArgs, otherOptions, map14]) => [otherArgs, prepend(otherOptions, head2), map14])),
     UnclusteredFlag: (e) => matchUnclustered(e.unclustered, e.rest, options3, config).pipe(catchAll(() => fail3(e)))
   }))
 });
@@ -16829,7 +17045,7 @@ var getBashCompletions2 = (self) => {
     }
     case "Single": {
       const names = getNames(self);
-      const cases = join$1(names, "|");
+      const cases = join(names, "|");
       const compgen = getBashCompletions(self.primitiveType);
       return make(`${cases})`, `    COMPREPLY=( ${compgen} )`, `    return 0`, `    ;;`);
     }
@@ -16858,7 +17074,7 @@ var getFishCompletions3 = (self) => {
     case "Single": {
       const description = getShortDescription2(self);
       const order = mapInput(boolean, (tuple3) => !tuple3[0]);
-      return pipe(prepend(self.aliases, self.name), map2((name) => [name.length === 1, name]), sort(order), flatMap2(([isShort, name]) => make(isShort ? "-s" : "-l", name)), appendAll(getFishCompletions(self.primitiveType)), appendAll(description.length === 0 ? empty() : of(`-d '${description}'`)), join$1(" "), of);
+      return pipe(prepend(self.aliases, self.name), map2((name) => [name.length === 1, name]), sort(order), flatMap2(([isShort, name]) => make(isShort ? "-s" : "-l", name)), appendAll(getFishCompletions(self.primitiveType)), appendAll(description.length === 0 ? empty() : of(`-d '${description}'`)), join(" "), of);
     }
     case "KeyValueMap":
     case "Variadic": {
@@ -16888,7 +17104,7 @@ var getZshCompletions3 = (self, state = {
       const description = getShortDescription2(self);
       const possibleValues = getZshCompletions(self.primitiveType);
       const multiple = state.multiple ? "*" : "";
-      const conflicts = isNonEmptyReadonlyArray(state.conflicts) ? `(${join$1(state.conflicts, " ")})` : "";
+      const conflicts = isNonEmptyReadonlyArray(state.conflicts) ? `(${join(state.conflicts, " ")})` : "";
       return map2(names, (name) => `${conflicts}${multiple}${name}[${escape(description)}]${possibleValues}`);
     }
     case "KeyValueMap": {
@@ -16952,19 +17168,19 @@ var showVersion = {
 };
 var isShowHelp = (self) => self._tag === "ShowHelp";
 var isShowWizard = (self) => self._tag === "ShowWizard";
-var completionsOptions = /* @__PURE__ */ choiceWithValue("completions", [["sh", "bash"], ["bash", "bash"], ["fish", "fish"], ["zsh", "zsh"]]).pipe(optional2, /* @__PURE__ */ withDescription("Generate a completion script for a specific shell."));
-var logLevelOptions = /* @__PURE__ */ choiceWithValue("log-level", allLevels.map((level) => [level._tag.toLowerCase(), level])).pipe(optional2, /* @__PURE__ */ withDescription("Sets the minimum log level for a command."));
-var helpOptions = /* @__PURE__ */ boolean3("help").pipe(/* @__PURE__ */ withAlias("h"), /* @__PURE__ */ withDescription("Show the help documentation for a command."));
-var versionOptions = /* @__PURE__ */ boolean3("version").pipe(/* @__PURE__ */ withDescription("Show the version of the application."));
-var wizardOptions = /* @__PURE__ */ boolean3("wizard").pipe(/* @__PURE__ */ withDescription("Start wizard mode for a command."));
-var builtIns = /* @__PURE__ */ all2({
+var completionsOptions = /* @__PURE__ */ choiceWithValue("completions", [["sh", "bash"], ["bash", "bash"], ["fish", "fish"], ["zsh", "zsh"]]).pipe(optional4, /* @__PURE__ */ withDescription3("Generate a completion script for a specific shell."));
+var logLevelOptions = /* @__PURE__ */ choiceWithValue("log-level", allLevels.map((level) => [level._tag.toLowerCase(), level])).pipe(optional4, /* @__PURE__ */ withDescription3("Sets the minimum log level for a command."));
+var helpOptions = /* @__PURE__ */ boolean5("help").pipe(/* @__PURE__ */ withAlias("h"), /* @__PURE__ */ withDescription3("Show the help documentation for a command."));
+var versionOptions = /* @__PURE__ */ boolean5("version").pipe(/* @__PURE__ */ withDescription3("Show the version of the application."));
+var wizardOptions = /* @__PURE__ */ boolean5("wizard").pipe(/* @__PURE__ */ withDescription3("Start wizard mode for a command."));
+var builtIns = /* @__PURE__ */ all3({
   completions: completionsOptions,
   logLevel: logLevelOptions,
   help: helpOptions,
   wizard: wizardOptions,
   version: versionOptions
 });
-var builtInOptions = (command, usage, helpDoc) => map10(builtIns, (builtIn2) => {
+var builtInOptions = (command, usage, helpDoc) => map11(builtIns, (builtIn2) => {
   if (isSome(builtIn2.completions)) {
     return some(showCompletions(builtIn2.completions.value));
   }
@@ -16990,96 +17206,96 @@ var p2 = p;
 var Options_exports = {};
 __export(Options_exports, {
   OptionsTypeId: () => OptionsTypeId2,
-  all: () => all3,
-  atLeast: () => atLeast2,
-  atMost: () => atMost2,
-  between: () => between2,
-  boolean: () => boolean4,
-  choice: () => choice3,
+  all: () => all4,
+  atLeast: () => atLeast4,
+  atMost: () => atMost4,
+  between: () => between4,
+  boolean: () => boolean6,
+  choice: () => choice5,
   choiceWithValue: () => choiceWithValue2,
-  date: () => date4,
-  directory: () => directory2,
-  file: () => file3,
-  fileContent: () => fileContent2,
-  fileParse: () => fileParse2,
-  fileSchema: () => fileSchema2,
-  fileText: () => fileText2,
+  date: () => date6,
+  directory: () => directory4,
+  file: () => file5,
+  fileContent: () => fileContent4,
+  fileParse: () => fileParse4,
+  fileSchema: () => fileSchema4,
+  fileText: () => fileText4,
   filterMap: () => filterMap3,
-  float: () => float4,
-  getHelp: () => getHelp5,
-  getIdentifier: () => getIdentifier2,
-  getUsage: () => getUsage3,
-  integer: () => integer4,
+  float: () => float6,
+  getHelp: () => getHelp6,
+  getIdentifier: () => getIdentifier4,
+  getUsage: () => getUsage4,
+  integer: () => integer6,
   isBool: () => isBool3,
   isOptions: () => isOptions2,
   keyValueMap: () => keyValueMap2,
-  map: () => map11,
-  mapEffect: () => mapEffect3,
-  mapTryCatch: () => mapTryCatch2,
-  none: () => none5,
-  optional: () => optional3,
+  map: () => map12,
+  mapEffect: () => mapEffect4,
+  mapTryCatch: () => mapTryCatch4,
+  none: () => none6,
+  optional: () => optional5,
   orElse: () => orElse6,
   orElseEither: () => orElseEither2,
   parse: () => parse6,
   processCommandLine: () => processCommandLine2,
-  redacted: () => redacted3,
-  repeated: () => repeated3,
-  secret: () => secret3,
-  text: () => text8,
+  redacted: () => redacted5,
+  repeated: () => repeated5,
+  secret: () => secret5,
+  text: () => text10,
   withAlias: () => withAlias2,
-  withDefault: () => withDefault2,
-  withDescription: () => withDescription2,
-  withFallbackConfig: () => withFallbackConfig2,
+  withDefault: () => withDefault4,
+  withDescription: () => withDescription4,
+  withFallbackConfig: () => withFallbackConfig4,
   withFallbackPrompt: () => withFallbackPrompt2,
   withPseudoName: () => withPseudoName2,
-  withSchema: () => withSchema2,
-  wizard: () => wizard4
+  withSchema: () => withSchema4,
+  wizard: () => wizard5
 });
 var OptionsTypeId2 = OptionsTypeId;
 var isOptions2 = isOptions;
-var all3 = all2;
-var boolean4 = boolean3;
-var choice3 = choice2;
+var all4 = all3;
+var boolean6 = boolean5;
+var choice5 = choice4;
 var choiceWithValue2 = choiceWithValue;
-var date4 = date3;
-var directory2 = directory;
-var file3 = file2;
-var fileContent2 = fileContent;
-var fileParse2 = fileParse;
-var fileSchema2 = fileSchema;
-var fileText2 = fileText;
-var float4 = float3;
-var getHelp5 = getHelp4;
-var getIdentifier2 = getIdentifier;
-var getUsage3 = getUsage2;
-var integer4 = integer3;
+var date6 = date5;
+var directory4 = directory3;
+var file5 = file4;
+var fileContent4 = fileContent3;
+var fileParse4 = fileParse3;
+var fileSchema4 = fileSchema3;
+var fileText4 = fileText3;
+var float6 = float5;
+var getHelp6 = getHelp5;
+var getIdentifier4 = getIdentifier3;
+var getUsage4 = getUsage3;
+var integer6 = integer5;
 var keyValueMap2 = keyValueMap;
-var none5 = none4;
-var redacted3 = redacted2;
-var secret3 = secret2;
-var text8 = text7;
-var atMost2 = atMost;
-var atLeast2 = atLeast;
-var between2 = between;
+var none6 = none5;
+var redacted5 = redacted4;
+var secret5 = secret4;
+var text10 = text9;
+var atMost4 = atMost3;
+var atLeast4 = atLeast3;
+var between4 = between3;
 var filterMap3 = filterMap2;
 var isBool3 = isBool2;
-var map11 = map10;
-var mapEffect3 = mapEffect2;
-var mapTryCatch2 = mapTryCatch;
-var optional3 = optional2;
+var map12 = map11;
+var mapEffect4 = mapEffect3;
+var mapTryCatch4 = mapTryCatch3;
+var optional5 = optional4;
 var orElse6 = orElse4;
 var orElseEither2 = orElseEither;
 var parse6 = parse5;
-var repeated3 = repeated2;
+var repeated5 = repeated4;
 var processCommandLine2 = processCommandLine;
 var withAlias2 = withAlias;
-var withDefault2 = withDefault;
-var withFallbackConfig2 = withFallbackConfig;
+var withDefault4 = withDefault3;
+var withFallbackConfig4 = withFallbackConfig3;
 var withFallbackPrompt2 = withFallbackPrompt;
-var withDescription2 = withDescription;
+var withDescription4 = withDescription3;
 var withPseudoName2 = withPseudoName;
-var withSchema2 = withSchema;
-var wizard4 = wizard3;
+var withSchema4 = withSchema3;
+var wizard5 = wizard4;
 
 // node_modules/@effect/cli/dist/esm/internal/commandDirective.js
 var builtIn = (option) => ({
@@ -17107,7 +17323,7 @@ var proto10 = {
 };
 var isCommand = (u) => typeof u === "object" && u != null && TypeId in u;
 var isStandard = (self) => self._tag === "Standard";
-var make8 = (name, options3 = none4, args = none3) => {
+var make8 = (name, options3 = none5, args = none3) => {
   const op = Object.create(proto10);
   op._tag = "Standard";
   op.name = name;
@@ -17124,15 +17340,15 @@ var prompt = (name, prompt4) => {
   op.prompt = prompt4;
   return op;
 };
-var getHelp6 = (self, config) => getHelpInternal4(self, config);
+var getHelp7 = (self, config) => getHelpInternal4(self, config);
 var getNames2 = (self) => fromIterable2(getNamesInternal(self));
 var getBashCompletions3 = (self, executable) => getBashCompletionsInternal(self, executable);
 var getFishCompletions4 = (self, executable) => getFishCompletionsInternal(self, executable);
 var getZshCompletions4 = (self, executable) => getZshCompletionsInternal(self, executable);
 var getSubcommands = (self) => fromIterable3(getSubcommandsInternal(self));
-var getUsage4 = (self) => getUsageInternal3(self);
-var map12 = /* @__PURE__ */ dual(2, (self, f) => mapEffect4(self, (a) => right(f(a))));
-var mapEffect4 = /* @__PURE__ */ dual(2, (self, f) => {
+var getUsage5 = (self) => getUsageInternal3(self);
+var map13 = /* @__PURE__ */ dual(2, (self, f) => mapEffect5(self, (a) => right(f(a))));
+var mapEffect5 = /* @__PURE__ */ dual(2, (self, f) => {
   const op = Object.create(proto10);
   op._tag = "Map";
   op.command = self;
@@ -17140,23 +17356,23 @@ var mapEffect4 = /* @__PURE__ */ dual(2, (self, f) => {
   return op;
 });
 var parse7 = /* @__PURE__ */ dual(3, (self, args, config) => parseInternal2(self, args, config));
-var withDescription3 = /* @__PURE__ */ dual(2, (self, help) => withDescriptionInternal(self, help));
+var withDescription5 = /* @__PURE__ */ dual(2, (self, help) => withDescriptionInternal2(self, help));
 var withSubcommands = /* @__PURE__ */ dual(2, (self, subcommands) => {
   const op = Object.create(proto10);
   op._tag = "Subcommands";
   op.parent = self;
-  op.children = map2(subcommands, ([id, command]) => map12(command, (a) => [id, a]));
+  op.children = map2(subcommands, ([id, command]) => map13(command, (a) => [id, a]));
   return op;
 });
-var wizard5 = /* @__PURE__ */ dual(3, (self, prefix, config) => wizardInternal4(self, prefix, config));
+var wizard6 = /* @__PURE__ */ dual(3, (self, prefix, config) => wizardInternal4(self, prefix, config));
 var getHelpInternal4 = (self, config) => {
   switch (self._tag) {
     case "Standard": {
       const header = isEmpty5(self.description) ? empty7 : sequence(h1("DESCRIPTION"), self.description);
       const argsHelp = getHelp3(self.args);
       const argsSection = isEmpty5(argsHelp) ? empty7 : sequence(h1("ARGUMENTS"), argsHelp);
-      const options3 = config.showBuiltIns ? all3([self.options, builtIns]) : self.options;
-      const optionsHelp = getHelp4(options3);
+      const options3 = config.showBuiltIns ? all4([self.options, builtIns]) : self.options;
+      const optionsHelp = getHelp5(options3);
       const optionsSection = isEmpty5(optionsHelp) ? empty7 : sequence(h1("OPTIONS"), optionsHelp);
       return sequence(header, sequence(argsSection, optionsSection));
     }
@@ -17167,7 +17383,7 @@ var getHelpInternal4 = (self, config) => {
       return getHelpInternal4(self.command, config);
     }
     case "Subcommands": {
-      const getUsage7 = (command, preceding) => {
+      const getUsage8 = (command, preceding) => {
         switch (command._tag) {
           case "Standard":
           case "GetUserInput": {
@@ -17178,14 +17394,14 @@ var getHelpInternal4 = (self, config) => {
             return of([finalUsage, description]);
           }
           case "Map": {
-            return getUsage7(command.command, preceding);
+            return getUsage8(command.command, preceding);
           }
           case "Subcommands": {
-            const parentUsage = getUsage7(command.parent, preceding);
+            const parentUsage = getUsage8(command.parent, preceding);
             return match(head(parentUsage), {
-              onNone: () => flatMap2(command.children, (child) => getUsage7(child, preceding)),
+              onNone: () => flatMap2(command.children, (child) => getUsage8(child, preceding)),
               onSome: ([usage]) => {
-                const childrenUsage = flatMap2(command.children, (child) => getUsage7(child, append(preceding, usage)));
+                const childrenUsage = flatMap2(command.children, (child) => getUsage8(child, append(preceding, usage)));
                 return appendAll(parentUsage, childrenUsage);
               }
             });
@@ -17200,7 +17416,7 @@ var getHelpInternal4 = (self, config) => {
         }
         throw new Error("[BUG]: Subcommands.usage - received empty list of subcommands to print");
       };
-      return sequence(getHelpInternal4(self.parent, config), sequence(h1("COMMANDS"), printSubcommands(flatMap2(self.children, (child) => getUsage7(child, empty())))));
+      return sequence(getHelpInternal4(self.parent, config), sequence(h1("COMMANDS"), printSubcommands(flatMap2(self.children, (child) => getUsage8(child, empty())))));
     }
   }
 };
@@ -17238,7 +17454,7 @@ var getSubcommandsInternal = (self) => {
 var getUsageInternal3 = (self) => {
   switch (self._tag) {
     case "Standard": {
-      return concat2(named(of(self.name), none()), concat2(getUsage2(self.options), getUsage(self.args)));
+      return concat2(named(of(self.name), none()), concat2(getUsage3(self.options), getUsage(self.args)));
     }
     case "GetUserInput": {
       return named(of(self.name), none());
@@ -17417,7 +17633,7 @@ var parseInternal2 = (self, args, config) => {
                   const parentName = getOrElse(head(names), () => "");
                   const childNames = map2(subcommands, ([name]) => `'${name}'`);
                   const oneOf = childNames.length === 1 ? "" : " one of";
-                  const error3 = p(`Invalid subcommand for ${parentName} - use${oneOf} ${join$1(childNames, ", ")}`);
+                  const error3 = p(`Invalid subcommand for ${parentName} - use${oneOf} ${join(childNames, ", ")}`);
                   return fail3(commandMismatch(error3));
                 }
                 return fail3(err);
@@ -17437,7 +17653,7 @@ var splitForcedArgs = (args) => {
   const [remainingArgs, forcedArgs] = span(args, (str) => str !== "--");
   return [remainingArgs, drop(forcedArgs, 1)];
 };
-var withDescriptionInternal = (self, description) => {
+var withDescriptionInternal2 = (self, description) => {
   switch (self._tag) {
     case "Standard": {
       const helpDoc = typeof description === "string" ? p2(description) : description;
@@ -17459,12 +17675,12 @@ var withDescriptionInternal = (self, description) => {
       return op;
     }
     case "Map": {
-      return mapEffect4(withDescriptionInternal(self.command, description), self.f);
+      return mapEffect5(withDescriptionInternal2(self.command, description), self.f);
     }
     case "Subcommands": {
       const op = Object.create(proto10);
       op._tag = "Subcommands";
-      op.parent = withDescriptionInternal(self.parent, description);
+      op.parent = withDescriptionInternal2(self.parent, description);
       op.children = self.children.slice();
       return op;
     }
@@ -17479,7 +17695,7 @@ var wizardInternal4 = (self, prefix, config) => {
       case "Standard": {
         return gen(function* () {
           const logCurrentCommand = get2(commandLineRef).pipe(flatMap3((commandLine) => {
-            const currentCommand = p(pipe(strong(highlight("COMMAND:", cyan3)), concat(space3), concat(highlight(join$1(commandLine, " "), magenta3))));
+            const currentCommand = p(pipe(strong(highlight("COMMAND:", cyan3)), concat(space3), concat(highlight(join(commandLine, " "), magenta3))));
             return log(toAnsiText(currentCommand));
           }));
           if (isStandard(self2)) {
@@ -17488,7 +17704,7 @@ var wizardInternal4 = (self, prefix, config) => {
             if (!isEmpty7(self2.options)) {
               const message = p(concat(optionsWizardHeader, commandName));
               yield* log(toAnsiText(message));
-              const options3 = yield* wizard3(self2.options, config);
+              const options3 = yield* wizard4(self2.options, config);
               yield* updateAndGet(commandLineRef, appendAll(options3));
               yield* logCurrentCommand;
             }
@@ -17581,16 +17797,16 @@ var indentAll = /* @__PURE__ */ dual(2, (self, indent3) => {
   return map2(self, (line4) => `${indentation}${line4}`);
 });
 var getBashCompletionsInternal = (self, executable) => traverseCommand(self, empty(), (state, info) => {
-  const options3 = isStandard(info.command) ? all3([info.command.options, builtIns]) : builtIns;
+  const options3 = isStandard(info.command) ? all4([info.command.options, builtIns]) : builtIns;
   const optionNames = getNames(options3);
   const optionCases = isStandard(info.command) ? getBashCompletions2(info.command.options) : empty();
   const subcommandNames = pipe(info.subcommands, map2(([name]) => name), sort(string2));
   const wordList = appendAll(optionNames, subcommandNames);
   const preformatted = isEmptyReadonlyArray(info.parentCommands) ? of(info.command.name) : pipe(info.parentCommands, append(info.command.name), map2((command) => command.replace("-", "__")));
-  const caseName = join$1(preformatted, ",");
-  const funcName = join$1(preformatted, "__");
+  const caseName = join(preformatted, ",");
+  const funcName = join(preformatted, "__");
   const funcLines = isEmptyReadonlyArray(info.parentCommands) ? empty() : [`${caseName})`, `    cmd="${funcName}"`, "    ;;"];
-  const cmdLines = [`${funcName})`, `    opts="${join$1(wordList, " ")}"`, `    if [[ \${cur} == -* || \${COMP_CWORD} -eq ${info.level + 1} ]] ; then`, '        COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )', "        return 0", "    fi", '    case "${prev}" in', ...indentAll(optionCases, 8), "    *)", "        COMPREPLY=()", "        ;;", "    esac", '    COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )', "    return 0", "    ;;"];
+  const cmdLines = [`${funcName})`, `    opts="${join(wordList, " ")}"`, `    if [[ \${cur} == -* || \${COMP_CWORD} -eq ${info.level + 1} ]] ; then`, '        COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )', "        return 0", "    fi", '    case "${prev}" in', ...indentAll(optionCases, 8), "    *)", "        COMPREPLY=()", "        ;;", "    esac", '    COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )', "    return 0", "    ;;"];
   const lines2 = append(state, [funcLines, cmdLines]);
   return succeed2$1(lines2);
 }).pipe(map4$1((lines2) => {
@@ -17602,13 +17818,13 @@ var getBashCompletionsInternal = (self, executable) => traverseCommand(self, emp
 }));
 var getFishCompletionsInternal = (self, executable) => traverseCommand(self, empty(), (state, info) => {
   const baseTemplate = make("complete", "-c", executable);
-  const options3 = isStandard(info.command) ? all2([builtIns, info.command.options]) : builtIns;
+  const options3 = isStandard(info.command) ? all3([builtIns, info.command.options]) : builtIns;
   const optionsCompletions = getFishCompletions3(options3);
   const argsCompletions = isStandard(info.command) ? getFishCompletions2(info.command.args) : empty();
-  const rootCompletions = (conditionals2) => pipe(map2(optionsCompletions, (option) => pipe(baseTemplate, appendAll(conditionals2), append(option), join$1(" "))), appendAll(map2(argsCompletions, (option) => pipe(baseTemplate, appendAll(conditionals2), append(option), join$1(" ")))));
+  const rootCompletions = (conditionals2) => pipe(map2(optionsCompletions, (option) => pipe(baseTemplate, appendAll(conditionals2), append(option), join(" "))), appendAll(map2(argsCompletions, (option) => pipe(baseTemplate, appendAll(conditionals2), append(option), join(" ")))));
   const subcommandCompletions = (conditionals2) => map2(info.subcommands, ([name, subcommand]) => {
     const description = getShortDescription3(subcommand);
-    return pipe(baseTemplate, appendAll(conditionals2), appendAll(make("-f", "-a", `"${name}"`)), appendAll(description.length === 0 ? empty() : make("-d", `'${description}'`)), join$1(" "));
+    return pipe(baseTemplate, appendAll(conditionals2), appendAll(make("-f", "-a", `"${name}"`)), appendAll(description.length === 0 ? empty() : make("-d", `'${description}'`)), join(" "));
   });
   if (isEmptyReadonlyArray(info.parentCommands)) {
     const conditionals2 = make("-n", '"__fish_use_subcommand"');
@@ -17622,20 +17838,20 @@ var getFishCompletionsInternal = (self, executable) => traverseCommand(self, emp
     map2((command) => `__fish_seen_subcommand_from ${command}`)
   );
   const subcommandConditionals = map2(info.subcommands, ([name]) => `not __fish_seen_subcommand_from ${name}`);
-  const baseConditionals = pipe(appendAll(parentConditionals, subcommandConditionals), join$1("; and "));
+  const baseConditionals = pipe(appendAll(parentConditionals, subcommandConditionals), join("; and "));
   const conditionals = make("-n", `"${baseConditionals}"`);
   return succeed2$1(pipe(state, appendAll(rootCompletions(conditionals)), appendAll(subcommandCompletions(conditionals))));
 });
 var getZshCompletionsInternal = (self, executable) => traverseCommand(self, empty(), (state, info) => {
   const preformatted = isEmptyReadonlyArray(info.parentCommands) ? of(info.command.name) : pipe(info.parentCommands, append(info.command.name), map2((command) => command.replace("-", "__")));
-  const underscoreName = join$1(preformatted, "__");
-  const spaceName = join$1(preformatted, " ");
+  const underscoreName = join(preformatted, "__");
+  const spaceName = join(preformatted, " ");
   const subcommands = pipe(info.subcommands, map2(([name, subcommand]) => {
     const desc = getShortDescription3(subcommand);
     return `'${name}:${desc}' \\`;
   }));
   const commands = isEmptyReadonlyArray(subcommands) ? `commands=()` : `commands=(
-${join$1(indentAll(subcommands, 8), "\n")}
+${join(indentAll(subcommands, 8), "\n")}
     )`;
   const handlerLines = [`(( $+functions[_${underscoreName}_commands] )) ||`, `_${underscoreName}_commands() {`, `    local commands; ${commands}`, `    _describe -t commands '${spaceName} commands' commands "$@"`, "}"];
   return succeed2$1(appendAll(state, handlerLines));
@@ -17649,7 +17865,7 @@ var getZshSubcommandCases = (self, parentCommands, subcommands) => {
   switch (self._tag) {
     case "Standard":
     case "GetUserInput": {
-      const options3 = isStandard(self) ? all2([builtIns, self.options]) : builtIns;
+      const options3 = isStandard(self) ? all3([builtIns, self.options]) : builtIns;
       const args = isStandard(self) ? self.args : none3;
       const optionCompletions = pipe(getZshCompletions3(options3), map2((completion) => `'${completion}' \\`));
       const argCompletions = pipe(getZshCompletions2(args), map2((completion) => `'${completion}' \\`));
@@ -17669,7 +17885,7 @@ var getZshSubcommandCases = (self, parentCommands, subcommands) => {
       const parentNames = getNamesInternal(self.parent);
       const parentLines = getZshSubcommandCases(self.parent, parentCommands, appendAll(subcommands, nextSubcommands));
       const childCases = pipe(self.children, flatMap2((child) => getZshSubcommandCases(child, appendAll(parentCommands, parentNames), subcommands)));
-      const hyphenName = pipe(appendAll(parentCommands, parentNames), join$1("-"));
+      const hyphenName = pipe(appendAll(parentCommands, parentNames), join("-"));
       const childLines = pipe(parentNames, flatMap2((parentName) => ["case $state in", `    (${parentName})`, `    words=($line[1] "\${words[@]}")`, "    (( CURRENT += 1 ))", `    curcontext="\${curcontext%:*:*}:${hyphenName}-command-$line[1]:"`, `    case $line[1] in`, ...indentAll(childCases, 8), "    esac", "    ;;", "esac"]), appendAll(isEmptyReadonlyArray(parentCommands) ? empty() : of(";;")));
       return appendAll(parentLines, childLines);
     }
@@ -17709,7 +17925,7 @@ var run2 = /* @__PURE__ */ dual(3, (self, args, execute) => contextWithEffect((c
       switch (directive._tag) {
         case "UserDefined": {
           return matchLeft(directive.leftover, {
-            onEmpty: () => execute(directive.value).pipe(catchSome((e) => isValidationError(e) && isHelpRequested(e) ? some(handleBuiltInOption(self, executable, filteredArgs, showHelp(getUsage4(e.command), getHelp6(e.command, config)), execute, config, args)) : none())),
+            onEmpty: () => execute(directive.value).pipe(catchSome((e) => isValidationError(e) && isHelpRequested(e) ? some(handleBuiltInOption(self, executable, filteredArgs, showHelp(getUsage5(e.command), getHelp7(e.command, config)), execute, config, args)) : none())),
             onNonEmpty: (head2) => {
               const error3 = p(`Received unknown argument: '${head2}'`);
               return zipRight(printDocs(error3), fail3(invalidValue(error3)));
@@ -17756,13 +17972,13 @@ var handleBuiltInOption = (self, executable, args, builtIn2, execute, config, or
       const command = fromIterable(getNames2(self.command))[0];
       switch (builtIn2.shellType) {
         case "bash": {
-          return getBashCompletions3(self.command, command).pipe(flatMap3((completions) => log(join$1(completions, "\n"))));
+          return getBashCompletions3(self.command, command).pipe(flatMap3((completions) => log(join(completions, "\n"))));
         }
         case "fish": {
-          return getFishCompletions4(self.command, command).pipe(flatMap3((completions) => log(join$1(completions, "\n"))));
+          return getFishCompletions4(self.command, command).pipe(flatMap3((completions) => log(join(completions, "\n"))));
         }
         case "zsh":
-          return getZshCompletions4(self.command, command).pipe(flatMap3((completions) => log(join$1(completions, "\n"))));
+          return getZshCompletions4(self.command, command).pipe(flatMap3((completions) => log(join(completions, "\n"))));
       }
     }
     case "ShowWizard": {
@@ -17771,10 +17987,10 @@ var handleBuiltInOption = (self, executable, args, builtIn2, execute, config, or
       const description = descriptionList([[text4("Instructions"), instructions]]);
       const header = h1(spans([code("Wizard Mode for CLI Application:"), space3, code(self.name), space3, code(`(${self.version})`), summary]));
       const help = sequence(header, description);
-      const text9 = toAnsiText(help);
+      const text11 = toAnsiText(help);
       const command = fromIterable(getNames2(self.command))[0];
       const wizardPrefix = getWizardPrefix(builtIn2, command, args);
-      return log(text9).pipe(zipRight(wizard5(builtIn2.command, wizardPrefix, config)), tap((args2) => log(toAnsiText(renderWizardArgs(args2)))), flatMap3((args2) => toggle({
+      return log(text11).pipe(zipRight(wizard6(builtIn2.command, wizardPrefix, config)), tap((args2) => log(toAnsiText(renderWizardArgs(args2)))), flatMap3((args2) => toggle({
         message: "Would you like to run the command?",
         initial: true,
         active: "yes",
@@ -17835,7 +18051,7 @@ var getWizardPrefix = (builtIn2, rootCommand2, commandLineArgs) => {
   return appendAll(rootCommand2.split(/\s+/), args);
 };
 var renderWizardArgs = (args) => {
-  const params = pipe(filter2(args, (param) => param.length > 0), join$1(" "));
+  const params = pipe(filter2(args, (param) => param.length > 0), join(" "));
   const executeMsg = text4("You may now execute your command directly with the following options and arguments:");
   return blocks([p(strong(code("Wizard Mode Complete!"))), p(executeMsg), p(concat(text4("    "), highlight(params, cyan3)))]);
 };
@@ -17850,10 +18066,10 @@ __export(Command_exports, {
   fromDescriptor: () => fromDescriptor2,
   getBashCompletions: () => getBashCompletions5,
   getFishCompletions: () => getFishCompletions6,
-  getHelp: () => getHelp8,
+  getHelp: () => getHelp9,
   getNames: () => getNames4,
   getSubcommands: () => getSubcommands3,
-  getUsage: () => getUsage6,
+  getUsage: () => getUsage7,
   getZshCompletions: () => getZshCompletions6,
   make: () => make11,
   prompt: () => prompt3,
@@ -17863,10 +18079,10 @@ __export(Command_exports, {
   provideSync: () => provideSync2,
   run: () => run4,
   transformHandler: () => transformHandler2,
-  withDescription: () => withDescription5,
+  withDescription: () => withDescription7,
   withHandler: () => withHandler2,
   withSubcommands: () => withSubcommands3,
-  wizard: () => wizard7
+  wizard: () => wizard8
 });
 
 // node_modules/@effect/cli/dist/esm/ValidationError.js
@@ -17974,23 +18190,23 @@ var makeDescriptor = (name, config) => {
     options: options3,
     tree
   } = parseConfig(config);
-  return map12(make8(name, all2(options3), all(args)), ({
+  return map13(make8(name, all3(options3), all(args)), ({
     args: args2,
     options: options4
   }) => reconstructConfigTree(tree, args2, options4));
 };
 var make10 = (name, config = {}, handler) => fromDescriptor(makeDescriptor(name, config), handler);
-var getHelp7 = (self, config) => getHelp6(self.descriptor, config);
+var getHelp8 = (self, config) => getHelp7(self.descriptor, config);
 var getNames3 = (self) => getNames2(self.descriptor);
 var getBashCompletions4 = (self, programName) => getBashCompletions3(self.descriptor, programName);
 var getFishCompletions5 = (self, programName) => getFishCompletions4(self.descriptor, programName);
 var getZshCompletions5 = (self, programName) => getZshCompletions4(self.descriptor, programName);
 var getSubcommands2 = (self) => getSubcommands(self.descriptor);
-var getUsage5 = (self) => getUsage4(self.descriptor);
+var getUsage6 = (self) => getUsage5(self.descriptor);
 var mapDescriptor = /* @__PURE__ */ dual(2, (self, f) => makeDerive(self, {
   descriptor: f(self.descriptor)
 }));
-var prompt2 = (name, prompt4, handler) => makeProto(map12(prompt(name, prompt4), (_) => _.value), handler, GenericTag(`@effect/cli/Prompt/${name}`));
+var prompt2 = (name, prompt4, handler) => makeProto(map13(prompt(name, prompt4), (_) => _.value), handler, GenericTag(`@effect/cli/Prompt/${name}`));
 var withHandler = /* @__PURE__ */ dual(2, (self, handler) => makeDerive(self, {
   handler,
   transform: identity
@@ -18019,7 +18235,7 @@ var provideSync = /* @__PURE__ */ dual(3, (self, tag, f) => makeDerive(self, {
     return provideService(self2, tag, service);
   }
 }));
-var withDescription4 = /* @__PURE__ */ dual(2, (self, help) => mapDescriptor(self, withDescription3(help)));
+var withDescription6 = /* @__PURE__ */ dual(2, (self, help) => mapDescriptor(self, withDescription5(help)));
 var withSubcommands2 = /* @__PURE__ */ dual(2, (self, subcommands) => {
   const command = withSubcommands(self.descriptor, map2(subcommands, (_) => [_.tag, _.descriptor]));
   const subcommandMap = reduce(subcommands, /* @__PURE__ */ new Map(), (handlers, subcommand) => {
@@ -18041,7 +18257,7 @@ var withSubcommands2 = /* @__PURE__ */ dual(2, (self, subcommands) => {
     handler
   });
 });
-var wizard6 = /* @__PURE__ */ dual(3, (self, prefix, config) => wizard5(self.descriptor, prefix, config));
+var wizard7 = /* @__PURE__ */ dual(3, (self, prefix, config) => wizard6(self.descriptor, prefix, config));
 var run3 = /* @__PURE__ */ dual(2, (self, config) => {
   const app = make9({
     ...config,
@@ -18055,13 +18271,13 @@ var run3 = /* @__PURE__ */ dual(2, (self, config) => {
 // node_modules/@effect/cli/dist/esm/Command.js
 var TypeId3 = TypeId2;
 var fromDescriptor2 = fromDescriptor;
-var getHelp8 = getHelp7;
+var getHelp9 = getHelp8;
 var getNames4 = getNames3;
 var getBashCompletions5 = getBashCompletions4;
 var getFishCompletions6 = getFishCompletions5;
 var getZshCompletions6 = getZshCompletions5;
 var getSubcommands3 = getSubcommands2;
-var getUsage6 = getUsage5;
+var getUsage7 = getUsage6;
 var make11 = make10;
 var prompt3 = prompt2;
 var provide3 = provide2;
@@ -18069,10 +18285,10 @@ var provideEffect2 = provideEffect;
 var provideEffectDiscard2 = provideEffectDiscard;
 var provideSync2 = provideSync;
 var transformHandler2 = transformHandler;
-var withDescription5 = withDescription4;
+var withDescription7 = withDescription6;
 var withHandler2 = withHandler;
 var withSubcommands3 = withSubcommands2;
-var wizard7 = wizard6;
+var wizard8 = wizard7;
 var run4 = run3;
 var podmanExec = (args) => Effect_exports.async((resume) => {
   execFile(
@@ -18187,7 +18403,7 @@ var PackageJson = Schema_exports.parseJson(
 );
 var readHostPackageJson = (repoDir) => Effect_exports.gen(function* () {
   const fs = yield* FileSystem_exports.FileSystem;
-  const pkgPath = join(repoDir, "package.json");
+  const pkgPath = join$1(repoDir, "package.json");
   const exists = yield* fs.exists(pkgPath).pipe(Effect_exports.orElseSucceed(() => false));
   if (!exists) {
     return Option_exports.none();
@@ -18206,8 +18422,8 @@ var detectPackageManager = (repoDir) => Effect_exports.gen(function* () {
       return match6;
     }
   }
-  for (const [file4, pm] of LOCKFILES) {
-    const exists = yield* fs.exists(join(repoDir, file4)).pipe(Effect_exports.orElseSucceed(() => false));
+  for (const [file6, pm] of LOCKFILES) {
+    const exists = yield* fs.exists(join$1(repoDir, file6)).pipe(Effect_exports.orElseSucceed(() => false));
     if (exists) {
       return pm;
     }
@@ -18244,9 +18460,9 @@ var parseNodeMajor = (spec) => {
   const major = pinnedMajor(spec.trim());
   return major !== void 0 && BOOKWORM_NODE_MAJORS.has(major) ? major : void 0;
 };
-var readOptionalFile = (path2) => Effect_exports.gen(function* () {
+var readOptionalFile = (path8) => Effect_exports.gen(function* () {
   const fs = yield* FileSystem_exports.FileSystem;
-  return yield* fs.readFileString(path2).pipe(Effect_exports.orElseSucceed(() => void 0));
+  return yield* fs.readFileString(path8).pipe(Effect_exports.orElseSucceed(() => void 0));
 });
 var detectNodeMajor = (repoDir) => Effect_exports.gen(function* () {
   const engines = Option_exports.getOrUndefined(
@@ -18255,8 +18471,8 @@ var detectNodeMajor = (repoDir) => Effect_exports.gen(function* () {
   const enginesNode = typeof engines === "object" && engines !== null && "node" in engines ? engines.node : void 0;
   const specs = [
     typeof enginesNode === "string" ? enginesNode : void 0,
-    yield* readOptionalFile(join(repoDir, ".nvmrc")),
-    yield* readOptionalFile(join(repoDir, ".node-version"))
+    yield* readOptionalFile(join$1(repoDir, ".nvmrc")),
+    yield* readOptionalFile(join$1(repoDir, ".node-version"))
   ];
   for (const spec of specs) {
     const major = spec === void 0 ? void 0 : parseNodeMajor(spec);
@@ -18889,7 +19105,7 @@ var blankTemplateNextSteps = ({
   ...notes,
   "2. Read and customize .sandcastle/prompt.md to describe what you want the agent to do",
   `3. Customize .sandcastle/${mainFilename} \u2014 it uses the JS API (\`run()\`) to control how the agent runs`,
-  ...runSteps.map((text9, i) => `${i + 4}. ${text9}`)
+  ...runSteps.map((text11, i) => `${i + 4}. ${text11}`)
 ];
 var addScriptStep = (mainFilename, hasPackageJson) => hasPackageJson ? `Add "sandcastle": "npx tsx .sandcastle/${mainFilename}" to your package.json scripts` : void 0;
 var runStep = (mainFilename, packageManager, hasPackageJson) => {
@@ -18901,13 +19117,13 @@ var imagePackageManagerNote = (packageManager, issueTracker, sandboxProvider) =>
   if (image === void 0 || packageManager === "npm") {
     return "";
   }
-  const file4 = `.sandcastle/${image.containerfileName}`;
+  const file6 = `.sandcastle/${image.containerfileName}`;
   if (packageManager === "bun") {
-    return `. The image has no bun: install it in ${file4}, before its \`USER\` line (\`RUN npm install -g bun\`), and rebuild the image`;
+    return `. The image has no bun: install it in ${file6}, before its \`USER\` line (\`RUN npm install -g bun\`), and rebuild the image`;
   }
   return issueTracker.templateArgs.ISSUE_TRACKER_TOOLS.includes(
     "corepack enable"
-  ) ? "" : `. The image has no ${packageManager}: add \`RUN corepack enable\` to ${file4}, before its \`USER\` line, and rebuild the image`;
+  ) ? "" : `. The image has no ${packageManager}: add \`RUN corepack enable\` to ${file6}, before its \`USER\` line, and rebuild the image`;
 };
 var copyToWorktreeStep = (packageManager, issueTracker, sandboxProvider) => `Templates use \`copyToWorktree: ["node_modules"]\` to copy your host node_modules into the sandbox for fast startup \u2014 the \`${installCommand(packageManager)}\` in the onSandboxReady hook is a safety net for platform-specific binaries${imagePackageManagerNote(packageManager, issueTracker, sandboxProvider)}`;
 var planSchemaStep = (packageManager) => `Install a schema validator for the planner's \`<plan>\` output \u2014 the template uses Zod (\`${addDependencyCommand(packageManager, "zod")}\`), but Valibot, ArkType, or any Standard Schema library works (https://standardschema.dev)`;
@@ -18921,7 +19137,7 @@ var getNextStepsLines = (template, mainFilename, issueTracker, agent, packageMan
     return blankTemplateNextSteps({
       mainFilename,
       notes: envNotes(issueTracker, agent, sandboxProvider),
-      runSteps: [scriptStep, startStep].filter((text9) => text9 !== void 0)
+      runSteps: [scriptStep, startStep].filter((text11) => text11 !== void 0)
     });
   }
   const hasReviewer = template.includes("review");
@@ -18933,15 +19149,15 @@ var getNextStepsLines = (template, mainFilename, issueTracker, agent, packageMan
     "Read and customize the prompt files in .sandcastle/ \u2014 they shape what the agent does",
     hasReviewer && "Customize .sandcastle/CODING_STANDARDS.md with your project's standards \u2014 the reviewer agent loads it during review",
     startStep
-  ].filter((text9) => text9 !== false && text9 !== void 0);
+  ].filter((text11) => text11 !== false && text11 !== void 0);
   return [
     "Next steps:",
     "1. Set the required env vars in .sandcastle/.env (see .sandcastle/.env.example)",
     ...envNotes(issueTracker, agent, sandboxProvider),
-    ...laterSteps.map((text9, i) => `${i + 2}. ${text9}`)
+    ...laterSteps.map((text11, i) => `${i + 2}. ${text11}`)
   ];
 };
-var getTemplatesDir = () => join(import.meta.dirname, "templates");
+var getTemplatesDir = () => join$1(import.meta.dirname, "templates");
 var getTemplateDir = (templateName) => Effect_exports.gen(function* () {
   const template = TEMPLATES.find((t) => t.name === templateName);
   if (!template) {
@@ -18950,7 +19166,7 @@ var getTemplateDir = (templateName) => Effect_exports.gen(function* () {
       message: `Unknown template: "${templateName}". Available: ${names}`
     });
   }
-  return join(getTemplatesDir(), templateName);
+  return join$1(getTemplatesDir(), templateName);
 });
 var COMPILED_FILE_EXTENSIONS = [
   ".js",
@@ -18970,7 +19186,7 @@ var copyTemplateFiles = (templateDir, destDir, mainFilename) => Effect_exports.g
       (f) => f !== "template.json" && f !== ".env.example" && !COMPILED_FILE_EXTENSIONS.some((ext) => f.endsWith(ext))
     ).map((f) => {
       const destName = f === "main.mts" ? mainFilename : f;
-      return fs.copyFile(join(templateDir, f), join(destDir, destName)).pipe(
+      return fs.copyFile(join$1(templateDir, f), join$1(destDir, destName)).pipe(
         Effect_exports.mapError((e) => new InitError({ message: e.message }))
       );
     }),
@@ -18979,7 +19195,7 @@ var copyTemplateFiles = (templateDir, destDir, mainFilename) => Effect_exports.g
 });
 var editMainFile = (choices, edit) => Effect_exports.gen(function* () {
   const fs = yield* FileSystem_exports.FileSystem;
-  const mainTsPath = join(choices.configDir, choices.mainFilename);
+  const mainTsPath = join$1(choices.configDir, choices.mainFilename);
   const exists = yield* fs.exists(mainTsPath).pipe(Effect_exports.mapError((e) => new InitError({ message: e.message })));
   if (!exists) {
     return;
@@ -19062,7 +19278,7 @@ var rewritePromptFiles = (configDir) => Effect_exports.gen(function* () {
   yield* Effect_exports.all(
     mdFiles.map(
       (f) => Effect_exports.gen(function* () {
-        const filePath = join(configDir, f);
+        const filePath = join$1(configDir, f);
         const content = yield* fs.readFileString(filePath).pipe(
           Effect_exports.mapError((e) => new InitError({ message: e.message }))
         );
@@ -19101,7 +19317,7 @@ var substituteTemplateArgs = (configDir, issueTracker) => Effect_exports.gen(fun
   yield* Effect_exports.all(
     textFiles.map(
       (f) => Effect_exports.gen(function* () {
-        const filePath = join(configDir, f);
+        const filePath = join$1(configDir, f);
         let content = yield* fs.readFileString(filePath).pipe(
           Effect_exports.mapError((e) => new InitError({ message: e.message }))
         );
@@ -19191,7 +19407,7 @@ var applyProjectCommands = (choices) => Effect_exports.gen(function* () {
   yield* Effect_exports.all(
     files.filter((f) => f.endsWith(".md")).map(
       (f) => Effect_exports.gen(function* () {
-        const filePath = join(configDir, f);
+        const filePath = join$1(configDir, f);
         const content = yield* fs.readFileString(filePath).pipe(
           Effect_exports.mapError((e) => new InitError({ message: e.message }))
         );
@@ -19295,7 +19511,7 @@ var detectMainFilename = (repoDir) => Effect_exports.gen(function* () {
 });
 var requireNoConfigDir = (repoDir) => Effect_exports.gen(function* () {
   const fs = yield* FileSystem_exports.FileSystem;
-  const exists = yield* fs.exists(join(repoDir, ".sandcastle")).pipe(Effect_exports.mapError((e) => new InitError({ message: e.message })));
+  const exists = yield* fs.exists(join$1(repoDir, ".sandcastle")).pipe(Effect_exports.mapError((e) => new InitError({ message: e.message })));
   if (exists) {
     return yield* new InitError({
       message: ".sandcastle/ directory already exists. Remove it first if you want to re-initialize."
@@ -19309,8 +19525,8 @@ var createConfigDir = (repoDir, configDir) => Effect_exports.gen(function* () {
 });
 var REPO_LINE = /^GH_REPO=$/gmu;
 var ownerRepoOf = (url) => {
-  const path2 = /^[a-z+]+:\/\/[^/]+\/(?<rest>.+)$/u.exec(url)?.groups?.rest ?? /^[^:/]+:(?<rest>[^/].+)$/u.exec(url)?.groups?.rest;
-  const parts = path2?.replace(/\.git$/u, "").split("/").filter(Boolean);
+  const path8 = /^[a-z+]+:\/\/[^/]+\/(?<rest>.+)$/u.exec(url)?.groups?.rest ?? /^[^:/]+:(?<rest>[^/].+)$/u.exec(url)?.groups?.rest;
+  const parts = path8?.replace(/\.git$/u, "").split("/").filter(Boolean);
   return parts === void 0 || parts.length < 2 ? void 0 : parts.slice(-2).join("/");
 };
 var originRepoOf = (repoDir) => hostGit(["remote", "get-url", "origin"], repoDir).pipe(
@@ -19336,7 +19552,7 @@ var writeScaffoldFiles = (choices, templateDir) => Effect_exports.gen(function* 
     [
       ...image === void 0 ? [] : [
         fs.writeFileString(
-          join(configDir, image.containerfileName),
+          join$1(configDir, image.containerfileName),
           agent.dockerfileTemplate.replaceAll(
             NODE_MAJOR,
             String(nodeMajor)
@@ -19345,8 +19561,8 @@ var writeScaffoldFiles = (choices, templateDir) => Effect_exports.gen(function* 
           Effect_exports.mapError((e) => new InitError({ message: e.message }))
         )
       ],
-      fs.writeFileString(join(configDir, ".gitignore"), GITIGNORE).pipe(Effect_exports.mapError((e) => new InitError({ message: e.message }))),
-      fs.writeFileString(join(configDir, ".env.example"), envExampleContent).pipe(Effect_exports.mapError((e) => new InitError({ message: e.message }))),
+      fs.writeFileString(join$1(configDir, ".gitignore"), GITIGNORE).pipe(Effect_exports.mapError((e) => new InitError({ message: e.message }))),
+      fs.writeFileString(join$1(configDir, ".env.example"), envExampleContent).pipe(Effect_exports.mapError((e) => new InitError({ message: e.message }))),
       copyTemplateFiles(templateDir, configDir, choices.mainFilename)
     ],
     { concurrency: "unbounded" }
@@ -19357,7 +19573,7 @@ var writeSetupIssueTrackerDoc = (choices) => Effect_exports.gen(function* () {
   const fs = yield* FileSystem_exports.FileSystem;
   const { image } = choices.sandboxProvider;
   yield* fs.writeFileString(
-    join(choices.configDir, SETUP_ISSUE_TRACKER_DOC),
+    join$1(choices.configDir, SETUP_ISSUE_TRACKER_DOC),
     buildSetupIssueTrackerDoc(
       image === void 0 ? void 0 : buildImageShellCommand(image, choices.imageName)
     )
@@ -19372,7 +19588,7 @@ var scaffold = (repoDir, options3) => Effect_exports.gen(function* () {
     sandboxProvider = SANDBOX_PROVIDER_REGISTRY[0]
     // default: docker
   } = options3;
-  const configDir = join(repoDir, ".sandcastle");
+  const configDir = join$1(repoDir, ".sandcastle");
   const mainFilename = yield* detectMainFilename(repoDir);
   yield* createConfigDir(repoDir, configDir);
   const templateDir = yield* getTemplateDir(templateName);
@@ -19398,6 +19614,668 @@ var scaffold = (repoDir, options3) => Effect_exports.gen(function* () {
   }
   return { mainFilename, projectCommands };
 });
+var RUN_STARTED_RE = /^--- Run started: (?<timestamp>.+) ---$/u;
+var SUMMARY_HEADER_RE = /^(?:Sandcastle Run|Interactive Session|Session Complete)$/u;
+var SUMMARY_ROW_RE = /^ {2}(?<key>[^:]+): (?<value>.*)$/u;
+var ITERATION_RE = /^Iteration \d+\/\d+$/u;
+var COMPLETE_SUCCESS_RE = /^Run complete: agent finished\b/u;
+var COMPLETE_WARN_RE = /^Run complete: reached\b/u;
+var WARNING_RE = /^(?:Reached max iterations\b|⚠|Warning:)/u;
+var WARNING_TEXT_RE = /\b(?:completion timeout|hanging process)\b/iu;
+var ERROR_RE = /^(?:Failed to resolve prompt:|Agent invocation failed:|Command failed (?:in sandbox|on host)\b|File copy failed:|Docker operation failed:|Podman operation failed:|Git sync failed:|Git worktree operation failed:|Error:)/u;
+var ERROR_TEXT_RE = /\b(?:idle timeout|timed out after)\b/iu;
+var CONTEXT_WINDOW_RE = /^Context window: /u;
+var LIFECYCLE_DONE_RE = /^.+ done \(\d+\.\ds\)$/u;
+var LIFECYCLE_START_RE = /^(?:Setting up sandbox|Collecting commits|Creating worktree|Copying files to worktree|Starting sandbox|Sync in|Sync out)$/u;
+var ELLIPSIS_STEP_RE = /^.+?\.\.\.$/u;
+var LIFECYCLE_INFO_RE = /^(?:Resuming session|Capturing session|Session captured: .+)$/u;
+var TOOL_CALL_RE = /^(?<tool>[A-Za-z][A-Za-z0-9_.:/-]{1,63})\((?<args>.*)\)$/u;
+var DEFAULT_STATE = { inSummary: false };
+var SUMMARY_STATE = { inSummary: true };
+var decodeJsonObject = Schema_exports.decodeUnknownEither(
+  Schema_exports.parseJson(
+    Schema_exports.Record({ key: Schema_exports.String, value: Schema_exports.Unknown })
+  )
+);
+var paint = (style, text11, color3) => color3 ? styleText(style, text11, { validateStream: false }) : text11;
+var pad2 = (value2) => String(value2).padStart(2, "0");
+var resolveColorEnabled = (opts) => {
+  if (opts.flag === "always") return true;
+  if (opts.flag === "never") return false;
+  if (opts.noColor) return false;
+  if (opts.forceColor !== void 0 && opts.forceColor !== "" && opts.forceColor !== "0") {
+    return true;
+  }
+  return opts.isTTY;
+};
+var formatLocalTime = (iso) => Option_exports.match(DateTime_exports.make(iso), {
+  onNone: () => iso,
+  onSome: (utc) => {
+    const p3 = DateTime_exports.toParts(
+      DateTime_exports.setZone(utc, DateTime_exports.zoneMakeLocal())
+    );
+    return `${p3.year}-${pad2(p3.month)}-${pad2(p3.day)} ${pad2(p3.hours)}:${pad2(p3.minutes)}:${pad2(p3.seconds)}`;
+  }
+});
+var isVerboseJson = (line4) => line4.startsWith("{") && line4.endsWith("}") && Either_exports.isRight(decodeJsonObject(line4));
+var SIMPLE_MATCHERS = [
+  [ITERATION_RE, "iteration"],
+  [COMPLETE_SUCCESS_RE, "complete-success"],
+  [COMPLETE_WARN_RE, "complete-warn"],
+  [WARNING_RE, "warning"],
+  [WARNING_TEXT_RE, "warning"],
+  [ERROR_RE, "error"],
+  [ERROR_TEXT_RE, "error"],
+  [CONTEXT_WINDOW_RE, "context-window"],
+  [LIFECYCLE_DONE_RE, "lifecycle-done"],
+  [LIFECYCLE_START_RE, "lifecycle-start"],
+  [ELLIPSIS_STEP_RE, "lifecycle-start"],
+  [LIFECYCLE_INFO_RE, "lifecycle-info"],
+  [TOOL_CALL_RE, "tool-call"]
+];
+var classifyBodyLine = (line4) => {
+  if (line4 === "Agent started") return "agent-started";
+  if (line4 === "Agent stopped") return "agent-stopped";
+  for (const [pattern, kind] of SIMPLE_MATCHERS) {
+    if (pattern.test(line4)) return kind;
+  }
+  return isVerboseJson(line4) ? "verbose-json" : "prose";
+};
+var classifyLine = (line4, state) => {
+  if (line4.trim() === "") return { kind: "blank", nextState: DEFAULT_STATE };
+  if (RUN_STARTED_RE.test(line4)) {
+    return { kind: "run-started", nextState: DEFAULT_STATE };
+  }
+  if (SUMMARY_HEADER_RE.test(line4)) {
+    return { kind: "summary-header", nextState: SUMMARY_STATE };
+  }
+  if (state.inSummary && SUMMARY_ROW_RE.test(line4)) {
+    return { kind: "summary-row", nextState: SUMMARY_STATE };
+  }
+  return { kind: classifyBodyLine(line4), nextState: DEFAULT_STATE };
+};
+var formatRunStarted = (line4, opts) => {
+  const match6 = RUN_STARTED_RE.exec(line4);
+  const rawTime = match6?.groups?.["timestamp"] ?? line4;
+  const localTime = formatLocalTime(rawTime);
+  const namePart = opts.filename === void 0 ? "" : ` \xB7 ${opts.filename}`;
+  return `
+${paint(["bold", "cyan"], `\u2501\u2501 Run started${namePart} \xB7 ${localTime} \u2501\u2501`, opts.color)}`;
+};
+var formatSummaryRow = (line4, color3) => {
+  const match6 = SUMMARY_ROW_RE.exec(line4);
+  if (!match6) return line4;
+  const key = match6.groups?.["key"] ?? "";
+  const value2 = match6.groups?.["value"] ?? "";
+  return `  ${paint("bold", key, color3)}: ${paint("cyan", value2, color3)}`;
+};
+var formatToolCall = (line4, color3) => {
+  const match6 = TOOL_CALL_RE.exec(line4);
+  if (!match6) return line4;
+  const toolName = match6.groups?.["tool"] ?? "";
+  const args = match6.groups?.["args"] ?? "";
+  return `${paint(["bold", "yellow"], `\u2699 ${toolName}`, color3)}${paint("dim", `(${args})`, color3)}`;
+};
+var LINE_RENDERERS = {
+  "run-started": (line4, opts) => formatRunStarted(line4, opts),
+  "summary-header": (line4, { color: color3 }) => paint("bold", `\u25B8 ${line4}`, color3),
+  "summary-row": (line4, { color: color3 }) => formatSummaryRow(line4, color3),
+  iteration: (line4, { color: color3 }) => `
+${paint(["bold", "magenta"], `\u2500\u2500 ${line4} \u2500\u2500`, color3)}`,
+  "agent-started": (_line, { color: color3 }) => paint("green", "\u25CF Agent started", color3),
+  "agent-stopped": (_line, { color: color3 }) => paint("dim", "\u25CB Agent stopped", color3),
+  "lifecycle-start": (line4, { color: color3 }) => paint("dim", `\xB7 ${line4}`, color3),
+  "lifecycle-info": (line4, { color: color3 }) => paint("dim", `\xB7 ${line4}`, color3),
+  "lifecycle-done": (line4, { color: color3 }) => paint("dim", `\u2713 ${line4}`, color3),
+  "tool-call": (line4, { color: color3 }) => formatToolCall(line4, color3),
+  "context-window": (line4, { color: color3 }) => paint(["dim", "cyan"], `\u25C8 ${line4}`, color3),
+  "complete-success": (line4, { color: color3 }) => paint(["bold", "green"], `\u2714 ${line4}`, color3),
+  "complete-warn": (line4, { color: color3 }) => paint(["bold", "yellow"], `\u26A0 ${line4}`, color3),
+  warning: (line4, { color: color3 }) => paint("yellow", `\u26A0 ${line4}`, color3),
+  error: (line4, { color: color3 }) => paint(["bold", "red"], `\u2716 ${line4}`, color3),
+  "verbose-json": (line4, { color: color3 }) => paint("dim", line4, color3),
+  prose: (line4) => line4,
+  blank: () => ""
+};
+var renderByKind = (kind, line4, opts) => LINE_RENDERERS[kind](line4, opts);
+var formatLine = (line4, state, opts) => {
+  const { kind, nextState } = classifyLine(line4, state);
+  return { formatted: renderByKind(kind, line4, opts), nextState };
+};
+var formatAttachBanner = (filename, color3) => paint("dim", `\u2500\u2500 Tailing ${filename} \u2500\u2500`, color3);
+var formatSwitchBanner = (filename, color3) => `
+${paint(["bold", "cyan"], `\u21C4 Switching to ${filename}`, color3)}`;
+var formatParallelNotice = (filename, color3) => paint("dim", `[parallel run detected: ${filename}]`, color3);
+var formatWaitingNotice = (dir, color3) => paint("dim", `Waiting for run logs in ${dir}...`, color3);
+
+// src/tailLogsCore.ts
+var DEFAULT_LOGS_DIR = ".sandcastle/logs";
+var DEFAULT_FALLBACK_LINES = 50;
+var RUN_STARTED_PREFIX = "--- Run started: ";
+var RUN_STARTED_FULL_RE = /^--- Run started: .+ ---$/u;
+var splitLinesPreservingEnd = (content) => {
+  if (content === "") return { lines: [], trailingNewline: false };
+  const trailingNewline = content.endsWith("\n");
+  const stripped = trailingNewline ? content.slice(0, -1) : content;
+  return { lines: stripped.split("\n"), trailingNewline };
+};
+var joinLines = (lines2, trailingNewline) => lines2.length === 0 ? "" : `${lines2.join("\n")}${trailingNewline ? "\n" : ""}`;
+var sliceLastLines = (content, count) => {
+  if (count <= 0) return "";
+  const { lines: lines2, trailingNewline } = splitLinesPreservingEnd(content);
+  return joinLines(lines2.slice(-count), trailingNewline);
+};
+var sliceBacklog = (content, mode, fallbackLines = DEFAULT_FALLBACK_LINES) => {
+  if (mode.kind === "all" || content === "") return content;
+  if (mode.kind === "lines") return sliceLastLines(content, mode.count);
+  const { lines: lines2, trailingNewline } = splitLinesPreservingEnd(content);
+  let lastStartIndex = -1;
+  for (let i = lines2.length - 1; i >= 0; i -= 1) {
+    const line4 = lines2[i];
+    if (line4 !== void 0 && line4.startsWith(RUN_STARTED_PREFIX)) {
+      lastStartIndex = i;
+      break;
+    }
+  }
+  if (lastStartIndex >= 0) {
+    return joinLines(lines2.slice(lastStartIndex), trailingNewline);
+  }
+  return joinLines(lines2.slice(-fallbackLines), trailingNewline);
+};
+var isRunTerminalLine = (line4) => {
+  const { kind } = classifyLine(line4, { inSummary: false });
+  return kind === "complete-success" || kind === "complete-warn" || kind === "error";
+};
+var isRunStartedLine = (line4) => RUN_STARTED_FULL_RE.test(line4);
+var isLogContentFinished = (content) => {
+  const latest = sliceBacklog(
+    content,
+    { kind: "latest-run" },
+    Number.MAX_SAFE_INTEGER
+  );
+  const { lines: lines2 } = splitLinesPreservingEnd(latest);
+  return lines2.some((line4) => isRunTerminalLine(line4));
+};
+var compareByMtimeThenName = (a, b) => b.mtimeMs === a.mtimeMs ? a.name.localeCompare(b.name) : b.mtimeMs - a.mtimeMs;
+var pickInitialLog = (candidates) => {
+  let [best] = candidates;
+  if (best === void 0) return void 0;
+  for (const candidate of candidates.slice(1)) {
+    if (compareByMtimeThenName(candidate, best) < 0) {
+      best = candidate;
+    }
+  }
+  return best;
+};
+var pickNextLog = (currentPath, candidates, knownMtimes) => {
+  const eligible = candidates.filter((candidate) => {
+    if (candidate.path === currentPath) return false;
+    const prevMtime = knownMtimes.get(candidate.path) ?? 0;
+    return !candidate.finished || candidate.mtimeMs > prevMtime;
+  });
+  return pickInitialLog(eligible);
+};
+var resolvePinnedLogPath = (input, logsDir, fileExists2) => Effect_exports.gen(function* () {
+  const candidates = [input, path4.join(logsDir, input)];
+  if (!input.endsWith(".log")) {
+    candidates.push(path4.join(logsDir, `${input}.log`));
+  }
+  for (const candidate of candidates) {
+    if (yield* fileExists2(candidate)) return path4.resolve(candidate);
+  }
+  const hasPathSep = input.includes("/") || input.includes(path4.sep);
+  return path4.isAbsolute(input) || hasPathSep ? path4.resolve(input) : path4.resolve(logsDir, input);
+});
+var PROSE_FLUSH_MS = 100;
+var MAX_STATUS_TAIL_BYTES = 128 * 1024;
+var makeStdoutWriter = Effect_exports.gen(function* () {
+  const brokenDeferred = yield* Deferred_exports.make();
+  let broken = process.stdout.destroyed || process.stdout.writableEnded;
+  const markBroken = () => {
+    if (broken) return;
+    broken = true;
+    Deferred_exports.unsafeDone(brokenDeferred, Exit_exports.succeed(void 0));
+  };
+  if (broken) yield* Deferred_exports.succeed(brokenDeferred, void 0);
+  const onError = (err) => {
+    if ("code" in err && err.code === "EPIPE") {
+      markBroken();
+      return;
+    }
+    process.stdout.off("error", onError);
+    process.stdout.emit("error", err);
+  };
+  yield* Effect_exports.sync(() => {
+    process.stdout.on("error", onError);
+  });
+  return {
+    write: (text11) => {
+      if (broken || process.stdout.destroyed || process.stdout.writableEnded) {
+        markBroken();
+        return;
+      }
+      process.stdout.write(text11);
+    },
+    isBroken: () => broken,
+    awaitBroken: Deferred_exports.await(brokenDeferred).pipe(Effect_exports.asVoid)
+  };
+});
+var cancelTimer = (rs) => Effect_exports.suspend(() => {
+  const fiber = rs.timerFiber;
+  if (fiber === void 0) return Effect_exports.void;
+  rs.timerFiber = void 0;
+  return Fiber_exports.interrupt(fiber);
+});
+var flushPending = (rs, writer, emit) => Effect_exports.gen(function* () {
+  yield* cancelTimer(rs);
+  if (rs.pending.length > 0) {
+    const { pending, inPartialLine: inPartial } = rs;
+    rs.pending = "";
+    rs.inPartialLine = false;
+    if (inPartial) writer.write(`${pending}
+`);
+    else yield* emit(pending);
+  } else if (rs.inPartialLine) {
+    rs.inPartialLine = false;
+    writer.write("\n");
+  }
+});
+var schedulePartialFlush = (rs, writer, scope) => Effect_exports.gen(function* () {
+  yield* cancelTimer(rs);
+  rs.timerFiber = yield* Effect_exports.sleep(`${PROSE_FLUSH_MS} millis`).pipe(
+    Effect_exports.andThen(
+      Effect_exports.sync(() => {
+        rs.timerFiber = void 0;
+        if (rs.pending.length === 0) return;
+        writer.write(rs.pending);
+        rs.pending = "";
+        rs.inPartialLine = true;
+      })
+    ),
+    Effect_exports.forkIn(scope)
+  );
+});
+var drainCompleteLines = (rs, writer, emit) => Effect_exports.gen(function* () {
+  let nl = rs.pending.indexOf("\n");
+  while (nl !== -1) {
+    const seg = rs.pending.slice(0, nl);
+    rs.pending = rs.pending.slice(nl + 1);
+    if (rs.inPartialLine) {
+      writer.write(`${seg}
+`);
+      rs.inPartialLine = false;
+    } else {
+      yield* emit(seg);
+    }
+    nl = rs.pending.indexOf("\n");
+  }
+});
+var createStreamRenderer = ({
+  writer,
+  color: color3,
+  scope,
+  onLine
+}) => {
+  const rs = {
+    format: { inSummary: false },
+    filename: void 0,
+    pending: "",
+    inPartialLine: false,
+    timerFiber: void 0
+  };
+  const emit = (raw) => Effect_exports.gen(function* () {
+    const clean = raw.endsWith("\r") ? raw.slice(0, -1) : raw;
+    const out = formatLine(clean, rs.format, {
+      color: color3,
+      filename: rs.filename
+    });
+    rs.format = out.nextState;
+    writer.write(`${out.formatted}
+`);
+    if (onLine !== void 0) yield* onLine(clean);
+  });
+  return {
+    push: (chunk) => Effect_exports.gen(function* () {
+      yield* cancelTimer(rs);
+      rs.pending += chunk;
+      yield* drainCompleteLines(rs, writer, emit);
+      if (rs.pending.length > 0) {
+        yield* schedulePartialFlush(rs, writer, scope);
+      }
+    }),
+    flush: flushPending(rs, writer, emit),
+    reset: (nextFilename) => Effect_exports.gen(function* () {
+      yield* flushPending(rs, writer, emit);
+      rs.format = { inSummary: false };
+      rs.filename = nextFilename;
+    })
+  };
+};
+var fileExists = (filePath) => Effect_exports.tryPromise(() => access(filePath)).pipe(
+  Effect_exports.as(true),
+  Effect_exports.orElseSucceed(() => false)
+);
+var safeStat = (filePath) => Effect_exports.tryPromise(() => stat(filePath)).pipe(
+  Effect_exports.orElseSucceed(() => void 0)
+);
+var readTextFile = (filePath) => Effect_exports.tryPromise(() => readFile(filePath, "utf8")).pipe(
+  Effect_exports.orElseSucceed(() => void 0)
+);
+var readBytes = (filePath, start, end) => {
+  const length = end - start;
+  if (length <= 0) return Effect_exports.succeed(Buffer.alloc(0));
+  const buffer = Buffer.alloc(length);
+  return Effect_exports.acquireUseRelease(
+    Effect_exports.tryPromise(() => open(filePath, "r")),
+    (handle) => Effect_exports.tryPromise(() => handle.read(buffer, 0, length, start)).pipe(
+      Effect_exports.map(
+        ({ bytesRead }) => bytesRead === length ? buffer : buffer.subarray(0, bytesRead)
+      )
+    ),
+    (handle) => Effect_exports.tryPromise(() => handle.close()).pipe(
+      Effect_exports.orElseSucceed(() => void 0)
+    )
+  ).pipe(Effect_exports.orElseSucceed(() => Buffer.alloc(0)));
+};
+var watchLogsDir = (logsDir, onChange, onError) => Effect_exports.gen(function* () {
+  if (!(yield* fileExists(logsDir))) return void 0;
+  return yield* Effect_exports.try(() => {
+    const watcher = watch(logsDir, onChange);
+    watcher.on("error", () => {
+      watcher.close();
+      onError();
+    });
+    return watcher;
+  }).pipe(Effect_exports.orElseSucceed(() => void 0));
+});
+var readLogCandidate = (logsDir, name) => Effect_exports.gen(function* () {
+  if (!name.endsWith(".log")) return void 0;
+  const fullPath = path4.resolve(logsDir, name);
+  const fileStat = yield* safeStat(fullPath);
+  if (fileStat === void 0 || !fileStat.isFile()) return void 0;
+  const start = Math.max(0, fileStat.size - MAX_STATUS_TAIL_BYTES);
+  const tail = (yield* readBytes(fullPath, start, fileStat.size)).toString(
+    "utf8"
+  );
+  return {
+    path: fullPath,
+    name,
+    mtimeMs: fileStat.mtimeMs,
+    size: fileStat.size,
+    finished: isLogContentFinished(tail)
+  };
+});
+var scanLogsDir = (logsDir) => Effect_exports.tryPromise(() => readdir(logsDir)).pipe(
+  Effect_exports.orElseSucceed(() => []),
+  Effect_exports.flatMap(
+    (entries) => Effect_exports.all(entries.map((name) => readLogCandidate(logsDir, name)))
+  ),
+  Effect_exports.map(
+    (items) => items.filter((item) => item !== void 0)
+  )
+);
+
+// src/tailLogsFollow.ts
+var DRAIN_WINDOW_MS = 300;
+var recordMtimes = (ctx, candidates) => {
+  for (const c of candidates) ctx.knownMtimes.set(c.path, c.mtimeMs);
+};
+var clearDrainFiber = (ctx) => Effect_exports.suspend(() => {
+  const fiber = ctx.drainFiber;
+  if (fiber === void 0) return Effect_exports.void;
+  ctx.drainFiber = void 0;
+  return Fiber_exports.interrupt(fiber);
+});
+var attachFile = (ctx, targetPath, backlog) => Effect_exports.gen(function* () {
+  const fileStat = yield* safeStat(targetPath);
+  if (fileStat === void 0) return;
+  const isSwitch = ctx.currentPath !== void 0;
+  yield* clearDrainFiber(ctx);
+  const filename = path4.basename(targetPath);
+  const content = (yield* readBytes(targetPath, 0, fileStat.size)).toString(
+    "utf8"
+  );
+  ctx.currentPath = targetPath;
+  ctx.offset = fileStat.size;
+  ctx.inode = fileStat.ino;
+  ctx.decoder = new StringDecoder("utf8");
+  ctx.runFinished = isLogContentFinished(content);
+  ctx.readyToSwitch = ctx.runFinished;
+  ctx.announcedParallel.clear();
+  ctx.knownMtimes.set(targetPath, fileStat.mtimeMs);
+  yield* ctx.renderer.reset(filename);
+  const banner = isSwitch ? formatSwitchBanner(filename, ctx.color) : formatAttachBanner(filename, ctx.color);
+  ctx.writer.write(`${banner}
+`);
+  yield* ctx.renderer.push(sliceBacklog(content, backlog));
+  yield* ctx.renderer.flush;
+});
+var trySwitch = (ctx, candidates) => Effect_exports.gen(function* () {
+  if (ctx.currentPath === void 0) return false;
+  const next = pickNextLog(ctx.currentPath, candidates, ctx.knownMtimes);
+  if (next === void 0) return false;
+  yield* attachFile(ctx, next.path, { kind: "latest-run" });
+  return true;
+});
+var announceParallel = (ctx, candidates) => {
+  for (const c of candidates) {
+    if (c.path === ctx.currentPath) continue;
+    const prev = ctx.knownMtimes.get(c.path) ?? 0;
+    if (c.mtimeMs > prev && !ctx.announcedParallel.has(c.path)) {
+      ctx.announcedParallel.add(c.path);
+      ctx.writer.write(`${formatParallelNotice(c.name, ctx.color)}
+`);
+    }
+  }
+};
+var scheduleDrain = (ctx) => Effect_exports.gen(function* () {
+  yield* clearDrainFiber(ctx);
+  ctx.drainFiber = yield* Effect_exports.sleep(`${DRAIN_WINDOW_MS} millis`).pipe(
+    Effect_exports.andThen(
+      Effect_exports.sync(() => {
+        ctx.drainFiber = void 0;
+        ctx.readyToSwitch = true;
+        ctx.wakePoll();
+      })
+    ),
+    Effect_exports.forkIn(ctx.scope)
+  );
+});
+var handleStreamLine = (ctx, rawLine) => Effect_exports.gen(function* () {
+  if (isRunStartedLine(rawLine)) {
+    yield* clearDrainFiber(ctx);
+    ctx.runFinished = false;
+    ctx.readyToSwitch = false;
+    ctx.announcedParallel.clear();
+  } else if (isRunTerminalLine(rawLine)) {
+    ctx.runFinished = true;
+    yield* scheduleDrain(ctx);
+  } else if (ctx.runFinished && !ctx.readyToSwitch) {
+    yield* scheduleDrain(ctx);
+  }
+});
+var pollCurrentFile = (ctx) => Effect_exports.gen(function* () {
+  if (ctx.currentPath === void 0) return;
+  const fileStat = yield* safeStat(ctx.currentPath);
+  if (fileStat === void 0) return;
+  if (ctx.inode !== fileStat.ino || fileStat.size < ctx.offset) {
+    ctx.offset = 0;
+    ctx.inode = fileStat.ino;
+    ctx.decoder = new StringDecoder("utf8");
+  }
+  if (fileStat.size <= ctx.offset) return;
+  const chunk = yield* readBytes(ctx.currentPath, ctx.offset, fileStat.size);
+  ctx.offset = fileStat.size;
+  ctx.knownMtimes.set(ctx.currentPath, fileStat.mtimeMs);
+  yield* ctx.renderer.push(ctx.decoder.write(chunk));
+});
+var tryAttachInitial = (ctx, candidates) => Effect_exports.gen(function* () {
+  if (ctx.pinnedPath !== void 0) {
+    if (yield* fileExists(ctx.pinnedPath)) {
+      yield* attachFile(ctx, ctx.pinnedPath, ctx.options.backlog);
+    }
+    return;
+  }
+  const initial = pickInitialLog(candidates);
+  if (initial !== void 0) {
+    yield* attachFile(ctx, initial.path, ctx.options.backlog);
+    recordMtimes(ctx, candidates);
+  }
+});
+var ensureWatcher = (ctx) => Effect_exports.gen(function* () {
+  if (ctx.watcher !== void 0) return;
+  ctx.watcher = yield* watchLogsDir(ctx.logsDir, ctx.wakePoll, () => {
+    ctx.watcher = void 0;
+  });
+});
+var pollSession = (ctx) => Effect_exports.gen(function* () {
+  if (ctx.writer.isBroken()) return;
+  yield* ensureWatcher(ctx);
+  if (ctx.currentPath === void 0) {
+    const candidates2 = ctx.isPinned ? [] : yield* scanLogsDir(ctx.logsDir);
+    yield* tryAttachInitial(ctx, candidates2);
+    return;
+  }
+  yield* pollCurrentFile(ctx);
+  if (ctx.isPinned) return;
+  const candidates = yield* scanLogsDir(ctx.logsDir);
+  if (ctx.readyToSwitch) {
+    if (yield* trySwitch(ctx, candidates)) return;
+  } else {
+    announceParallel(ctx, candidates);
+  }
+  recordMtimes(ctx, candidates);
+});
+var createFollowContext = (params) => {
+  const ctx = {
+    options: params.options,
+    logsDir: params.logsDir,
+    color: params.color,
+    scope: params.scope,
+    writer: params.writer,
+    isPinned: params.options.file !== void 0,
+    pinnedPath: params.pinnedPath,
+    renderer: createStreamRenderer({
+      writer: params.writer,
+      color: params.color,
+      scope: params.scope,
+      onLine: (line4) => handleStreamLine(ctx, line4)
+    }),
+    wakePoll: params.wakePoll,
+    currentPath: void 0,
+    offset: 0,
+    inode: void 0,
+    decoder: new StringDecoder("utf8"),
+    runFinished: false,
+    readyToSwitch: false,
+    drainFiber: void 0,
+    watcher: void 0,
+    knownMtimes: /* @__PURE__ */ new Map(),
+    announcedParallel: /* @__PURE__ */ new Set()
+  };
+  return ctx;
+};
+
+// src/tailLogs.ts
+var POLL_INTERVAL_MS = 250;
+var registerFollowFinalizer = (ctx) => Effect_exports.addFinalizer(
+  () => Effect_exports.gen(function* () {
+    yield* clearDrainFiber(ctx);
+    ctx.watcher?.close();
+    ctx.watcher = void 0;
+    yield* ctx.renderer.flush;
+  })
+).pipe(Effect_exports.asVoid);
+var runFollowLoop = (ctx, pollQueue) => Effect_exports.gen(function* () {
+  const initialCandidates = ctx.isPinned ? [] : yield* scanLogsDir(ctx.logsDir);
+  yield* tryAttachInitial(ctx, initialCandidates);
+  if (ctx.currentPath === void 0) {
+    const target = ctx.pinnedPath ?? ctx.logsDir;
+    ctx.writer.write(`${formatWaitingNotice(target, ctx.color)}
+`);
+  }
+  yield* pollSession(ctx);
+  yield* Effect_exports.sleep(`${POLL_INTERVAL_MS} millis`).pipe(
+    Effect_exports.andThen(Effect_exports.sync(ctx.wakePoll)),
+    Effect_exports.forever,
+    Effect_exports.forkIn(ctx.scope)
+  );
+  const pollLoop = Queue_exports.take(pollQueue).pipe(
+    Effect_exports.andThen(pollSession(ctx)),
+    Effect_exports.forever
+  );
+  yield* Effect_exports.raceFirst(pollLoop, ctx.writer.awaitBroken);
+});
+var startFollow = (options3, logsDir, color3) => Effect_exports.scoped(
+  Effect_exports.gen(function* () {
+    const scope = yield* Effect_exports.scope;
+    const writer = yield* makeStdoutWriter;
+    const pollQueue = yield* Queue_exports.sliding(1);
+    const wakePoll = () => {
+      pollQueue.unsafeOffer(true);
+    };
+    const pinnedPath = options3.file === void 0 ? void 0 : yield* resolvePinnedLogPath(options3.file, logsDir, fileExists);
+    const ctx = createFollowContext({
+      options: options3,
+      logsDir,
+      color: color3,
+      scope,
+      writer,
+      wakePoll,
+      pinnedPath
+    });
+    yield* registerFollowFinalizer(ctx);
+    yield* runFollowLoop(ctx, pollQueue);
+  })
+);
+var writeStderrLine = (text11) => Effect_exports.sync(() => {
+  process.stderr.write(`${text11}
+`);
+  process.exitCode = 1;
+});
+var runNoFollow = (options3, logsDir, color3) => Effect_exports.scoped(
+  Effect_exports.gen(function* () {
+    const scope = yield* Effect_exports.scope;
+    const writer = yield* makeStdoutWriter;
+    const target = options3.file === void 0 ? pickInitialLog(yield* scanLogsDir(logsDir))?.path : yield* resolvePinnedLogPath(options3.file, logsDir, fileExists);
+    if (target === void 0 || !(yield* fileExists(target))) {
+      const msg = target === void 0 ? `No run logs found in ${logsDir}.` : `Run log not found: ${target}`;
+      yield* writeStderrLine(msg);
+      return;
+    }
+    const content = yield* readTextFile(target);
+    if (content === void 0) {
+      yield* writeStderrLine(`Run log not found: ${target}`);
+      return;
+    }
+    const filename = path4.basename(target);
+    const renderer = createStreamRenderer({ writer, color: color3, scope });
+    yield* renderer.reset(filename);
+    writer.write(`${formatAttachBanner(filename, color3)}
+`);
+    yield* renderer.push(sliceBacklog(content, options3.backlog));
+    yield* renderer.flush;
+  })
+);
+var resolveColor = (flag) => Effect_exports.gen(function* () {
+  const noColorEnv = yield* Config_exports.option(Config_exports.string("NO_COLOR")).pipe(
+    Effect_exports.orElseSucceed(() => Option_exports.none())
+  );
+  const forceColorEnv = yield* Config_exports.option(
+    Config_exports.string("FORCE_COLOR")
+  ).pipe(Effect_exports.orElseSucceed(() => Option_exports.none()));
+  return resolveColorEnabled({
+    flag,
+    isTTY: process.stdout.isTTY === true,
+    noColor: Option_exports.isSome(noColorEnv),
+    forceColor: Option_exports.getOrUndefined(forceColorEnv)
+  });
+});
+var runTailLogs = (options3) => Effect_exports.gen(function* () {
+  const logsDir = path4.resolve(options3.dir);
+  const color3 = yield* resolveColor(options3.colorFlag);
+  yield* options3.follow ? startFollow(options3, logsDir, color3) : runNoFollow(options3, logsDir, color3);
+});
 
 // src/cli.ts
 var imageNameOption = Options_exports.text("image-name").pipe(
@@ -19419,7 +20297,7 @@ var defaultUidBuildArgs = () => {
 };
 var CONFIG_DIR = ".sandcastle";
 var requireConfigDir = (cwd) => FileSystem_exports.FileSystem.pipe(
-  Effect_exports.flatMap((fs) => fs.exists(join(cwd, CONFIG_DIR))),
+  Effect_exports.flatMap((fs) => fs.exists(join$1(cwd, CONFIG_DIR))),
   Effect_exports.catchAll(() => Effect_exports.succeed(false)),
   Effect_exports.filterOrFail(
     (exists) => exists,
@@ -19442,7 +20320,7 @@ var requireBuildFile = (candidates, message) => FileSystem_exports.FileSystem.pi
   Effect_exports.asVoid
 );
 var missingDockerfileMessage = (dockerfileDir) => FileSystem_exports.FileSystem.pipe(
-  Effect_exports.flatMap((fs) => fs.exists(join(dockerfileDir, "Containerfile"))),
+  Effect_exports.flatMap((fs) => fs.exists(join$1(dockerfileDir, "Containerfile"))),
   Effect_exports.orElseSucceed(() => false),
   Effect_exports.map(
     (hasContainerfile) => hasContainerfile ? `No Dockerfile found at ${CONFIG_DIR}/Dockerfile, but found ${CONFIG_DIR}/Containerfile: this project was scaffolded for podman. Run \`sandcastle podman build-image\`, or pass --dockerfile ${CONFIG_DIR}/Containerfile.` : `No Dockerfile found at ${CONFIG_DIR}/Dockerfile. ${NATIVE_SANDBOX_HINT} To build one, add ${CONFIG_DIR}/Dockerfile or pass --dockerfile <path>.`
@@ -19594,7 +20472,7 @@ var resolveConfirmFlag = (params) => Effect_exports.gen(function* () {
   }
   return confirmed;
 });
-var asksToInstallTemplateDeps = (template, choice4, cwd) => template._tag === "Some" && choice4._tag === "None" && getTemplateDependencies(template.value).includes("zod") ? Effect_exports.map(hostHasDependency(cwd, "zod"), (has2) => !has2) : Effect_exports.succeed(false);
+var asksToInstallTemplateDeps = (template, choice6, cwd) => template._tag === "Some" && choice6._tag === "None" && getTemplateDependencies(template.value).includes("zod") ? Effect_exports.map(hostHasDependency(cwd, "zod"), (has2) => !has2) : Effect_exports.succeed(false);
 var missingInitFlags = (flags, choices, cwd) => Effect_exports.gen(function* () {
   const tracker = Option_exports.getOrUndefined(flags.issueTracker);
   const { template } = flags;
@@ -19719,12 +20597,12 @@ var selectInitChoices = (flags, isInteractive) => Effect_exports.gen(function* (
   });
   return { agent, model, sandboxProvider, issueTracker, template };
 });
-var offerSandcastleLabel = (selection, choice4, context) => Effect_exports.gen(function* () {
+var offerSandcastleLabel = (selection, choice6, context) => Effect_exports.gen(function* () {
   if (selection.issueTracker.name !== "github-issues") {
     return false;
   }
   return yield* resolveConfirmFlag({
-    choice: choice4,
+    choice: choice6,
     flag: "--create-label",
     isInteractive: context.isInteractive,
     promptMessage: 'Create a "Sandcastle" GitHub label? (Templates filter issues by this label)',
@@ -19769,7 +20647,7 @@ var tryInstall = (installCmd, cwd) => Effect_exports.sync(() => {
     return false;
   }
 });
-var offerTemplateDeps = (template, choice4, context) => Effect_exports.gen(function* () {
+var offerTemplateDeps = (template, choice6, context) => Effect_exports.gen(function* () {
   const { cwd, packageManager } = context;
   if (!getTemplateDependencies(template).includes("zod")) {
     return [];
@@ -19779,7 +20657,7 @@ var offerTemplateDeps = (template, choice4, context) => Effect_exports.gen(funct
   }
   const installCmd = addDependencyCommand(packageManager, "zod");
   const shouldInstall = yield* resolveConfirmFlag({
-    choice: choice4,
+    choice: choice6,
     flag: "--install-template-deps",
     isInteractive: context.isInteractive,
     promptMessage: `The ${template} template needs a schema validator. Install zod now (\`${installCmd}\`)?`,
@@ -19797,12 +20675,12 @@ var offerTemplateDeps = (template, choice4, context) => Effect_exports.gen(funct
   return installed ? ["zod"] : [];
 });
 var buildDefaultImage = (sandboxProvider, imageName, cwd) => {
-  const containerfileDir = join(cwd, CONFIG_DIR);
+  const containerfileDir = join$1(cwd, CONFIG_DIR);
   return sandboxProvider.name === "podman" ? buildImage2(imageName, containerfileDir) : buildImage(imageName, containerfileDir, {
     buildArgs: defaultUidBuildArgs()
   });
 };
-var finishInit = (selection, choice4, context) => Effect_exports.gen(function* () {
+var finishInit = (selection, choice6, context) => Effect_exports.gen(function* () {
   const d = yield* Display;
   const { sandboxProvider, issueTracker } = selection;
   const { imageName } = context;
@@ -19821,7 +20699,7 @@ var finishInit = (selection, choice4, context) => Effect_exports.gen(function* (
     );
   }
   const shouldBuild = yield* resolveConfirmFlag({
-    choice: choice4,
+    choice: choice6,
     flag: "--build-image",
     isInteractive: context.isInteractive,
     promptMessage: `Build the default ${providerLabel} image now?`,
@@ -19977,10 +20855,10 @@ var buildImageCommand = Command_exports.make(
     const cwd = process.cwd();
     yield* requireConfigDir(cwd);
     const imageName = resolveImageName(imageNameFlag, cwd);
-    const dockerfileDir = join(cwd, CONFIG_DIR);
+    const dockerfileDir = join$1(cwd, CONFIG_DIR);
     const dockerfilePath = dockerfile._tag === "Some" ? dockerfile.value : void 0;
     yield* dockerfilePath === void 0 ? requireBuildFile(
-      [join(dockerfileDir, "Dockerfile")],
+      [join$1(dockerfileDir, "Dockerfile")],
       yield* missingDockerfileMessage(dockerfileDir)
     ) : requireBuildFile(
       [resolve(dockerfilePath)],
@@ -20040,12 +20918,12 @@ var podmanBuildImageCommand = Command_exports.make(
     const cwd = process.cwd();
     yield* requireConfigDir(cwd);
     const imageName = resolveImageName(imageNameFlag, cwd);
-    const containerfileDir = join(cwd, CONFIG_DIR);
+    const containerfileDir = join$1(cwd, CONFIG_DIR);
     const containerfilePath = containerfile._tag === "Some" ? containerfile.value : void 0;
     yield* containerfilePath === void 0 ? requireBuildFile(
       [
-        join(containerfileDir, "Containerfile"),
-        join(containerfileDir, "Dockerfile")
+        join$1(containerfileDir, "Containerfile"),
+        join$1(containerfileDir, "Dockerfile")
       ],
       `No Containerfile or Dockerfile found in ${CONFIG_DIR}/. ${NATIVE_SANDBOX_HINT} To build one, add ${CONFIG_DIR}/Containerfile or pass --containerfile <path>.`
     ) : requireBuildFile(
@@ -20090,6 +20968,89 @@ var podmanCommand = Command_exports.make(
 ).pipe(
   Command_exports.withSubcommands([podmanBuildImageCommand, podmanRemoveImageCommand])
 );
+var logFileArg = Args_exports.text({ name: "file" }).pipe(
+  Args_exports.withDescription("Pin a specific run log file (disables auto-switching)"),
+  Args_exports.optional
+);
+var logsAllOption = Options_exports.boolean("all").pipe(
+  Options_exports.withDescription(
+    "Print the entire file instead of starting at the latest run"
+  )
+);
+var logsLinesOption = Options_exports.integer("lines").pipe(
+  Options_exports.withAlias("n"),
+  Options_exports.withDescription("Start from the last N lines"),
+  Options_exports.optional
+);
+var logsDirOption = Options_exports.text("dir").pipe(
+  Options_exports.withDescription(
+    `Override logs directory (default: ${DEFAULT_LOGS_DIR})`
+  ),
+  Options_exports.optional
+);
+var logsNoFollowOption = Options_exports.boolean("no-follow").pipe(
+  Options_exports.withDescription("Pretty-print the selected log and exit")
+);
+var logsColorOption = Options_exports.boolean("color").pipe(
+  Options_exports.withDescription("Force ANSI colors on")
+);
+var logsNoColorOption = Options_exports.boolean("no-color").pipe(
+  Options_exports.withDescription("Disable ANSI colors")
+);
+var failLogsOption = (message) => Effect_exports.sync(() => {
+  process.stderr.write(`${message}
+`);
+  process.exitCode = 1;
+});
+var resolveLogsBacklog = (all5, lines2) => {
+  if (Option_exports.isSome(lines2)) return { kind: "lines", count: lines2.value };
+  if (all5) return { kind: "all" };
+  return { kind: "latest-run" };
+};
+var resolveLogsColorFlag = (color3, noColor) => {
+  if (color3) return "always";
+  if (noColor) return "never";
+  return void 0;
+};
+var logsCommand = Command_exports.make(
+  "logs",
+  {
+    file: logFileArg,
+    all: logsAllOption,
+    lines: logsLinesOption,
+    dir: logsDirOption,
+    noFollow: logsNoFollowOption,
+    color: logsColorOption,
+    noColor: logsNoColorOption
+  },
+  ({ file: file6, all: all5, lines: lines2, dir, noFollow, color: color3, noColor }) => Effect_exports.gen(function* () {
+    if (Option_exports.isSome(lines2) && lines2.value < 0) {
+      yield* failLogsOption(
+        `Invalid line count "${String(lines2.value)}". Expected a non-negative integer.`
+      );
+      return;
+    }
+    if (Option_exports.isSome(dir) && dir.value === "") {
+      yield* failLogsOption("Missing value for --dir.");
+      return;
+    }
+    if (color3 && noColor) {
+      yield* failLogsOption("Cannot use both --color and --no-color.");
+      return;
+    }
+    yield* runTailLogs({
+      file: Option_exports.getOrUndefined(file6),
+      dir: Option_exports.getOrElse(dir, () => DEFAULT_LOGS_DIR),
+      backlog: resolveLogsBacklog(all5, lines2),
+      follow: !noFollow,
+      colorFlag: resolveLogsColorFlag(color3, noColor)
+    });
+  })
+).pipe(
+  Command_exports.withDescription(
+    `Watch and pretty-print Sandcastle logs from ${DEFAULT_LOGS_DIR}/.`
+  )
+);
 var rootCommand = Command_exports.make(
   "sandcastle",
   {},
@@ -20100,7 +21061,12 @@ var rootCommand = Command_exports.make(
   })
 );
 var sandcastle = rootCommand.pipe(
-  Command_exports.withSubcommands([initCommand, dockerCommand, podmanCommand])
+  Command_exports.withSubcommands([
+    initCommand,
+    logsCommand,
+    dockerCommand,
+    podmanCommand
+  ])
 );
 var cli = Command_exports.run(sandcastle, {
   name: "sandcastle",

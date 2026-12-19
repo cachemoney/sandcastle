@@ -1,6 +1,6 @@
 {
   "name": "@ai-hero/sandcastle",
-  "version": "0.20.0-cachemoney.dev.b4f4057",
+  "version": "0.20.0-cachemoney.dev.368503f",
   "description": "CLI for orchestrating AI agents in isolated sandbox environments",
   "type": "module",
   "main": "./dist/index.js",

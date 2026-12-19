@@ -1,5 +1,5 @@
 import { createRequire } from 'node:module';
-import { isGone, nextPollMs, procChildrenFile, startTimeOf, procStatFile, movedRoot } from './chunk-EMPATRXF.js';
+import { isGone, nextPollMs, procChildrenFile, startTimeOf, procStatFile, movedRoot } from './chunk-EMDXFTNK.js';
 import { registerShutdown } from './chunk-EXYXBRCX.js';
 import { readFileSync, renameSync, rmSync } from 'fs';
 
@@ -123,5 +123,5 @@ var registerBwrapShutdown = (live, root) => registerShutdown(() => {
 });
 
 export { registerBwrapShutdown, registerNativeSandboxShutdown };
-//# sourceMappingURL=chunk-ODWDQJXH.js.map
-//# sourceMappingURL=chunk-ODWDQJXH.js.map
+//# sourceMappingURL=chunk-ENWI3QUS.js.map
+//# sourceMappingURL=chunk-ENWI3QUS.js.map

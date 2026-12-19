@@ -1,9 +1,9 @@
 import { createRequire } from 'node:module';
 import { engineExec, inspectImage, checkedRunArgs, DOCKER_OWNED_RUN_FLAGS, runWatchedContainer } from './chunk-MWQMFC2E.js';
-import { resolveUserMounts, processFileMountParents, defaultImageName, formatVolumeMount } from './chunk-SDHB53HT.js';
+import { resolveUserMounts, processFileMountParents, defaultImageName, formatVolumeMount } from './chunk-XGJKVL5J.js';
 import { registerShutdown } from './chunk-EXYXBRCX.js';
-import { ImageNotFoundError, DockerError } from './chunk-ZCTHPWMG.js';
-import { Effect_exports } from './chunk-ZFRZMFKI.js';
+import { ImageNotFoundError, DockerError } from './chunk-GU7NJ46V.js';
+import { Effect_exports } from './chunk-ZE6M3BKM.js';
 import { createBindMountSandboxProvider } from './chunk-3VQDYFOQ.js';
 import { execFile, execFileSync, spawn } from 'child_process';
 import { randomUUID } from 'crypto';
@@ -296,5 +296,5 @@ var checkImageUid = async (imageName, expectedUid) => {
 };
 
 export { buildImage, docker, removeImage };
-//# sourceMappingURL=chunk-566XCK3U.js.map
-//# sourceMappingURL=chunk-566XCK3U.js.map
+//# sourceMappingURL=chunk-7FGLKKLD.js.map
+//# sourceMappingURL=chunk-7FGLKKLD.js.map
