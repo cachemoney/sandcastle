@@ -48,3 +48,45 @@ describe("parallel-planner templates (#1467)", () => {
     },
   );
 });
+
+const PLANNERS = [
+  "parallel-planner",
+  "parallel-planner-with-review",
+  "parallel-planner-with-review-opencode",
+] as const;
+
+describe("planner templates honor recorded dependencies", () => {
+  it.each(PLANNERS)(
+    "%s: plan-prompt puts recorded blockers above inference",
+    (template) => {
+      const prompt = readFileSync(
+        path.join(ROOT, "src/templates", template, "plan-prompt.md"),
+        "utf8",
+      );
+
+      expect(prompt).toContain("Recorded dependencies come first");
+      expect(prompt).toContain("blockedBy");
+      expect(prompt).toContain('"blockedBy": []');
+    },
+  );
+
+  it.each(PLANNERS)(
+    "%s: main defers planned issues with recorded open blockers",
+    (template) => {
+      const main = readFileSync(
+        path.join(ROOT, "src/templates", template, "main.mts"),
+        "utf8",
+      );
+
+      // The plan carries each issue's recorded open blockers, and tolerates
+      // a plan that skipped schema validation…
+      expect(main).toContain("blockedBy: z.array(z.string()).default([])");
+      expect(main).toContain("blockedBy ??= []");
+      // …and the runner, not the planner's word alone, keeps them out of
+      // a parallel wave.
+      expect(main).toMatch(/blockedBy\.length > 0/u);
+      expect(main).toMatch(/\bwave\.map\(/u);
+      expect(main).toContain("deferred");
+    },
+  );
+});

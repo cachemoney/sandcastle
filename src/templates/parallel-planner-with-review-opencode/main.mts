@@ -12,7 +12,14 @@ import { z } from "zod";
 
 const planSchema = z.object({
   issues: z.array(
-    z.object({ id: z.string(), title: z.string(), branch: z.string() }),
+    z.object({
+      id: z.string(),
+      title: z.string(),
+      branch: z.string(),
+      // The blockers the tracker records for this issue that are still
+      // open: [] when it records none, or none of them are open.
+      blockedBy: z.array(z.string()).default([]),
+    }),
   ),
 });
 
@@ -196,6 +203,14 @@ for (let iteration = 1; iteration <= MAX_ITERATIONS; iteration++) {
     output: sandcastle.Output.object({ tag: "plan", schema: planSchema }),
   });
   const { issues } = plan.output;
+
+  // The schema's default fills blockedBy when Output.object validates the
+  // plan. A plan that skipped validation (a stub agent, a hand edit) may
+  // omit the field: treat it as no blockers instead of crashing the run.
+  for (const issue of issues) {
+    issue.blockedBy ??= [];
+  }
+
   if (issues.length === 0) {
     // No unblocked work: everything is done, or everything is blocked.
     console.log("No unblocked issues to work on. Exiting.");
@@ -207,11 +222,34 @@ for (let iteration = 1; iteration <= MAX_ITERATIONS; iteration++) {
     console.log(`  ${issue.id}: ${issue.title} → ${issue.branch}`);
   }
 
+  // Recorded dependencies outrank the plan. The planner is told to include
+  // only unblocked issues, but the plan is a model's answer, not a fact:
+  // an issue whose `blockedBy` still names an open issue is deferred to a
+  // later wave — planned again next iteration, once its blockers have
+  // merged. When every planned issue is blocked the wave keeps the plan:
+  // that is the plan's all-blocked escape hatch, and dropping everything
+  // would leave the loop nothing to merge and nothing to unblock.
+  const deferred = issues.filter((issue) => issue.blockedBy.length > 0);
+  const wave =
+    deferred.length === issues.length
+      ? issues
+      : issues.filter((issue) => issue.blockedBy.length === 0);
+  for (const issue of deferred) {
+    console.log(
+      `  ⚠ ${issue.id} (${issue.branch}) is blocked by open issue(s) ${issue.blockedBy.join(", ")}`,
+    );
+  }
+  if (wave === issues && deferred.length > 0) {
+    console.log(
+      "  Every planned issue is blocked by an open one — dispatching the plan anyway, as the only way forward.",
+    );
+  }
+
   // Phase 2: Execute + Review. One sandbox per issue, so the implementer and
   // the reviewer share it. Promise.allSettled keeps one failing pipeline
   // from cancelling the others.
   const settled = await Promise.allSettled(
-    issues.map(async (issue) => {
+    wave.map(async (issue) => {
       const sandbox = await sandcastle.createSandbox({
         branch: issue.branch,
         sandbox: nativeSandbox(),
@@ -253,7 +291,7 @@ for (let iteration = 1; iteration <= MAX_ITERATIONS; iteration++) {
   // Only branches ahead of the current branch go to the merge phase, whichever
   // cycle made their commits. Each was reviewed in this cycle.
   const finishedIssues: typeof issues = [];
-  for (const [i, issue] of issues.entries()) {
+  for (const [i, issue] of wave.entries()) {
     const outcome = settled[i];
     if (outcome?.status === "rejected") {
       console.error(
